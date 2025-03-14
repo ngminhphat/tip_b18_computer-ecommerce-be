@@ -1,4 +1,7 @@
 package product.management.electronic.Service.Impls;
 
-public class demoImpl {
+import product.management.electronic.Service.Idemo;
+
+public class demoImpl implements Idemo {
+
 }
