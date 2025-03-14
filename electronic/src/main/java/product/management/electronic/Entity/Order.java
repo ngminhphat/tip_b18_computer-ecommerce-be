@@ -28,8 +28,6 @@ public class Order{
         private String status;
         @Column(name = "total_amount", nullable = false)
         private double total_amount;
-        @Column(name = "discount_amount")
-        private double discount_amount;
         @Column(name = "payment_method", nullable = false)
         private String payment_method;
         @Column(name = "payment_status",nullable = false)

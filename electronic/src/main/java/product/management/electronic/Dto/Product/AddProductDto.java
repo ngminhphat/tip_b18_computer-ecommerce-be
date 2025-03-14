@@ -5,7 +5,6 @@ public record AddProductDto(
         String description,
         double price,
         int quantity,
-        int categoryId,
-        int brandId
+        int categoryId
 ) {
 }

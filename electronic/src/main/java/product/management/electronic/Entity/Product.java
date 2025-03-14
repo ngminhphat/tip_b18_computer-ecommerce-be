@@ -22,15 +22,10 @@ public class Product {
         private String description;
         @Column(nullable = false)
         private double price;
-        private double discount_price;
-        private String discount_type;
-        private Timestamp discount_start_date;
-        private Timestamp discount_end_date;
         private int quantity;
         @ManyToOne
         @JoinColumn(name = "category_id", nullable = false)
         private Categories category;
-        private String brand;
         private boolean isFeatured;
         private Timestamp createdAt;
 }
