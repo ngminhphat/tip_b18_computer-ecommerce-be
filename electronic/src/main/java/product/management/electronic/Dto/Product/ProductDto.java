@@ -5,6 +5,7 @@ import product.management.electronic.Entity.Product;
 import java.sql.Timestamp;
 
 public class ProductDto {
+    private int id;
     private String name;
     private String sku;
     private String description;
@@ -14,7 +15,8 @@ public class ProductDto {
     private boolean isFeatured;
     private Timestamp createdAt;
     public ProductDto(){}
-    public ProductDto(String name, String sku, String description, double price, int quantity, String categoryName, boolean isFeatured, Timestamp createdAt) {
+    public ProductDto(int id,String name, String sku, String description, double price, int quantity, String categoryName, boolean isFeatured, Timestamp createdAt) {
+        this.id = id;
         this.name = name;
         this.sku = sku;
         this.description = description;
@@ -87,5 +89,13 @@ public class ProductDto {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 }

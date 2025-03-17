@@ -5,8 +5,10 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.sql.Timestamp;
+import java.time.Instant;
 
 @Entity
 @Table(name = "orders")
@@ -54,16 +56,20 @@ public class Order{
         return updated_at;
     }
 
-    public void setUpdated_at(Timestamp updated_at) {
-        this.updated_at = updated_at;
+    @PreUpdate
+    protected void onUpdate(){
+        updated_at = Timestamp.from(Instant.now());
     }
 
     public Timestamp getCreated_at() {
         return created_at;
     }
 
-    public void setCreated_at(Timestamp created_at) {
-        this.created_at = created_at;
+    @PrePersist
+    protected void onCreate(){
+        Timestamp timestamp = Timestamp.from(Instant.now());
+        created_at = timestamp;
+        updated_at = timestamp;
     }
 
     public String getNotes() {
@@ -130,8 +136,8 @@ public class Order{
         this.order_number = order_number;
     }
 
-    public user getUser_id() {
-        return user_id;
+    public String getUser_id() {
+        return user_id != null? user_id.getUsername() : null;
     }
 
     public void setUser_id(user user_id) {

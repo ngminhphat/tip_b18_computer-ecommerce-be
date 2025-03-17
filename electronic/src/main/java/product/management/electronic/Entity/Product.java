@@ -1,7 +1,9 @@
 package product.management.electronic.Entity;
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.sql.Timestamp;
+import java.time.Instant;
 
 @Entity
 @Table(name = "products")
@@ -39,8 +41,9 @@ public class Product {
         return createdAt;
     }
 
-    public void setCreatedAt(Timestamp createdAt) {
-        this.createdAt = createdAt;
+    @PrePersist
+    protected void onCreate() {
+        createdAt = Timestamp.from(Instant.now());
     }
 
     public boolean isFeatured() {
@@ -51,8 +54,8 @@ public class Product {
         isFeatured = featured;
     }
 
-    public Categories getCategory() {
-        return category;
+    public String getCategory() {
+        return category != null? category.getName():null;
     }
 
     public void setCategory(Categories category) {
