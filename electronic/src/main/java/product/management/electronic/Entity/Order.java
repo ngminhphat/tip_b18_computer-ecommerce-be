@@ -10,15 +10,10 @@ import java.sql.Timestamp;
 
 @Entity
 @Table(name = "orders")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
 public class Order{
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         private int id;
-
         @ManyToOne
         @JoinColumn(name = "user_id",nullable = false)
         private user user_id;
@@ -39,4 +34,115 @@ public class Order{
         private String notes;
         private Timestamp created_at;
         private Timestamp updated_at;
+
+    public Order(int id, user userId, String orderNumber, String status, double totalAmount, String paymentMethod, String paymentStatus, String shippingAddress, String phoneNumber, String notes, Timestamp createdAt, Timestamp updatedAt) {
+        this.id = id;
+        user_id = userId;
+        order_number = orderNumber;
+        this.status = status;
+        total_amount = totalAmount;
+        payment_method = paymentMethod;
+        payment_status = paymentStatus;
+        shipping_address = shippingAddress;
+        this.phoneNumber = phoneNumber;
+        this.notes = notes;
+        created_at = createdAt;
+        updated_at = updatedAt;
+    }
+
+    public Timestamp getUpdated_at() {
+        return updated_at;
+    }
+
+    public void setUpdated_at(Timestamp updated_at) {
+        this.updated_at = updated_at;
+    }
+
+    public Timestamp getCreated_at() {
+        return created_at;
+    }
+
+    public void setCreated_at(Timestamp created_at) {
+        this.created_at = created_at;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getShipping_address() {
+        return shipping_address;
+    }
+
+    public void setShipping_address(String shipping_address) {
+        this.shipping_address = shipping_address;
+    }
+
+    public String getPayment_status() {
+        return payment_status;
+    }
+
+    public void setPayment_status(String payment_status) {
+        this.payment_status = payment_status;
+    }
+
+    public String getPayment_method() {
+        return payment_method;
+    }
+
+    public void setPayment_method(String payment_method) {
+        this.payment_method = payment_method;
+    }
+
+    public double getTotal_amount() {
+        return total_amount;
+    }
+
+    public void setTotal_amount(double total_amount) {
+        this.total_amount = total_amount;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getOrder_number() {
+        return order_number;
+    }
+
+    public void setOrder_number(String order_number) {
+        this.order_number = order_number;
+    }
+
+    public user getUser_id() {
+        return user_id;
+    }
+
+    public void setUser_id(user user_id) {
+        this.user_id = user_id;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
 }

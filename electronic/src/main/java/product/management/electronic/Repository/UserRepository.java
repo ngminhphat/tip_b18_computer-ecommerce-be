@@ -1,16 +1,8 @@
 package product.management.electronic.Repository;
 
-import org.apache.catalina.User;
-import product.management.electronic.Dto.User.AddUserDto;
+import org.springframework.data.jpa.repository.JpaRepository;
+import product.management.electronic.Entity.user;
 
-import java.util.List;
+public interface UserRepository extends JpaRepository<user,Integer> {
 
-public interface UserRepository {
-    public AddUserDto save(AddUserDto user);
-    public User findByUsername(String username);
-    public List<User> findAll();
-    public User findById(int id);
-    public void ForgotPassword(String email);
-    public AddUserDto update(AddUserDto user,String email);
-    public User delete(int id);
 }
