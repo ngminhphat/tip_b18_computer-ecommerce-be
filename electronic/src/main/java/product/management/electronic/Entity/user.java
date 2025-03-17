@@ -48,10 +48,6 @@ public class user {
         return createdAt;
     }
 
-    public void setCreatedAt(Timestamp createdAt) {
-        this.createdAt = createdAt;
-    }
-
     public String getAddress() {
         return address;
     }

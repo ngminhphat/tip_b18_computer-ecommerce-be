@@ -1,7 +1,10 @@
 package product.management.electronic.Entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.sql.Timestamp;
+import java.time.Instant;
 
 @Entity
 @Table(name = "categories")
@@ -14,7 +17,7 @@ public class Categories {
         private String description;
         @Column(nullable = false)
         private String type;
-        @Column(nullable = false, updatable = false)
+        @Column(nullable = false)
         private Timestamp createdAt;
         public Categories(){}
     public Categories(int id, String name, String description, String type, Timestamp createdAt) {
@@ -29,8 +32,9 @@ public class Categories {
         return createdAt;
     }
 
-    public void setCreatedAt(Timestamp createdAt) {
-        this.createdAt = createdAt;
+    @PrePersist
+    protected void onCreate(){
+            createdAt = Timestamp.from(Instant.now());
     }
 
     public String getType() {

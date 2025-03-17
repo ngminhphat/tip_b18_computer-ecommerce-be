@@ -1,7 +1,10 @@
 package product.management.electronic.Entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.sql.Timestamp;
+import java.time.Instant;
 
 @Entity
 @Table(name ="orderdetail")
@@ -29,7 +32,7 @@ public class OrderDetail {
         this.order = order;
         this.product = product;
         this.quantity = quantity;
-        unit_price = unitPrice;
+        this.unit_price = unitPrice;
         this.subtotal = subtotal;
         this.createdAt = createdAt;
     }
@@ -38,16 +41,17 @@ public class OrderDetail {
         return createdAt;
     }
 
-    public void setCreatedAt(Timestamp createdAt) {
-        this.createdAt = createdAt;
+    @PrePersist
+    protected void onCreate() {
+        createdAt = Timestamp.from(Instant.now());
     }
 
     public double getSubtotal() {
         return subtotal;
     }
 
-    public void setSubtotal(double subtotal) {
-        this.subtotal = subtotal;
+    public void setSubtotal(int quantity, int unit_price ) {
+        this.subtotal = quantity*unit_price;
     }
 
     public int getUnit_price() {
