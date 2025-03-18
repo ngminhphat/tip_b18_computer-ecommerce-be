@@ -1,6 +1,6 @@
 package product.management.electronic.Dto.OrderDetailDto;
 
-public class AdđOrderDetailDto {
+public class AddOrderDetailDto {
     private int orderId;
     private int productId;
     private int quantity;

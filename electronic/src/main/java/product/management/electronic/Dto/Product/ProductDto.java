@@ -4,6 +4,7 @@ import product.management.electronic.Entity.Product;
 
 import java.sql.Timestamp;
 
+
 public class ProductDto {
     private int id;
     private String name;

@@ -10,7 +10,7 @@ import product.management.electronic.Service.UserService;
 import java.util.List;
 
 @RestController
-@RequestMapping("/user")
+@RequestMapping("/users")
 public class UserController {
     private UserService userService;
 
@@ -25,7 +25,7 @@ public class UserController {
     public user add(@RequestBody AddUserDto addUserDto){
         return userService.addUser(addUserDto);
     }
-    @GetMapping("/{user}")
+    @GetMapping("/{users}")
     public user getName(String user){
         return userService.getNameUser(user);
     }

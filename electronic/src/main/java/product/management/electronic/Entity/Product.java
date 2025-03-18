@@ -1,112 +1,42 @@
 package product.management.electronic.Entity;
+
 import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
+import lombok.*;
 
 import java.sql.Timestamp;
-import java.time.Instant;
 
 @Entity
 @Table(name = "products")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Product {
-        @Id
-        @GeneratedValue(strategy = GenerationType.IDENTITY)
-        private int id;
-        @Column(nullable = false)
-        private String name;
-        @Column(unique = true)
-        private String sku;
-        private String description;
-        @Column(nullable = false)
-        private double price;
-        private int quantity;
-        @ManyToOne
-        @JoinColumn(name = "category_id", nullable = false)
-        private Categories category;
-        private boolean isFeatured;
-        private Timestamp createdAt;
-        public Product(){}
-    public Product(int id, String name, String sku, String description, double price, int quantity, Categories category, boolean isFeatured, Timestamp createdAt) {
-        this.id = id;
-        this.name = name;
-        this.sku = sku;
-        this.description = description;
-        this.price = price;
-        this.quantity = quantity;
-        this.category = category;
-        this.isFeatured = isFeatured;
-        this.createdAt = createdAt;
-    }
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
 
-    public Timestamp getCreatedAt() {
-        return createdAt;
-    }
+    @Column(nullable = false)
+    private String name;
 
-    @PrePersist
-    protected void onCreate() {
-        createdAt = Timestamp.from(Instant.now());
-    }
+    @Column(unique = true)
+    private String sku;
 
-    public boolean isFeatured() {
-        return isFeatured;
-    }
+    private String description;
 
-    public void setFeatured(boolean featured) {
-        isFeatured = featured;
-    }
+    @Column(nullable = false)
+    private double price;
 
-    public String getCategory() {
-        return category != null? category.getName():null;
-    }
+    @Column(nullable = false)
+    private String imageUrl;  // Lưu link ảnh từ Cloudinary
 
-    public void setCategory(Categories category) {
-        this.category = category;
-    }
+    private int quantity;
 
-    public int getQuantity() {
-        return quantity;
-    }
+    @ManyToOne
+    @JoinColumn(name = "category_id", nullable = false)
+    private Categories category;
 
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
-    }
+    private boolean isFeatured;
 
-    public double getPrice() {
-        return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public String getSku() {
-        return sku;
-    }
-
-    public void setSku(String sku) {
-        this.sku = sku;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
+    private Timestamp createdAt;
 }

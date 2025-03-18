@@ -12,7 +12,7 @@ public class ProductMapper {
                 product.getDescription(),
                 product.getPrice(),
                 product.getQuantity(),
-                product.getCategory() != null ? product.getCategory() : null,
+                product.getCategory() != null ? String.valueOf(product.getCategory()) : null,
                 product.isFeatured(),
                 product.getCreatedAt()
         );
