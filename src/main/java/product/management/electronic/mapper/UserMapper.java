@@ -2,10 +2,10 @@ package product.management.electronic.mapper;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-import product.management.electronic.Dto.SignupRequest;
+import product.management.electronic.Dto.RegisterDto;
 import product.management.electronic.Repository.RoleRepository;
 import product.management.electronic.entity.Role;
-import product.management.electronic.entity.RoleType;
+import product.management.electronic.Enums.RoleType;
 import product.management.electronic.entity.user;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 
@@ -24,7 +24,7 @@ public class UserMapper {
         this.roleRepository = roleRepository;
     }
 
-    public user toEntity(SignupRequest request) {
+    public user toEntity(RegisterDto request) {
         user user = new user();
         user.setFullname(request.getFullname());
         user.setUsername(request.getUsername());
