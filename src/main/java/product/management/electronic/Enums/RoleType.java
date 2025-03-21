@@ -1,4 +1,4 @@
-package product.management.electronic.entity;
+package product.management.electronic.Enums;
 
 public enum RoleType {
     ROLE_USER,ROLE_ADMIN

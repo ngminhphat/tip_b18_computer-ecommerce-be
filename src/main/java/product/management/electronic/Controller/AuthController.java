@@ -5,12 +5,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import product.management.electronic.Response.AuthResponse;
-import product.management.electronic.Dto.SignupRequest;
 import product.management.electronic.Dto.AuthenticationDto;
 import product.management.electronic.Dto.TokenDto;
 import product.management.electronic.Service.AuthService;
 import product.management.electronic.Service.JwtTokenService;
-import product.management.electronic.exceptions.ForbiddenException;
+import product.management.electronic.Exceptions.ForbiddenException;
 import product.management.electronic.Response.ApiResponse;
 
 @RestController

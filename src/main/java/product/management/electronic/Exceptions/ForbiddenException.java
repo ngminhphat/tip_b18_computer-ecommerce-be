@@ -1,4 +1,4 @@
-package product.management.electronic.exceptions;
+package product.management.electronic.Exceptions;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;

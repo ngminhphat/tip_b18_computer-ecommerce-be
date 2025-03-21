@@ -1,6 +1,6 @@
 package product.management.electronic.Repository;
 import org.springframework.data.jpa.repository.JpaRepository;
-import product.management.electronic.entity.user;
+import product.management.electronic.Entity.user;
 import java.util.Optional;
 
 

@@ -1,8 +1,9 @@
-package product.management.electronic.entity;
+package product.management.electronic.Entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import product.management.electronic.Enums.RoleType;
 
 
 @Getter

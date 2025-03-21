@@ -1,4 +1,4 @@
-package product.management.electronic.entity;
+package product.management.electronic.Entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

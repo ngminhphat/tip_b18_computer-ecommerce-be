@@ -1,4 +1,4 @@
-package product.management.electronic.JWT;
+package product.management.electronic.Config;
 
 import io.jsonwebtoken.*;
 import org.springframework.beans.factory.annotation.Value;

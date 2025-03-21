@@ -1,6 +1,4 @@
-package product.management.electronic.constant;
-
-import java.util.regex.Pattern;
+package product.management.electronic.Constant;
 
 public class AppConstant {
     private AppConstant() {

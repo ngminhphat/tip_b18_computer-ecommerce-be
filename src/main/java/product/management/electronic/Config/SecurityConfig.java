@@ -1,4 +1,4 @@
-package product.management.electronic.config;
+package product.management.electronic.Config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,8 +14,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-import product.management.electronic.JWT.JwtAuthenticationFilter;
-import product.management.electronic.constant.AppConstant;
+import product.management.electronic.Constant.AppConstant;
 
 @Configuration
 @EnableWebSecurity

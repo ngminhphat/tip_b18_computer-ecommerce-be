@@ -1,7 +1,7 @@
-package product.management.electronic.JWT;
+package product.management.electronic.Config;
 
 
-import product.management.electronic.constant.AppConstant;
+import product.management.electronic.Constant.AppConstant;
 import product.management.electronic.Service.JwtTokenService;
 import product.management.electronic.Service.UserService;
 import com.nimbusds.jwt.JWTClaimsSet;

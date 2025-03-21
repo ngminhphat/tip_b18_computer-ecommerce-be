@@ -1,4 +1,4 @@
-package product.management.electronic.exceptions;
+package product.management.electronic.Exceptions;
 
 
 public class ResourceNotFoundException extends RuntimeException {
