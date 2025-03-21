@@ -44,7 +44,7 @@ public class UserMapper {
 
             for (String role : request.getRoles()) {
                 if (!validRoles.contains(role.toUpperCase())) {
-                    throw new ResourceNotFoundException("Invalid role: " + role);
+                    throw new ResourceNotFoundException("Role not found: " + role);
                 }
 
                 RoleType roleType = RoleType.valueOf(role.toUpperCase());
@@ -53,7 +53,6 @@ public class UserMapper {
                 roles.add(foundRole);
             }
         }
-
         user.setRole(roles);
         return user;
     }

@@ -9,8 +9,10 @@ import product.management.electronic.entity.RoleType;
 import product.management.electronic.entity.user;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Component
 public class UserMapper {
@@ -42,7 +44,7 @@ public class UserMapper {
 
             for (String role : request.getRoles()) {
                 if (!validRoles.contains(role.toUpperCase())) {
-                    throw new ResourceNotFoundException("Invalid role: " + role);
+                    throw new ResourceNotFoundException("Role not found: " + role);
                 }
 
                 RoleType roleType = RoleType.valueOf(role.toUpperCase());

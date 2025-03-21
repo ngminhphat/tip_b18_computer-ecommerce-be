@@ -20,10 +20,10 @@ public class UserService {
 
     public AuthResponse registerUser(SignupRequest request) {
         if (userRepository.existsByUsername(request.getUsername())) {
-            throw new ResourceNotFoundException("Username already registered!");
+            throw new ResourceNotFoundException("Username already registered! "+request.getUsername());
         }
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new ResourceNotFoundException("Email already registered!");
+            throw new ResourceNotFoundException("Email already registered! "+request.getEmail());
         }
         user user = userMapper.toEntity(request);
         userRepository.save(user);
