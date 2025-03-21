@@ -2,11 +2,11 @@ package product.management.electronic.mapper;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-import product.management.electronic.Dto.SignupRequest;
+import product.management.electronic.Dto.RegisterDto;
 import product.management.electronic.Repository.RoleRepository;
 import product.management.electronic.entity.Role;
-import product.management.electronic.entity.RoleType;
-import product.management.electronic.entity.user;
+import product.management.electronic.Enums.RoleType;
+import product.management.electronic.entity.User;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 
 import java.util.Arrays;
@@ -24,8 +24,8 @@ public class UserMapper {
         this.roleRepository = roleRepository;
     }
 
-    public user toEntity(SignupRequest request) {
-        user user = new user();
+    public User toEntity(RegisterDto request) {
+        User user = new User();
         user.setFullname(request.getFullname());
         user.setUsername(request.getUsername());
         user.setEmail(request.getEmail());
@@ -34,7 +34,7 @@ public class UserMapper {
         user.setAddress(request.getAddress());
         // Xử lý phân quyền
         Set<Role> roles = new HashSet<>();
-        if (request.getRoles() == null || request.getRoles().isEmpty()) {
+        if (request.getRoles() == null || request.getRoles().isEmpty() || request.getRoles().contains("string")) {
             roles.add(roleRepository.findByName(RoleType.ROLE_USER)
                     .orElseThrow(() -> new ResourceNotFoundException("Default role not found")));
         } else {

@@ -2,7 +2,7 @@ package product.management.electronic.Repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import product.management.electronic.entity.Role;
-import product.management.electronic.entity.RoleType;
+import product.management.electronic.Enums.RoleType;
 
 import java.util.Optional;
 
