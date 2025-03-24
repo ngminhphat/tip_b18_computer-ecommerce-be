@@ -1,17 +1,20 @@
-package product.management.electronic.response;
+package product.management.electronic.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
+import product.management.electronic.response.ApiResponse;
 
 @Getter
 @Setter
 @AllArgsConstructor
-public class AuthResponse {
-    private int status;
-    private String message;
-    private UserData data;
+public class AuthDto {
+    private ApiResponse response;
 
+    public AuthDto(int value, String loginSuccessful, LoginDto.UserData userData) {
+        this.response = new ApiResponse(value, loginSuccessful, userData);
+
+    }
     @Getter
     @Setter
     @AllArgsConstructor
