@@ -1,4 +1,4 @@
-package product.management.electronic.constant;
+package product.management.electronic.constants;
 
 public class MessageConstant {
     public static final String FIELD_INVALID="Field is invalid";

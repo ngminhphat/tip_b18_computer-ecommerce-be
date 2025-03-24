@@ -1,10 +1,11 @@
-package product.management.electronic.service.impl;
+package product.management.electronic.services.impl;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import product.management.electronic.service.JwtTokenService;
-import product.management.electronic.entity.user;
+import product.management.electronic.entities.User;
+import product.management.electronic.exceptions.UnauthorizedException;
+import product.management.electronic.services.JwtTokenService;
 import product.management.electronic.exceptions.BadRequestException;
 import product.management.electronic.exceptions.ForbiddenException;
 import com.nimbusds.jwt.JWT;
@@ -22,10 +23,10 @@ import java.time.*;
 import java.util.Base64;
 import java.util.UUID;
 import java.time.LocalDateTime;
-import product.management.electronic.service.UserService;
+import product.management.electronic.services.UserService;
 
 
-import static product.management.electronic.constant.MessageConstant.*;
+import static product.management.electronic.constants.MessageConstant.*;
 
 @Service
 public class JwtTokenServiceImpl implements JwtTokenService {
@@ -36,7 +37,7 @@ public class JwtTokenServiceImpl implements JwtTokenService {
     @Autowired
     private UserService userService;
     public String createToken(String userName) {
-        user user = userService.findByUsername(userName);
+        User user = userService.findByUsername(userName);
         LocalDateTime nowInVietnam = LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh")).plusHours(1);
         long epochSeconds = nowInVietnam.toEpochSecond(ZoneOffset.ofHours(7));
         JSONObject payload = new JSONObject();
@@ -86,7 +87,7 @@ public class JwtTokenServiceImpl implements JwtTokenService {
             Instant nowVietnam = ZonedDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh")).toInstant();
             return expiryTime.isAfter(nowVietnam);
         } catch (ParseException e) {
-            throw new BadRequestException(TOKEN_INVALID);
+            throw new UnauthorizedException(TOKEN_INVALID);
         }
 
     }
@@ -110,7 +111,7 @@ public class JwtTokenServiceImpl implements JwtTokenService {
         }
     }
     public String refreshToken(String userName) {
-        user user = userService.findByUsername(userName);
+        User user = userService.findByUsername(userName);
         ZoneId vietnamZoneId = ZoneId.of("Asia/Ho_Chi_Minh");
         LocalDateTime nowInVietnam = LocalDateTime.now(vietnamZoneId).plusHours(24);
         long epochSeconds = nowInVietnam.toEpochSecond(ZoneOffset.ofHours(7));

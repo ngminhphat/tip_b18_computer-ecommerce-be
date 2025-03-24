@@ -1,9 +1,9 @@
 package product.management.electronic.config;
 
 
-import product.management.electronic.constant.AppConstant;
-import product.management.electronic.service.JwtTokenService;
-import product.management.electronic.service.UserService;
+import product.management.electronic.constants.AppConstant;
+import product.management.electronic.services.JwtTokenService;
+import product.management.electronic.services.UserService;
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.JWTParser;
 import jakarta.servlet.FilterChain;

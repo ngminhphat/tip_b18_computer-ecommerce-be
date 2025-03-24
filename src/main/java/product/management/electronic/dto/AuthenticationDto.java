@@ -1,4 +1,4 @@
-package product.management.electronic.Dto;
+package product.management.electronic.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
