@@ -2,8 +2,10 @@ package product.management.electronic.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
 @AllArgsConstructor
 public class ApiResponse {
     private int statusCode;
@@ -13,12 +15,11 @@ public class ApiResponse {
     public ApiResponse(int statusCode, Object data) {
         this.statusCode = statusCode;
         this.data = data;
-        this.message="Successfully";
+        this.message = "Successfully";
     }
-
     public ApiResponse(int statusCode) {
         this.statusCode = statusCode;
-        this.data = "No contents";
-        this.message="Successfully";
+        this.data = null;
+        this.message = "Successfully";
     }
 }

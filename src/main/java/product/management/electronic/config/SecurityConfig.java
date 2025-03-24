@@ -14,7 +14,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-import product.management.electronic.constant.AppConstant;
+import product.management.electronic.constants.AppConstant;
 
 @Configuration
 @EnableWebSecurity

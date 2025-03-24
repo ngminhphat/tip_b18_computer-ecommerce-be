@@ -1,7 +1,7 @@
-package product.management.electronic.Dto;
+package product.management.electronic.dto;
 import lombok.Data;
 import java.util.Set;
-import product.management.electronic.entity.Role;
+import product.management.electronic.entities.Role;
 
 
 @Data
