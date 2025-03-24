@@ -7,6 +7,7 @@ import product.management.electronic.Repository.RoleRepository;
 import product.management.electronic.entity.Role;
 import product.management.electronic.Enums.RoleType;
 import product.management.electronic.entity.User;
+import product.management.electronic.Enums.RoleType;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 
 import java.util.Arrays;

@@ -1,10 +1,8 @@
 package product.management.electronic.entity;
-
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import product.management.electronic.Enums.RoleType;
-
 import java.util.UUID;
 
 
