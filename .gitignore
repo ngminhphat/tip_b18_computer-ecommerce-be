@@ -4,6 +4,8 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 *.env
+*~
+
 ### STS ###
 .apt_generated
 .classpath
@@ -15,6 +17,9 @@ target/
 
 ### IntelliJ IDEA ###
 .idea/
+.idea/compiler.xml
+.idea/workspace.xml
+.idea/modules.xml
 *.iws
 *.iml
 *.ipr

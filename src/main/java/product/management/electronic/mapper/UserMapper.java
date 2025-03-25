@@ -2,13 +2,12 @@ package product.management.electronic.mapper;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-import product.management.electronic.Dto.RegisterDto;
-import product.management.electronic.Repository.RoleRepository;
-import product.management.electronic.entity.Role;
-import product.management.electronic.Enums.RoleType;
-import product.management.electronic.entity.User;
-import product.management.electronic.Enums.RoleType;
+import product.management.electronic.dto.RegisterDto;
+import product.management.electronic.entities.Role;
+import product.management.electronic.entities.User;
+import product.management.electronic.enums.RoleType;
 import product.management.electronic.exceptions.ResourceNotFoundException;
+import product.management.electronic.repository.RoleRepository;
 
 import java.util.Arrays;
 import java.util.HashSet;
