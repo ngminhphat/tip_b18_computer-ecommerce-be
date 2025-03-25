@@ -1,7 +1,10 @@
 package product.management.electronic.services.impl;
+
+import lombok.RequiredArgsConstructor;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import product.management.electronic.entities.User;
 import product.management.electronic.exceptions.UnauthorizedException;
@@ -12,7 +15,7 @@ import com.nimbusds.jwt.JWT;
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.JWTParser;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.security.core.userdetails.UserDetails;
+
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
@@ -23,19 +26,19 @@ import java.time.*;
 import java.util.Base64;
 import java.util.UUID;
 import java.time.LocalDateTime;
-import product.management.electronic.services.UserService;
 
+import product.management.electronic.services.UserService;
 
 import static product.management.electronic.constants.MessageConstant.*;
 
 @Service
+@RequiredArgsConstructor
 public class JwtTokenServiceImpl implements JwtTokenService {
     @Value("${jwt.secret}")
     private String secret;
     private static final String JWT_HEADER = "{\"alg\":\"HS256\",\"typ\":\"JWT\"}";
+    private final UserService userService;
 
-    @Autowired
-    private UserService userService;
     public String createToken(String userName) {
         User user = userService.findByUsername(userName);
         LocalDateTime nowInVietnam = LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh")).plusHours(1);
@@ -95,6 +98,7 @@ public class JwtTokenServiceImpl implements JwtTokenService {
     public static String encode(byte[] bytes) {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
+
     public String hmacSha256(String data, String secret) {
         if (secret == null || secret.isEmpty()) {
             throw new IllegalArgumentException("Secret key cannot be null or empty");
@@ -110,6 +114,7 @@ public class JwtTokenServiceImpl implements JwtTokenService {
             throw new IllegalStateException("HMAC SHA256 algorithm error", ex);
         }
     }
+
     public String refreshToken(String userName) {
         User user = userService.findByUsername(userName);
         ZoneId vietnamZoneId = ZoneId.of("Asia/Ho_Chi_Minh");

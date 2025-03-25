@@ -1,4 +1,5 @@
 package product.management.electronic.config;
+
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
@@ -18,7 +19,7 @@ public class SwaggerConfig {
                         .description("API Have JWT"))
                 .addSecurityItem(new SecurityRequirement().addList("JWT"))
                 .components(new Components()
-                        .addSecuritySchemes("JWT",new SecurityScheme()
+                        .addSecuritySchemes("JWT", new SecurityScheme()
                                 .name("JWT")
                                 .type(SecurityScheme.Type.HTTP)
                                 .scheme("bearer")

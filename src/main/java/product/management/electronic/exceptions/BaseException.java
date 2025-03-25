@@ -1,6 +1,6 @@
 package product.management.electronic.exceptions;
 
-public class BaseException extends RuntimeException{
+public class BaseException extends RuntimeException {
 
     public BaseException() {
         super();

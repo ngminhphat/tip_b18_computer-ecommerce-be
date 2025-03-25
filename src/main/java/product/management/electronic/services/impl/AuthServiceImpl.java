@@ -1,22 +1,20 @@
 package product.management.electronic.services.impl;
 
-import org.springframework.data.crossstore.ChangeSetPersister;
-import org.springframework.http.HttpStatus;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 import product.management.electronic.dto.AuthenticationDto;
 import product.management.electronic.dto.LoginDto;
 import product.management.electronic.entities.User;
-import product.management.electronic.exceptions.ResourceNotFoundException;
-import product.management.electronic.exceptions.UnauthorizedException;
+import product.management.electronic.exceptions.BadRequestException;
+import product.management.electronic.repository.UserRepository;
+import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.AuthService;
 import product.management.electronic.services.JwtTokenService;
 import product.management.electronic.services.UserService;
-import product.management.electronic.exceptions.BadRequestException;
-import product.management.electronic.repository.UserRepository;
 
+import static product.management.electronic.constants.MessageConstant.RESOURCE_NOT_FOUND;
 import static product.management.electronic.constants.MessageConstant.TOKEN_INVALID;
 
 @Slf4j
@@ -28,34 +26,31 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenService jwtTokenService;
 
-    public LoginDto login(AuthenticationDto authenticationDto) {
+    public ApiResponse<LoginDto> login(AuthenticationDto authenticationDto) {
         User user = userRepository.findByUsername(authenticationDto.getUsername())
-                .orElseThrow(() -> new ResourceNotFoundException("Invalid username or password"));
-
+                .orElseThrow(() -> new BadRequestException(RESOURCE_NOT_FOUND));
         if (!passwordEncoder.matches(authenticationDto.getPassword(), user.getPassword())) {
-            throw new BadRequestException(TOKEN_INVALID);
+            throw new BadRequestException(RESOURCE_NOT_FOUND);
         }
-
         String jwtToken = jwtTokenService.createToken(user.getUsername());
         String refreshToken = jwtTokenService.createRefreshToken(jwtToken);
         user.setRefreshToken(refreshToken);
         userRepository.save(user);
-        LoginDto.UserData userData = new LoginDto.UserData(
-                (long)user.getId(),
+        LoginDto loginDto = new LoginDto(
+                user.getId(),
                 user.getUsername(),
                 user.getEmail(),
                 jwtToken,
                 refreshToken
         );
-
-        return new LoginDto(HttpStatus.OK.value(), "Login successful", userData);
+        return new ApiResponse<>(200, "Login successful!", loginDto);
     }
 
     public void logout(String authorizationHeader) {
         if (jwtTokenService.verifyExpiration(authorizationHeader)) {
             User user = userService.getUserByRefreshToken(authorizationHeader);
             if (user == null) {
-                throw new UnauthorizedException(TOKEN_INVALID);
+                throw new BadRequestException(TOKEN_INVALID);
             }
             user.setRefreshToken(null);
             userService.save(user);

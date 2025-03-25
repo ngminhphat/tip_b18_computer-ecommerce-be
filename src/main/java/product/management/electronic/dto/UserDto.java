@@ -13,7 +13,7 @@ import java.util.Set;
 @AllArgsConstructor
 @SuperBuilder
 public class UserDto {
-    private int id;
+    private String id;
     private String username;
     private String fullname;
     private String email;

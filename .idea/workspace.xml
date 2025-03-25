@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="cf775b56-3c9f-48e7-97d3-24e39605f53d" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="d88633f0-4aaa-44f4-a34b-859594df8d30" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -21,11 +19,6 @@
     </option>
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_BRANCH_BY_REPOSITORY">
-      <map>
-        <entry key="$PROJECT_DIR$" value="task/B18CE-6" />
-      </map>
-    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -37,12 +30,15 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/vtronghieu/tip_b18_computer-ecommerce-be.git&quot;,
-    &quot;accountId&quot;: &quot;de34f98e-b4e2-467b-b377-370afc0a2831&quot;
+    &quot;accountId&quot;: &quot;95079b82-1d8f-4eb2-8fdc-b11a4adcf94f&quot;
   }
+
+}&lt;/component&gt;
+  &lt;component name=&quot;HighlightingSettingsPerFile&quot;&gt;
+    &lt;setting file=&quot;file://C:/Users/Admin/IdeaProjects/tip_b18_computer-ecommerce-be/src/main/java/product/management/electronic/controllers/AuthController.java&quot; root0=&quot;SKIP_INSPECTION&quot; /&gt;
+  &lt;/component&gt;
+
 }</component>
-  <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/src/main/java/product/management/electronic/controllers/AuthController.java" root0="SKIP_INSPECTION" />
-  </component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -61,19 +57,16 @@
     <ConfirmationsSetting value="2" id="Add" />
   </component>
   <component name="ProjectViewState">
-    <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "Application.Application.executor": "Run",
     "Application.ElectronicApplication.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "Application.Unnamed.executor": "Run",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "#21 on task/B18CE-10",
+    "git-widget-placeholder": "B18CE-10",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/Java/Spring/tip_b18_computer-ecommerce-be/.env",
-    "settings.editor.selected.configurable": "preferences.pluginManager"
+    "last_opened_file_path": "C:/Users/Admin/IdeaProjects/tip_b18_computer-ecommerce-be/.env"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -94,7 +87,7 @@
     </key>
   </component>
   <component name="RunManager">
-    <configuration name="Application" type="Application" factoryName="Application">
+    <configuration name="Unnamed" type="Application" factoryName="Application" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="product.management.electronic.ElectronicApplication" />
       <module name="electronic" />
       <extension name="net.ashald.envfile">
@@ -112,30 +105,16 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration default="true" type="JetRunConfigurationType">
-      <module name="tip_b18_computer-ecommerce-be" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
-      <module name="tip_b18_computer-ecommerce-be" />
-      <option name="filePath" />
-      <method v="2" />
-    </configuration>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="cf775b56-3c9f-48e7-97d3-24e39605f53d" name="Changes" comment="" />
-      <created>1741679954769</created>
+      <changelist id="d88633f0-4aaa-44f4-a34b-859594df8d30" name="Changes" comment="" />
+      <created>1742872543591</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1741679954769</updated>
+      <updated>1742872543591</updated>
     </task>
     <servers />
-  </component>
-  <component name="VcsManagerConfiguration">
-    <option name="GROUP_MULTIFILE_MERGE_BY_DIRECTORY" value="true" />
   </component>
 </project>
