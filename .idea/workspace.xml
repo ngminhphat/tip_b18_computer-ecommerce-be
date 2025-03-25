@@ -4,11 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d88633f0-4aaa-44f4-a34b-859594df8d30" name="Changes" comment="">
+    <list default="true" id="95115bb2-6ab8-46f0-9d37-802c22867574" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/dto/AuthDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/dto/AuthDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/entities/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/entities/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/services/impl/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/services/impl/UserServiceImpl.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,6 +22,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="task/B18CE-10" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -44,13 +47,6 @@
   &lt;/component&gt;
 
 }</component>
-  <component name="MavenImportPreferences">
-    <option name="generalSettings">
-      <MavenGeneralSettings>
-        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
-      </MavenGeneralSettings>
-    </option>
-  </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
@@ -58,19 +54,10 @@
   &quot;associatedIndex&quot;: 4
 }</component>
   <component name="ProjectId" id="2uA8KVhhbfQPwkWMfEizFuaaoAX" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
-    <ConfirmationsSetting value="2" id="Add" />
-  </component>
-  <component name="ProjectViewState">
-    <option name="showLibraryContents" value="true" />
-  </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.ElectronicApplication.executor": "Run",
-    "Application.Unnamed.executor": "Run",
-    "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "B18CE-10",
-    "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/Admin/IdeaProjects/tip_b18_computer-ecommerce-be/.env"
   }
 }]]></component>
@@ -110,16 +97,17 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
   </component>
-  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
-    <task active="true" id="Default" summary="Default task">
-      <changelist id="d88633f0-4aaa-44f4-a34b-859594df8d30" name="Changes" comment="" />
-      <created>1742872543591</created>
-      <option name="number" value="Default" />
-      <option name="presentableId" value="Default" />
-      <updated>1742872543591</updated>
-    </task>
     <servers />
   </component>
 </project>
