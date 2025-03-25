@@ -4,7 +4,37 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="cf775b56-3c9f-48e7-97d3-24e39605f53d" name="Changes" comment="" />
+    <list default="true" id="cf775b56-3c9f-48e7-97d3-24e39605f53d" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/Dto/LoginResponseDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/repository/RoleRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Config/JwtAuthenticationFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/config/JwtAuthenticationFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Config/JwtTokenProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/config/JwtTokenProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/config/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Config/SwaggerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/config/SwaggerConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Constant/AppConstant.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/constant/AppConstant.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Constant/MessageConstant.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/constant/MessageConstant.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/controller/AuthController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Dto/AuthorizationDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/Dto/AuthorizationDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Entity/Role.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/entity/Role.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Entity/user.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/entity/user.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Enums/RoleType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/enums/RoleType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Exceptions/BadRequestException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/exceptions/BadRequestException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Exceptions/BaseException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/exceptions/BaseException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Exceptions/ForbiddenException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/exceptions/ForbiddenException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Exceptions/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/exceptions/GlobalExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Exceptions/ResourceNotFoundException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/exceptions/ResourceNotFoundException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Repository/RoleRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/repository/UserRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Response/ApiResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/response/ApiResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Response/AuthResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/response/AuthResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Service/JwtTokenService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/service/JwtTokenService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Service/impl/AuthServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/service/impl/AuthServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Service/impl/JwtTokenServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/service/impl/JwtTokenServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/Service/impl/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/service/impl/UserServiceImpl.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -26,24 +56,27 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "ngminhphat"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;ngminhphat&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/vtronghieu/tip_b18_computer-ecommerce-be.git",
-    "accountId": "de34f98e-b4e2-467b-b377-370afc0a2831"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/vtronghieu/tip_b18_computer-ecommerce-be.git&quot;,
+    &quot;accountId&quot;: &quot;de34f98e-b4e2-467b-b377-370afc0a2831&quot;
   }
-}]]></component>
+}</component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
         <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
       </MavenGeneralSettings>
     </option>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4
@@ -56,17 +89,18 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.ElectronicApplication.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "Rebasing task/B18CE-8",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Admin/IdeaProjects/tip_b18_computer-ecommerce-be/.env",
-    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Application.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ElectronicApplication.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;task/B18CE-10&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Java/Spring/tip_b18_computer-ecommerce-be/.env&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
       <recent name="product.management.electronic.Entity" />
@@ -76,9 +110,15 @@
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\Java\Spring\tip_b18_computer-ecommerce-be" />
     </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="product.management.electronic.Enums" />
+      <recent name="product.management.electronic.config" />
+      <recent name="product.management.electronic.Response" />
+      <recent name="product.management.electronic.JWT" />
+    </key>
   </component>
   <component name="RunManager">
-    <configuration name="ElectronicApplication" type="Application" factoryName="Application" nameIsGenerated="true">
+    <configuration name="Application" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="product.management.electronic.ElectronicApplication" />
       <module name="electronic" />
       <extension name="net.ashald.envfile">
