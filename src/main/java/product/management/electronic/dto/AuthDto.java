@@ -1,9 +1,10 @@
 package product.management.electronic.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import product.management.electronic.response.ApiResponse;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -11,19 +12,17 @@ import product.management.electronic.response.ApiResponse;
 public class AuthDto {
     private ApiResponse response;
 
-    public AuthDto(int value, String loginSuccessful, LoginDto.UserData userData) {
+    public AuthDto(int value, String loginSuccessful, AuthDto.UserData userData) {
         this.response = new ApiResponse(value, loginSuccessful, userData);
-
     }
-    @Getter
-    @Setter
+
+    @Data
+    @NoArgsConstructor
     @AllArgsConstructor
     public static class UserData {
-        private Long id;
+        private UUID id;
         private String username;
         private String email;
-        private String token;
-        private String refreshToken;
-        public UserData() {}
+        private LocalDateTime createAt;
     }
 }

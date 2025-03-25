@@ -12,6 +12,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -20,22 +21,23 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.AntPathMatcher;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
-import org.springframework.beans.factory.annotation.Value;
+
+
 import java.io.IOException;
 import java.text.ParseException;
 
 
-
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
+    private final AntPathMatcher pathMatcher = new AntPathMatcher();
     @Value("${jwt.secret}")
     private String secret;
     @Autowired
     private UserService userService;
     @Autowired
     private JwtTokenService jwtTokenService;
-    private final AntPathMatcher pathMatcher = new AntPathMatcher();
-    private boolean checkPathValid(String path){
+
+    private boolean checkPathValid(String path) {
         for (String pattern : AppConstant.WHITE_LIST_URL) {
             if (pathMatcher.match(pattern, path) || path.startsWith(pattern.replace("/**", ""))) {
                 return true;
@@ -43,6 +45,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
         return false;
     }
+
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request,
                                     @NonNull HttpServletResponse response,
@@ -73,7 +76,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
         filterChain.doFilter(request, response);
     }
-
 
 
     private String getJwtFromRequest(HttpServletRequest request) {

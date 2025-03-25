@@ -7,19 +7,14 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class ApiResponse {
+public class ApiResponse<T> {
     private int statusCode;
     private String message;
-    private Object data;
+    private T data;
 
-    public ApiResponse(int statusCode, Object data) {
+    public ApiResponse(int statusCode, T data) {
         this.statusCode = statusCode;
         this.data = data;
-        this.message = "Successfully";
-    }
-    public ApiResponse(int statusCode) {
-        this.statusCode = statusCode;
-        this.data = null;
         this.message = "Successfully";
     }
 }
