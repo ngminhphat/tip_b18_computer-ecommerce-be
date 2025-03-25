@@ -1,4 +1,4 @@
-package product.management.electronic.Response;
+package product.management.electronic.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
