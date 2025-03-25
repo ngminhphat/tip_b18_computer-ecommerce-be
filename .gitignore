@@ -17,6 +17,7 @@ target/
 .idea/
 .idea/compiler.xml
 .idea/workspace.xml
+.idea/modules.xml
 .idea/vcs.xml
 *.iws
 *.iml

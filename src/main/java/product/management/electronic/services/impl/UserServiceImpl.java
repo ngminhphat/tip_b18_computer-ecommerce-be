@@ -57,7 +57,6 @@ public class UserServiceImpl implements UserService {
         }
         User user = userMapper.toEntity(request);
         userRepository.save(user);
-        AuthDto.UserData userData = new AuthDto.UserData(user.getId(), user.getUsername(), user.getEmail(), LocalDateTime.now());
-        return new AuthDto(201, "User registered successfully!", userData);
+        return new AuthDto(user.getId(),user.getUsername(),user.getEmail(),user.getCreateAt());
     }
 }
