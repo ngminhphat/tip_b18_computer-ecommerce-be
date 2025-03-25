@@ -41,16 +41,12 @@ public class User implements UserDetails {
     @Column
     private String refreshToken;
     @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(
-            name = "user_roles",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "role_id")
-    )
+    @JoinTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "role_id"))
     private Set<Role> role;
     private LocalDateTime createAt;
 
     @PrePersist
-    protected void onCreate(){
+    protected void onCreate() {
         this.createAt = LocalDateTime.now();
     }
 

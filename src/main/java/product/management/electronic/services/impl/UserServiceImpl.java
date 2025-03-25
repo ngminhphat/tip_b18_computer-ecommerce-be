@@ -12,6 +12,7 @@ import product.management.electronic.mapper.UserMapper;
 import product.management.electronic.repository.UserRepository;
 import product.management.electronic.services.UserService;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 import static product.management.electronic.constants.MessageConstant.*;
@@ -56,7 +57,7 @@ public class UserServiceImpl implements UserService {
         }
         User user = userMapper.toEntity(request);
         userRepository.save(user);
-        AuthDto.UserData userData = new AuthDto.UserData(user.getId(), user.getUsername(), user.getEmail());
+        AuthDto.UserData userData = new AuthDto.UserData(user.getId(), user.getUsername(), user.getEmail(), LocalDateTime.now());
         return new AuthDto(201, "User registered successfully!", userData);
     }
 }

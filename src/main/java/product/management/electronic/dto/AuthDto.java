@@ -3,6 +3,7 @@ package product.management.electronic.dto;
 import lombok.*;
 import product.management.electronic.response.ApiResponse;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Getter
@@ -22,5 +23,6 @@ public class AuthDto {
         private UUID id;
         private String username;
         private String email;
+        private LocalDateTime createAt;
     }
 }

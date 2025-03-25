@@ -4,7 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d88633f0-4aaa-44f4-a34b-859594df8d30" name="Changes" comment="" />
+    <list default="true" id="d88633f0-4aaa-44f4-a34b-859594df8d30" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/dto/AuthDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/dto/AuthDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/entities/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/entities/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/product/management/electronic/services/impl/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/product/management/electronic/services/impl/UserServiceImpl.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
