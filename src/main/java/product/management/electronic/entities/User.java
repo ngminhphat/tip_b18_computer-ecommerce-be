@@ -1,14 +1,15 @@
 package product.management.electronic.entities;
-
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.ColumnDefault;
-import org.hibernate.annotations.GenericGenerator;
+import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+import product.management.electronic.entities.Role;
 
+import java.sql.Timestamp;
 import java.sql.Types;
 import java.time.LocalDateTime;
 import java.util.Collection;
@@ -16,10 +17,12 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-
-@Data
+@Getter
+@Setter
+@AllArgsConstructor
 @NoArgsConstructor
-@Entity(name = "users")
+@Entity
+@Table(name = "users")
 public class User implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -44,7 +47,6 @@ public class User implements UserDetails {
     )
     private Set<Role> role;
     private LocalDateTime createAt;
-
     @PrePersist
     protected void onCreate() {
         this.createAt = LocalDateTime.now();

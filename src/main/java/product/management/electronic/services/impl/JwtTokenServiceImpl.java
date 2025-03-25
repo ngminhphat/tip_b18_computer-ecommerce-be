@@ -1,20 +1,20 @@
 package product.management.electronic.services.impl;
 
-import com.nimbusds.jwt.JWT;
-import com.nimbusds.jwt.JWTClaimsSet;
-import com.nimbusds.jwt.JWTParser;
-import org.apache.commons.lang3.StringUtils;
+import lombok.RequiredArgsConstructor;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import product.management.electronic.entities.User;
-import product.management.electronic.exceptions.BadRequestException;
-import product.management.electronic.exceptions.ForbiddenException;
 import product.management.electronic.exceptions.UnauthorizedException;
 import product.management.electronic.services.JwtTokenService;
-import product.management.electronic.services.UserService;
+import product.management.electronic.exceptions.BadRequestException;
+import product.management.electronic.exceptions.ForbiddenException;
+import com.nimbusds.jwt.JWT;
+import com.nimbusds.jwt.JWTClaimsSet;
+import com.nimbusds.jwt.JWTParser;
+import org.apache.commons.lang3.StringUtils;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -25,20 +25,19 @@ import java.text.ParseException;
 import java.time.*;
 import java.util.Base64;
 import java.util.UUID;
+import java.time.LocalDateTime;
+
+import product.management.electronic.services.UserService;
 
 import static product.management.electronic.constants.MessageConstant.*;
 
 @Service
+@RequiredArgsConstructor
 public class JwtTokenServiceImpl implements JwtTokenService {
-    private static final String JWT_HEADER = "{\"alg\":\"HS256\",\"typ\":\"JWT\"}";
     @Value("${jwt.secret}")
     private String secret;
-    @Autowired
-    private UserService userService;
-
-    public static String encode(byte[] bytes) {
-        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
-    }
+    private static final String JWT_HEADER = "{\"alg\":\"HS256\",\"typ\":\"JWT\"}";
+    private final UserService userService;
 
     public String createToken(String userName) {
         User user = userService.findByUsername(userName);
@@ -82,6 +81,7 @@ public class JwtTokenServiceImpl implements JwtTokenService {
         return refreshToken(userName);
     }
 
+
     public boolean verifyExpiration(String authToken) {
         try {
             JWT jwt = JWTParser.parse(authToken);
@@ -90,11 +90,14 @@ public class JwtTokenServiceImpl implements JwtTokenService {
             Instant nowVietnam = ZonedDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh")).toInstant();
             return expiryTime.isAfter(nowVietnam);
         } catch (ParseException e) {
-            throw new UnauthorizedException(TOKEN_INVALID);
+            throw new BadRequestException(TOKEN_INVALID);
         }
 
     }
 
+    public static String encode(byte[] bytes) {
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+    }
     public String hmacSha256(String data, String secret) {
         if (secret == null || secret.isEmpty()) {
             throw new IllegalArgumentException("Secret key cannot be null or empty");
@@ -110,7 +113,6 @@ public class JwtTokenServiceImpl implements JwtTokenService {
             throw new IllegalStateException("HMAC SHA256 algorithm error", ex);
         }
     }
-
     public String refreshToken(String userName) {
         User user = userService.findByUsername(userName);
         ZoneId vietnamZoneId = ZoneId.of("Asia/Ho_Chi_Minh");

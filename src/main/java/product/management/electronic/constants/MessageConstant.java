@@ -8,4 +8,5 @@ public class MessageConstant {
     public static final String RESOURCE_NOT_FOUND="Username or password is incorrect";
     public static final String ALREADY_USED="Refresh token was expired. Please make a new sign in request";
 
+
 }

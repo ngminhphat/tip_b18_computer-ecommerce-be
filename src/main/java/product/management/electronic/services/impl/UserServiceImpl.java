@@ -12,6 +12,7 @@ import product.management.electronic.mapper.UserMapper;
 import product.management.electronic.repository.UserRepository;
 import product.management.electronic.services.UserService;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 import static product.management.electronic.constants.MessageConstant.*;
@@ -22,8 +23,8 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
-    public UserDetails loadUserByUsername(String email) throws BadRequestException {
-        User user = userRepository.findUserByEmail(email);
+    public UserDetails loadUserByUsername(String username) throws BadRequestException {
+        User user = userRepository.findUserByEmail(username);
         if (user == null) {
             throw new BadRequestException(FIELD_INVALID);
         }

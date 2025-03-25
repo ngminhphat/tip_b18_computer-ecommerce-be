@@ -10,9 +10,9 @@ import lombok.NoArgsConstructor;
 public class ApiResponse<T> {
     private int statusCode;
     private String message;
-    private Object data;
+    private T data;
 
-    public ApiResponse(int statusCode, Object data) {
+    public ApiResponse(int statusCode, T data) {
         this.statusCode = statusCode;
         this.data = data;
         this.message = "Successfully";

@@ -1,5 +1,4 @@
 package product.management.electronic.services;
-
 import org.springframework.security.core.userdetails.UserDetails;
 import product.management.electronic.dto.AuthDto;
 import product.management.electronic.dto.RegisterDto;

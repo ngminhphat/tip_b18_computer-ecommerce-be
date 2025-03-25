@@ -2,19 +2,18 @@ package product.management.electronic.services.impl;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import product.management.electronic.dto.AuthenticationDto;
 import product.management.electronic.dto.LoginDto;
 import product.management.electronic.entities.User;
 import product.management.electronic.exceptions.BadRequestException;
-import product.management.electronic.exceptions.UnauthorizedException;
 import product.management.electronic.repository.UserRepository;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.AuthService;
 import product.management.electronic.services.JwtTokenService;
 import product.management.electronic.services.UserService;
+
 import static product.management.electronic.constants.MessageConstant.RESOURCE_NOT_FOUND;
 import static product.management.electronic.constants.MessageConstant.TOKEN_INVALID;
 
@@ -51,7 +50,7 @@ public class AuthServiceImpl implements AuthService {
         if (jwtTokenService.verifyExpiration(authorizationHeader)) {
             User user = userService.getUserByRefreshToken(authorizationHeader);
             if (user == null) {
-                throw new UnauthorizedException(TOKEN_INVALID);
+                throw new BadRequestException(TOKEN_INVALID);
             }
             user.setRefreshToken(null);
             userService.save(user);

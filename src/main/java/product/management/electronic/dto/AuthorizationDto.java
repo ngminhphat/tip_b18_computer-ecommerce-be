@@ -1,10 +1,8 @@
 package product.management.electronic.dto;
-
 import lombok.Data;
 import product.management.electronic.entities.Role;
-
 import java.util.Set;
-import java.util.UUID;
+
 
 
 @Data
@@ -16,7 +14,6 @@ public class AuthorizationDto {
         this.token = new Token(accessToken, refreshToken);
         this.user = new UserDto(id, username, isActive, roles);
     }
-
     @Data
     public static class Token {
         private String accessToken;

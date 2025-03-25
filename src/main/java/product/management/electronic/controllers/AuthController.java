@@ -38,7 +38,6 @@ public class AuthController {
         return ResponseEntity.ok(loginResponse);
     }
 
-
     @Operation(summary = "Refresh token")
     @PostMapping("/refreshToken")
     public ResponseEntity<ApiResponse> refreshToken(@RequestHeader(value = "Authorization", required = false) String authorizationHeader) {
@@ -65,8 +64,12 @@ public class AuthController {
             authService.logout(authorizationHeader.replace("Bearer ", ""));
             return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), "Logout successful", null));
         } catch (UnauthorizedException e) {
-            return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)
-                    .body(new ApiResponse(HttpStatus.NOT_IMPLEMENTED.value(), "NOT_IMPLEMENTED", null));
+            return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body(new ApiResponse(HttpStatus.NOT_IMPLEMENTED.value(), "NOT_IMPLEMENTED", null));
         }
     }
+
+
+
+
+
 }
