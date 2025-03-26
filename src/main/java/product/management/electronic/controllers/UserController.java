@@ -52,5 +52,11 @@ public class UserController {
         );
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), userDto));
     }
-
+    @Operation(summary = "Get user by id")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @GetMapping("/get/{userId}")
+    public ResponseEntity<ApiResponse> getUser(@PathVariable String userId) {
+        UserDto userDto = userService.getUserById(userId);
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), userDto));
+    }
 }
