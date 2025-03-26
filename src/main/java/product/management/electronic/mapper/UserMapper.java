@@ -29,23 +29,20 @@ public class UserMapper {
     public static List<UserDto> toListDto(List<User> users) {
         return users.stream().map(UserMapper::toDto).collect(Collectors.toList());
     }
+
     public static UserDto toDto(User user) {
-        if (user == null) {
-            return null;
-        }
         return new UserDto(
                 user.getId().toString(),
                 user.getUsername(),
                 user.getFullname(),
                 user.getEmail(),
-                null,
                 user.getPhone(),
                 user.getAddress(),
                 user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
                 user.getCreateAt()
         );
-
     }
+
     public User toEntity(RegisterDto request) {
         User user = new User();
         user.setFullname(request.getFullname());
@@ -77,4 +74,18 @@ public class UserMapper {
         user.setRole(roles);
         return user;
     }
+
+    public static UserDto toLoginDto(User user) {
+        return new UserDto(
+                user.getId().toString(),
+                user.getUsername(),
+                user.getFullname(),
+                user.getEmail(),
+                user.getPhone(),
+                user.getAddress(),
+                user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
+                user.getCreateAt()
+        );
+    }
+
 }

@@ -9,7 +9,7 @@ import java.util.List;
 public interface UserService {
     UserDetails loadUserByUsername(String username);
 
-    User findByUsername(String username);
+    UserDto findByUsername(String username);
 
     User getUserByRefreshToken(String refreshToken);
 

@@ -19,8 +19,6 @@ public class UserDto {
     private String username;
     private String fullname;
     private String email;
-    @JsonIgnore
-    private String password;
     private String phone;
     private String address;
     private Set<String> roles;

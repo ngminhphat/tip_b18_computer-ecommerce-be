@@ -49,18 +49,17 @@ public class UserServiceImpl implements UserService {
         );
     }
 
-    public User findByUsername(String username) {
-        Optional<User> optionalUser = userRepository.findByUsername(username);
-        if (!optionalUser.isPresent()) {
-            throw new BadRequestException(VALUE_NO_EXIST);
-        }
-        return optionalUser.get();
+    public UserDto findByUsername(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+        return userMapper.toLoginDto(user);
     }
 
     public User getUserByRefreshToken(String refreshToken) {
         return userRepository.findByRefreshToken(refreshToken)
                 .orElseThrow(() -> new BadRequestException(TOKEN_INVALID));
     }
+
 
     public void save(User user) {
         userRepository.save(user);

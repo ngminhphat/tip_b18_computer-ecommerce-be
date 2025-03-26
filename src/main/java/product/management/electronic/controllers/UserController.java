@@ -38,20 +38,10 @@ public class UserController {
     public ResponseEntity<ApiResponse> getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
-        User user = userService.findByUsername(username);
-        UserDto userDto = new UserDto(
-                user.getId().toString(),
-                user.getUsername(),
-                user.getFullname(),
-                user.getEmail(),
-                user.getPassword(),
-                user.getPhone(),
-                user.getAddress(),
-                user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
-                user.getCreateAt()
-        );
+        UserDto userDto = userService.findByUsername(username);
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), userDto));
     }
+
     @Operation(summary = "Get user by id")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @GetMapping("/get/{userId}")
