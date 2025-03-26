@@ -1,8 +1,11 @@
 package product.management.electronic.services;
+import jakarta.mail.MessagingException;
 import org.springframework.security.core.userdetails.UserDetails;
 import product.management.electronic.dto.AuthDto;
 import product.management.electronic.dto.RegisterDto;
 import product.management.electronic.entities.User;
+
+import java.io.IOException;
 
 public interface UserService {
     UserDetails loadUserByUsername(String email);
@@ -14,4 +17,8 @@ public interface UserService {
     void save(User user);
 
     AuthDto registerUser(RegisterDto request);
+    AuthDto changePassword(String username, String oldPassword, String newPassword);
+    String forgotPassword(String email) throws MessagingException, IOException;
+    void sendEmail(String to, String subject,String content,String username) throws MessagingException, IOException;
+    String generateRandomPassword();
 }

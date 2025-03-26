@@ -24,8 +24,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.text.ParseException;
 
-
-
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final AntPathMatcher pathMatcher = new AntPathMatcher();
@@ -56,12 +54,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             return;
         }
         String token = getJwtFromRequest(request);
-        String email;
+        String username;
         try {
             JWTClaimsSet claimsSet = JWTParser.parse(token).getJWTClaimsSet();
-            email = (String) claimsSet.getClaim("userName");
-            if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                UserDetails userDetails = userService.loadUserByUsername(email);
+            username = (String) claimsSet.getClaim("userName");
+            if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                UserDetails userDetails = userService.loadUserByUsername(username);
                 if (userDetails != null) {
                     if (StringUtils.hasText(token) && jwtTokenService.isValidToken(token, userDetails)) {
                         UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
@@ -76,7 +74,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
-
     private String getJwtFromRequest(HttpServletRequest request) {
         String bearerToken = request.getHeader("Authorization");
         if (StringUtils.hasText(bearerToken) && bearerToken.startsWith("Bearer ")) {
@@ -84,6 +81,4 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
         return null;
     }
-
-
 }
