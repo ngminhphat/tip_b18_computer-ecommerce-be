@@ -32,6 +32,4 @@ public class UserController {
         List<UserDto> users = userService.getAllUsers();
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), users));
     }
-
-
 }
