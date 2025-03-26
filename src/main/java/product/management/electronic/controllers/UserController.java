@@ -33,32 +33,5 @@ public class UserController {
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), users));
     }
 
-    @Operation(summary = "Get user by id")
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
-    @GetMapping("/get/{userId}")
-    public ResponseEntity<ApiResponse> getUser(@PathVariable String userId) {
-        UserDto userDto = userService.getUserById(userId);
-        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), userDto));
-    }
 
-    @Operation(summary = "Get current user")
-    @PreAuthorize("isAuthenticated()")
-    @GetMapping("/me")
-    public ResponseEntity<ApiResponse> getCurrentUser() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String username = authentication.getName();
-        User user = userService.findByUsername(username);
-        UserDto userDto = new UserDto(
-                user.getId().toString(),
-                user.getUsername(),
-                user.getFullname(),
-                user.getEmail(),
-                user.getPassword(),
-                user.getPhone(),
-                user.getAddress(),
-                user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
-                user.getCreateAt()
-        );
-        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), userDto));
-    }
 }
