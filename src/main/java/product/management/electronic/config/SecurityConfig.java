@@ -1,7 +1,9 @@
 package product.management.electronic.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -19,6 +21,9 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import product.management.electronic.constants.AppConstant;
 import org.springframework.security.web.authentication.Http403ForbiddenEntryPoint;
+import java.io.PrintWriter;
+import java.time.LocalDateTime;
+import java.util.*;
 
 
 @EnableMethodSecurity
@@ -54,7 +59,22 @@ public class SecurityConfig {
 
     @Bean
     public AccessDeniedHandler accessDeniedHandler() {
-        return new CustomAccessDeniedHandler();
+        return (request, response, accessDeniedException) -> {
+            response.setStatus(HttpStatus.FORBIDDEN.value());
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+
+            Map<String, Object> errorDetails = new LinkedHashMap<>();
+            errorDetails.put("timestamp", LocalDateTime.now().toString());
+            errorDetails.put("status", HttpStatus.FORBIDDEN.value());
+            errorDetails.put("error", "FORBIDDEN");
+            errorDetails.put("message", "Access Denied");
+            errorDetails.put("path", request.getRequestURI());
+
+            PrintWriter writer = response.getWriter();
+            writer.write(new ObjectMapper().writeValueAsString(errorDetails));
+            writer.flush();
+        };
     }
 
     @Bean

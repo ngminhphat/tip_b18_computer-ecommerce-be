@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
 import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import product.management.electronic.response.ErrorResponse;
 import static product.management.electronic.constants.MessageConstant.ACCESS_DENIED;
 
@@ -46,7 +49,13 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(AccessDeniedException.class)
-    public ResponseEntity<ErrorResponse> handleAccessDeniedException(AccessDeniedException ex, WebRequest request) {
-        return buildErrorResponse(ex, HttpStatus.FORBIDDEN, "Forbidden", request);
+    public ResponseEntity<Map<String, Object>> handleAccessDeniedException(AccessDeniedException ex, WebRequest request) {
+        Map<String, Object> errorDetails = new LinkedHashMap<>();
+        errorDetails.put("timestamp", LocalDateTime.now().toString());
+        errorDetails.put("status", HttpStatus.FORBIDDEN.value());
+        errorDetails.put("error", "FORBIDDEN");
+        errorDetails.put("message", ACCESS_DENIED);
+        errorDetails.put("path", request.getDescription(false));
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorDetails);
     }
 }
