@@ -81,7 +81,6 @@ public class JwtTokenServiceImpl implements JwtTokenService {
         return refreshToken(userName);
     }
 
-
     public boolean verifyExpiration(String authToken) {
         try {
             JWT jwt = JWTParser.parse(authToken);
@@ -98,6 +97,7 @@ public class JwtTokenServiceImpl implements JwtTokenService {
     public static String encode(byte[] bytes) {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
+
     public String hmacSha256(String data, String secret) {
         if (secret == null || secret.isEmpty()) {
             throw new IllegalArgumentException("Secret key cannot be null or empty");
@@ -113,6 +113,7 @@ public class JwtTokenServiceImpl implements JwtTokenService {
             throw new IllegalStateException("HMAC SHA256 algorithm error", ex);
         }
     }
+
     public String refreshToken(String userName) {
         User user = userService.findByUsername(userName);
         ZoneId vietnamZoneId = ZoneId.of("Asia/Ho_Chi_Minh");
