@@ -32,4 +32,25 @@ public class UserController {
         List<UserDto> users = userService.getAllUsers();
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), users));
     }
+    @Operation(summary = "Get current user")
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/me")
+    public ResponseEntity<ApiResponse> getCurrentUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username = authentication.getName();
+        User user = userService.findByUsername(username);
+        UserDto userDto = new UserDto(
+                user.getId().toString(),
+                user.getUsername(),
+                user.getFullname(),
+                user.getEmail(),
+                user.getPassword(),
+                user.getPhone(),
+                user.getAddress(),
+                user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
+                user.getCreateAt()
+        );
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), userDto));
+    }
+
 }
