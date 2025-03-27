@@ -1,19 +1,25 @@
 package product.management.electronic.services.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import product.management.electronic.dto.AuthDto;
 import product.management.electronic.dto.RegisterDto;
+import product.management.electronic.dto.UserDto;
 import product.management.electronic.entities.User;
 import product.management.electronic.exceptions.BadRequestException;
 import product.management.electronic.exceptions.ConflictException;
+import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.UserMapper;
 import product.management.electronic.repository.UserRepository;
 import product.management.electronic.services.UserService;
 
-import java.time.LocalDateTime;
-import java.util.Optional;
+import java.util.List;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 import static product.management.electronic.constants.MessageConstant.*;
 
@@ -23,26 +29,33 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
-    public UserDetails loadUserByUsername(String username) throws BadRequestException {
-        User user = userRepository.findUserByEmail(username);
-        if (user == null) {
-            throw new BadRequestException(FIELD_INVALID);
-        }
-        return user;
+    @Override
+    public UserDetails loadUserByUsername(String username) throws ResourceNotFoundException {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new ResourceNotFoundException("User with username " + username + " not found"));
+
+        List<GrantedAuthority> authorities = user.getRole().stream()
+                .map(role -> new SimpleGrantedAuthority(role.getName().name()))
+                .collect(Collectors.toList());
+
+        return new org.springframework.security.core.userdetails.User(
+                user.getUsername(),
+                user.getPassword(),
+                authorities
+        );
     }
 
-    public User findByUsername(String username) {
-        Optional<User> optionalUser = userRepository.findByUsername(username);
-        if (!optionalUser.isPresent()) {
-            throw new BadRequestException(VALUE_NO_EXIST);
-        }
-        return optionalUser.get();
+    public UserDto findByUsername(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+        return userMapper.toLoginDto(user);
     }
 
     public User getUserByRefreshToken(String refreshToken) {
         return userRepository.findByRefreshToken(refreshToken)
                 .orElseThrow(() -> new BadRequestException(TOKEN_INVALID));
     }
+
 
     public void save(User user) {
         userRepository.save(user);
@@ -57,6 +70,19 @@ public class UserServiceImpl implements UserService {
         }
         User user = userMapper.toEntity(request);
         userRepository.save(user);
-        return new AuthDto(user.getId(),user.getUsername(),user.getEmail(),user.getCreateAt());
+        return new AuthDto(user.getId(), user.getUsername(), user.getEmail(), user.getCreateAt());
     }
+
+    @Override
+    public List<UserDto> getAllUsers() {
+        return userMapper.toListDto(userRepository.findAll());
+    }
+
+    @Override
+    public UserDto getUserById(String id) {
+        User user = userRepository.findUserById(UUID.fromString(id))
+                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+        return userMapper.toDto(user);
+    }
+
 }
