@@ -31,19 +31,11 @@ public class UserController {
     private final UserService userService;
     @PostMapping("/forgotPassword")
     public ResponseEntity<String> forgotPassword(@RequestParam String email) {
-        try {
-            String response = userService.forgotPassword(email);
-            return ResponseEntity.ok(response);
-        } catch (RuntimeException e) {
-            throw  new ConflictException("EMAIL IS DON'T EXISTS");
-        } catch (MessagingException e) {
-            throw new RuntimeException(e);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        String response = userService.forgotPassword(email);
+        return ResponseEntity.ok(response);
     }
     @PreAuthorize("isAuthenticated()")
-    @PutMapping("/resetPassword")
+    @PutMapping("/changePassword")
     public ResponseEntity<ApiResponse> changePassword(@RequestBody ResetPasswordDto request) {
         AuthDto passwordDto = userService.changePassword(request.getUsername(), request.getOldPassword(), request.getNewPassword());
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), passwordDto));
