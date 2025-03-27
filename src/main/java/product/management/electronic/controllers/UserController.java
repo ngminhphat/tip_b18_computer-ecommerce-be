@@ -28,7 +28,7 @@ public class UserController {
     @Operation(summary = "Get all user")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @GetMapping("/getAllUsers")
-    public ResponseEntity<ApiResponse> userList() {
+    public ResponseEntity<ApiResponse> getAllUsers() {
         List<UserDto> users = userService.getAllUsers();
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), users));
     }

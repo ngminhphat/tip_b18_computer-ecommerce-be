@@ -17,9 +17,7 @@ import product.management.electronic.mapper.UserMapper;
 import product.management.electronic.repository.UserRepository;
 import product.management.electronic.services.UserService;
 
-import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -30,8 +28,6 @@ import static product.management.electronic.constants.MessageConstant.*;
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
-    private final ModelMapper modelMapper;
-
 
     @Override
     public UserDetails loadUserByUsername(String username) throws ResourceNotFoundException {
