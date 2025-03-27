@@ -106,14 +106,13 @@ public class UserServiceImpl implements UserService {
         return new AuthDto(user.getId(),user.getUsername(),user.getEmail(),user.getCreateAt());
     }
     @Override
-    public ResponseEntity<Void> forgotPassword(String email) throws MessagingException, IOException {
+    public void forgotPassword(String email) throws MessagingException, IOException {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(()-> new ResourceNotFoundException("Email not found!"));
         String newPassword = generateRandomPassword();
         user.setPassword(passwordEncoder.encode(newPassword));
         userRepository.save(user);
         sendEmailResetPassword(email,"Quên mật khẩu","Mật khẩu mới của bạn là: "+newPassword,user.getUsername());
-        return ResponseEntity.ok().build();
     }
 
     public String generateRandomPassword() {
