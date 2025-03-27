@@ -3,14 +3,16 @@ import jakarta.mail.MessagingException;
 import org.springframework.security.core.userdetails.UserDetails;
 import product.management.electronic.dto.AuthDto;
 import product.management.electronic.dto.RegisterDto;
+import product.management.electronic.dto.UserDto;
 import product.management.electronic.entities.User;
+import java.util.List;
 
 import java.io.IOException;
 
 public interface UserService {
-    UserDetails loadUserByUsername(String email);
+    UserDetails loadUserByUsername(String username);
 
-    User findByUsername(String username);
+    UserDto findByUsername(String username);
 
     User getUserByRefreshToken(String refreshToken);
 
@@ -21,4 +23,6 @@ public interface UserService {
     String forgotPassword(String email) throws MessagingException, IOException;
     void sendEmail(String to, String subject,String content,String username) throws MessagingException, IOException;
     String generateRandomPassword();
+    List<UserDto> getAllUsers();
+    UserDto getUserById(String id);
 }

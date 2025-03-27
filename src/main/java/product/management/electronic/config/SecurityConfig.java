@@ -15,15 +15,25 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.security.web.authentication.Http403ForbiddenEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.authentication.Http403ForbiddenEntryPoint;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-import product.management.electronic.constants.AppConstant;
 
+import product.management.electronic.constants.AppConstant;
+import product.management.electronic.exceptions.GlobalExceptionHandler;
+
+@EnableMethodSecurity
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
+
+    private final GlobalExceptionHandler globalExceptionHandler;
+
+    public SecurityConfig(GlobalExceptionHandler globalExceptionHandler) {
+        this.globalExceptionHandler = globalExceptionHandler;
+    }
 
     @Bean
     public JwtAuthenticationFilter jwtAuthenticationFilter() {
@@ -57,11 +67,17 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(AppConstant.WHITE_LIST_URL).permitAll()
-//                        .requestMatchers(AppConstant.WHITE_LIST_URL_USER).hasAuthority("ROLE_USER")
-//                        .requestMatchers(AppConstant.WHITE_LIST_URL_ADMIN).hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/api/users/getAllUsers").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/api/users/get/*").hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )
+                .exceptionHandling(exception -> exception
+                        .accessDeniedHandler(globalExceptionHandler)
+                        .authenticationEntryPoint(new Http403ForbiddenEntryPoint())
+                )
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class);
+
         return http.build();
     }
 }

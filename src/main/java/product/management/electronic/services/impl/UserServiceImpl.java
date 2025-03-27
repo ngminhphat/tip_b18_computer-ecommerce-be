@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
+import org.modelmapper.ModelMapper;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -13,6 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import product.management.electronic.dto.AuthDto;
 import product.management.electronic.dto.RegisterDto;
+import product.management.electronic.dto.UserDto;
 import product.management.electronic.entities.User;
 import product.management.electronic.exceptions.BadRequestException;
 import product.management.electronic.exceptions.ConflictException;
@@ -27,6 +29,8 @@ import java.nio.file.Files;
 import java.security.SecureRandom;
 import java.util.List;
 import java.util.Optional;
+import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 import static product.management.electronic.constants.MessageConstant.*;
@@ -42,6 +46,11 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("User with username " + username + " not found"));
 
+    @Override
+    public UserDetails loadUserByUsername(String username) throws ResourceNotFoundException {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new ResourceNotFoundException("User with username " + username + " not found"));
+
         List<GrantedAuthority> authorities = user.getRole().stream()
                 .map(role -> new SimpleGrantedAuthority(role.getName().name()))
                 .collect(Collectors.toList());
@@ -53,18 +62,17 @@ public class UserServiceImpl implements UserService {
         );
     }
 
-    public User findByUsername(String username) {
-        Optional<User> optionalUser = userRepository.findByUsername(username);
-        if (!optionalUser.isPresent()) {
-            throw new BadRequestException(VALUE_NO_EXIST);
-        }
-        return optionalUser.get();
+    public UserDto findByUsername(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+        return userMapper.toLoginDto(user);
     }
 
     public User getUserByRefreshToken(String refreshToken) {
         return userRepository.findByRefreshToken(refreshToken)
                 .orElseThrow(() -> new BadRequestException(TOKEN_INVALID));
     }
+
 
     public void save(User user) {
         userRepository.save(user);
@@ -79,7 +87,7 @@ public class UserServiceImpl implements UserService {
         }
         User user = userMapper.toEntity(request);
         userRepository.save(user);
-        return new AuthDto(user.getId(),user.getUsername(),user.getEmail(),user.getCreateAt());
+        return new AuthDto(user.getId(), user.getUsername(), user.getEmail(), user.getCreateAt());
     }
     @Override
     public AuthDto changePassword(String username, String oldPassword, String newPassword) {
@@ -131,5 +139,18 @@ public class UserServiceImpl implements UserService {
                 .replace("{{USER_NAME}}",username);
         helper.setText(htmlContent, true);
         mailSender.send(message);
+    }
+
+
+    @Override
+    public List<UserDto> getAllUsers() {
+        return userMapper.toListDto(userRepository.findAll());
+    }
+
+    @Override
+    public UserDto getUserById(String id) {
+        User user = userRepository.findUserById(UUID.fromString(id))
+                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+        return userMapper.toDto(user);
     }
 }
