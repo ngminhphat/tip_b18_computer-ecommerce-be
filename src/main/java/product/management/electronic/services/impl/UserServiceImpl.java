@@ -108,7 +108,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public String forgotPassword(String email) throws MessagingException, IOException {
         User user = userRepository.findByEmail(email)
-                .orElseThrow(()-> new ConflictException("EMAIL DON'T EXISTS"));
+                .orElseThrow(()-> new BadRequestException("Email not found!"));
         String newPassword = generateRandomPassword();
         user.setPassword(passwordEncoder.encode(newPassword));
         userRepository.save(user);
