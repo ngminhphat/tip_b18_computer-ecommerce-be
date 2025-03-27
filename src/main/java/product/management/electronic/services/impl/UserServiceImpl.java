@@ -74,21 +74,19 @@ public class UserServiceImpl implements UserService {
         }
         User user = userMapper.toEntity(request);
         userRepository.save(user);
-        return new AuthDto(user.getId(),user.getUsername(),user.getEmail(),user.getCreateAt());
+        return new AuthDto(user.getId(), user.getUsername(), user.getEmail(), user.getCreateAt());
     }
 
     @Override
     public List<UserDto> getAllUsers() {
-        return UserMapper.toListDto(userRepository.findAll());
+        return userMapper.toListDto(userRepository.findAll());
     }
 
     @Override
     public UserDto getUserById(String id) {
-        Optional<User> user = userRepository.findUserById(UUID.fromString(id));
-        if (user.isPresent()) {
-            return UserMapper.toDto(user.get());
-        } else {
-            throw new BadRequestException(VALUE_NO_EXIST);
-        }
+        User user = userRepository.findUserById(UUID.fromString(id))
+                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+        return userMapper.toDto(user);
     }
+
 }

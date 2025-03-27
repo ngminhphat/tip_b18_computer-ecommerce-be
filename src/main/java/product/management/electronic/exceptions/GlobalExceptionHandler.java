@@ -1,21 +1,33 @@
 package product.management.electronic.exceptions;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.web.access.AccessDeniedHandler;
+import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
+
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 import product.management.electronic.response.ErrorResponse;
+
 import static product.management.electronic.constants.MessageConstant.ACCESS_DENIED;
 
 @ControllerAdvice
-public class GlobalExceptionHandler {
+@Component
+public class GlobalExceptionHandler implements AccessDeniedHandler {
+
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     private ResponseEntity<ErrorResponse> buildErrorResponse(Exception e, HttpStatus status, String error, WebRequest request) {
         ErrorResponse errorResponse = new ErrorResponse(
@@ -49,18 +61,27 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(UnauthorizedException.class)
-    public ResponseEntity<ErrorResponse> handleAuthorizationException(UnauthorizedException e, WebRequest request) {
-        return buildErrorResponse(e, HttpStatus.UNAUTHORIZED, "Unauthorized", request);
+    public ResponseEntity<ErrorResponse> handleUnauthorizedException(UnauthorizedException ex, WebRequest request) {
+        return buildErrorResponse(ex, HttpStatus.UNAUTHORIZED, "Unauthorized", request);
     }
 
-    @ExceptionHandler(AccessDeniedException.class)
-    public ResponseEntity<Map<String, Object>> handleAccessDeniedException(AccessDeniedException ex, WebRequest request) {
+    @Override
+    public void handle(HttpServletRequest request, HttpServletResponse response,
+                       AccessDeniedException accessDeniedException) throws IOException {
+        response.setStatus(HttpStatus.FORBIDDEN.value());
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
         Map<String, Object> errorDetails = new LinkedHashMap<>();
         errorDetails.put("timestamp", LocalDateTime.now().toString());
         errorDetails.put("status", HttpStatus.FORBIDDEN.value());
         errorDetails.put("error", "FORBIDDEN");
         errorDetails.put("message", ACCESS_DENIED);
-        errorDetails.put("path", request.getDescription(false));
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorDetails);
+        errorDetails.put("path", request.getRequestURI());
+
+        try (PrintWriter writer = response.getWriter()) {
+            writer.write(objectMapper.writeValueAsString(errorDetails));
+            writer.flush();
+        }
     }
 }

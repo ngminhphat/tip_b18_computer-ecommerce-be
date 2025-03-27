@@ -26,11 +26,11 @@ public class UserMapper {
         this.roleRepository = roleRepository;
     }
 
-    public static List<UserDto> toListDto(List<User> users) {
-        return users.stream().map(UserMapper::toDto).collect(Collectors.toList());
+    public List<UserDto> toListDto(List<User> users) {
+        return users.stream().map(this::toDto).collect(Collectors.toList());
     }
 
-    public static UserDto toDto(User user) {
+    public UserDto toDto(User user) {
         return new UserDto(
                 user.getId().toString(),
                 user.getUsername(),
@@ -75,7 +75,7 @@ public class UserMapper {
         return user;
     }
 
-    public static UserDto toLoginDto(User user) {
+    public UserDto toLoginDto(User user) {
         return new UserDto(
                 user.getId().toString(),
                 user.getUsername(),
