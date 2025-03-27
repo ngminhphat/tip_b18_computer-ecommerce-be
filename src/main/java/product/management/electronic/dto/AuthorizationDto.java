@@ -1,11 +1,8 @@
 package product.management.electronic.dto;
-
 import lombok.Data;
 import product.management.electronic.entities.Role;
-
 import java.util.Set;
-import java.util.UUID;
-import product.management.electronic.entities.Role;
+
 
 
 @Data
