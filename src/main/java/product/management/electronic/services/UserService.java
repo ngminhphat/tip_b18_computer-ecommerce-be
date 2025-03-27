@@ -20,7 +20,7 @@ public interface UserService {
 
     AuthDto registerUser(RegisterDto request);
     AuthDto changePassword(String username, String oldPassword, String newPassword);
-    String forgotPassword(String email) throws MessagingException, IOException;
+    ResponseEntity<Void> forgotPassword(String email) throws MessagingException, IOException;
     void sendEmail(String to, String subject,String content,String username) throws MessagingException, IOException;
     String generateRandomPassword();
     List<UserDto> getAllUsers();
