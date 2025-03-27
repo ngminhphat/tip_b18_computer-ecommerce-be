@@ -48,6 +48,11 @@ public class GlobalExceptionHandler {
         return buildErrorResponse(e, HttpStatus.FORBIDDEN, "Forbidden", request);
     }
 
+    @ExceptionHandler(UnauthorizedException.class)
+    public ResponseEntity<ErrorResponse> handleAuthorizationException(UnauthorizedException e, WebRequest request) {
+        return buildErrorResponse(e, HttpStatus.UNAUTHORIZED, "Unauthorized", request);
+    }
+
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<Map<String, Object>> handleAccessDeniedException(AccessDeniedException ex, WebRequest request) {
         Map<String, Object> errorDetails = new LinkedHashMap<>();
