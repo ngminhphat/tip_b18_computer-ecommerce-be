@@ -92,12 +92,12 @@ public class UserServiceImpl implements UserService {
     @Override
     public AuthDto changePassword(String username, String oldPassword, String newPassword) {
         if (newPassword == null) {
-            throw new ConflictException("New password cannot be null!");
+            throw new BadRequestException("New password cannot be null!");
         }
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new ConflictException("User not found!"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found!"));
         if (!passwordEncoder.matches(oldPassword, user.getPassword())) {
-            throw new ConflictException("Old password is not correct!");
+            throw new BadRequestException("Old password is not correct!");
         }
         else{
             user.setPassword(passwordEncoder.encode(newPassword));
@@ -106,14 +106,14 @@ public class UserServiceImpl implements UserService {
         return new AuthDto(user.getId(),user.getUsername(),user.getEmail(),user.getCreateAt());
     }
     @Override
-    public String forgotPassword(String email) throws MessagingException, IOException {
+    public ResponseEntity<Void> forgotPassword(String email) throws MessagingException, IOException {
         User user = userRepository.findByEmail(email)
-                .orElseThrow(()-> new BadRequestException("Email not found!"));
+                .orElseThrow(()-> new ResourceNotFoundException("Email not found!"));
         String newPassword = generateRandomPassword();
         user.setPassword(passwordEncoder.encode(newPassword));
         userRepository.save(user);
-        sendEmail(email,"Quên mật khẩu","Mật khẩu mới của bạn là: "+newPassword,user.getUsername());
-        return "Mật khẩu mới đã được gửi đến email của bạn!";
+        sendEmailResetPassword(email,"Quên mật khẩu","Mật khẩu mới của bạn là: "+newPassword,user.getUsername());
+        return ResponseEntity.ok().build();
     }
 
     public String generateRandomPassword() {
