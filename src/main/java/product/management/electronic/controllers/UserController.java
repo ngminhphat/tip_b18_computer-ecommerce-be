@@ -30,9 +30,9 @@ import java.util.stream.Collectors;
 public class UserController {
     private final UserService userService;
     @PostMapping("/forgotPassword")
-    public ResponseEntity<Void> forgotPassword(@RequestParam String email) throws MessagingException, IOException {
+    public ResponseEntity<ApiResponse> forgotPassword(@RequestParam String email) throws MessagingException, IOException {
         userService.forgotPassword(email);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), "Check your email"));
     }
     @PreAuthorize("isAuthenticated()")
     @PutMapping("/changePassword")
