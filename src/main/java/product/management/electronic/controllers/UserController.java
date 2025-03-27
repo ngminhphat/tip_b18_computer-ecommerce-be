@@ -1,21 +1,26 @@
+
 package product.management.electronic.controllers;
+
+import jakarta.mail.MessagingException;
+import org.springframework.web.bind.annotation.*;
+import product.management.electronic.dto.AuthDto;
+import product.management.electronic.dto.ResetPasswordDto;
+import product.management.electronic.exceptions.ConflictException;
+
+
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.web.bind.annotation.PathVariable;
 import product.management.electronic.dto.UserDto;
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import product.management.electronic.entities.User;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.UserService;
 
 import java.util.*;
+import java.io.IOException;
 import java.util.stream.Collectors;
 
 
@@ -24,7 +29,17 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
-
+    @PostMapping("/forgotPassword")
+    public ResponseEntity<ApiResponse> forgotPassword(@RequestParam String email) throws MessagingException, IOException {
+        userService.forgotPassword(email);
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), "Check your email"));
+    }
+    @PreAuthorize("isAuthenticated()")
+    @PutMapping("/changePassword")
+    public ResponseEntity<ApiResponse> changePassword(@RequestBody ResetPasswordDto request) {
+        AuthDto passwordDto = userService.changePassword(request.getUsername(), request.getOldPassword(), request.getNewPassword());
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), passwordDto));
+    }
     @Operation(summary = "Get all user")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @GetMapping("/getAllUsers")
