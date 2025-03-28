@@ -9,7 +9,6 @@ import product.management.electronic.entities.User;
 import product.management.electronic.enums.RoleType;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.repository.RoleRepository;
-
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -36,7 +35,6 @@ public class UserMapper {
                 user.getPhone(),
                 user.getAddress(),
                 user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
-                user.isActive(),
                 user.getCreateAt()
         );
     }
@@ -57,9 +55,7 @@ public class UserMapper {
         user.setFullname(request.getFullname());
         user.setUsername(request.getUsername());
         user.setEmail(request.getEmail());
-        if(request.getPassword() != null){
-            user.setPassword(passwordEncoder.encode(request.getPassword()));
-        }
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setPhone(request.getPhone());
         user.setAddress(request.getAddress());
         Set<Role> roles = new HashSet<>();
@@ -95,7 +91,6 @@ public class UserMapper {
                 user.getPhone(),
                 user.getAddress(),
                 user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
-                user.isActive(),
                 user.getCreateAt()
         );
     }
