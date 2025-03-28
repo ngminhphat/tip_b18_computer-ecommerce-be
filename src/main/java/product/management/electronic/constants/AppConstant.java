@@ -9,10 +9,10 @@ public class AppConstant {
 
     };
     public static final String[] WHITE_LIST_URL_USER={
-            "/api/user/resetPassword",
+            "/api/user/changePassword",
     };
     public static final String[] WHITE_LIST_URL_ADMIN={
-            "/api/user/resetPassword",
+            "/api/user/changePassword",
     };
     private AppConstant() {
     }

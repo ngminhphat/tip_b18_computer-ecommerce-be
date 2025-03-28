@@ -2,6 +2,7 @@ package product.management.electronic.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import jakarta.mail.MessagingException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,6 +12,8 @@ import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.AuthService;
 import product.management.electronic.services.JwtTokenService;
 import product.management.electronic.services.UserService;
+
+import java.io.IOException;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -26,11 +29,14 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<AuthDto> registerUser(@RequestBody RegisterDto signupRequest) {
+    public ResponseEntity<AuthDto> registerUser(@RequestBody RegisterDto signupRequest) throws MessagingException, IOException {
         AuthDto response = userService.registerUser(signupRequest);
         return ResponseEntity.ok(response);
     }
-
+    @GetMapping("/activate")
+    public void activateAccount(@RequestParam String token) {
+        userService.activateAccount(token);
+    }
     @Operation(summary = "Login")
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<LoginDto>> login(@RequestBody AuthenticationDto authenticationDto) {

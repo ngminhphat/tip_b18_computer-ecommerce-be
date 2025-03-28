@@ -29,7 +29,9 @@ public class UserMapper {
         user.setFullname(request.getFullname());
         user.setUsername(request.getUsername());
         user.setEmail(request.getEmail());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        if(request.getPassword() != null){
+            user.setPassword(passwordEncoder.encode(request.getPassword()));
+        }
         user.setPhone(request.getPhone());
         user.setAddress(request.getAddress());
         // Xử lý phân quyền

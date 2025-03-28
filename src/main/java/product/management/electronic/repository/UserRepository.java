@@ -19,4 +19,5 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     Optional<User> findByRefreshToken(String refreshToken);
     Optional<User> findByEmail(String email);
+    Optional<User> findByActivationToken(String token);
 }
