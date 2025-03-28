@@ -9,11 +9,7 @@ import product.management.electronic.entities.User;
 import product.management.electronic.enums.RoleType;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.repository.RoleRepository;
-
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Component
@@ -39,9 +35,19 @@ public class UserMapper {
                 user.getPhone(),
                 user.getAddress(),
                 user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
-                user.isActive(),
                 user.getCreateAt()
         );
+    }
+
+    public User toEntity(UserDto userDto) {
+        User user = new User();
+        user.setId(UUID.fromString(userDto.getId()));
+        user.setUsername(userDto.getUsername());
+        user.setFullname(userDto.getFullname());
+        user.setEmail(userDto.getEmail());
+        user.setPhone(userDto.getPhone());
+        user.setAddress(userDto.getAddress());
+        return user;
     }
 
     public User toEntity(RegisterDto request) {
@@ -49,9 +55,7 @@ public class UserMapper {
         user.setFullname(request.getFullname());
         user.setUsername(request.getUsername());
         user.setEmail(request.getEmail());
-        if(request.getPassword() != null){
-            user.setPassword(passwordEncoder.encode(request.getPassword()));
-        }
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setPhone(request.getPhone());
         user.setAddress(request.getAddress());
         Set<Role> roles = new HashSet<>();
@@ -87,7 +91,6 @@ public class UserMapper {
                 user.getPhone(),
                 user.getAddress(),
                 user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
-                user.isActive(),
                 user.getCreateAt()
         );
     }

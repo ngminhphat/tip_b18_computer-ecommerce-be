@@ -55,9 +55,11 @@ public class User implements UserDetails {
         this.createAt = LocalDateTime.now();
     }
 
-    @Override
+   @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        return role.stream()
+                .map(r -> new SimpleGrantedAuthority(r.getName().name()))
+                .collect(Collectors.toList());
     }
 
     @Override
