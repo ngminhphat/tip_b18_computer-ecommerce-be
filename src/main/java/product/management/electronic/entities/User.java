@@ -37,6 +37,9 @@ public class User implements UserDetails {
     private String password;
     private String phone;
     private String address;
+    @Column(nullable = false)
+    private boolean isActive = false;
+    private String activationToken;
     @Column
     private String refreshToken;
     @ManyToMany(fetch = FetchType.EAGER)
