@@ -22,6 +22,7 @@ public class UserDto {
     private String phone;
     private String address;
     private Set<String> roles;
+    private boolean isActive;
     private LocalDateTime createAt;
 
 }

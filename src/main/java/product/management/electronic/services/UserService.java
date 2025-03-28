@@ -18,11 +18,13 @@ public interface UserService {
 
     void save(User user);
 
-    AuthDto registerUser(RegisterDto request);
+    AuthDto registerUser(RegisterDto request) throws MessagingException, IOException;
     AuthDto changePassword(String username, String oldPassword, String newPassword);
     void forgotPassword(String email) throws MessagingException, IOException;
-    void sendEmail(String to, String subject,String content,String username) throws MessagingException, IOException;
+    void sendEmailResetPassword(String to, String subject,String content,String username) throws MessagingException, IOException;
     String generateRandomPassword();
+    void sendEmailActivation(String to, String username,String token) throws MessagingException, IOException;
+    void activateAccount(String token);
     List<UserDto> getAllUsers();
     UserDto getUserById(String id);
 }

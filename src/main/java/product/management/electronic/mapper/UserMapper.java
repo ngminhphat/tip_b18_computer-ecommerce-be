@@ -39,6 +39,7 @@ public class UserMapper {
                 user.getPhone(),
                 user.getAddress(),
                 user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
+                user.isActive(),
                 user.getCreateAt()
         );
     }
@@ -48,7 +49,9 @@ public class UserMapper {
         user.setFullname(request.getFullname());
         user.setUsername(request.getUsername());
         user.setEmail(request.getEmail());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        if(request.getPassword() != null){
+            user.setPassword(passwordEncoder.encode(request.getPassword()));
+        }
         user.setPhone(request.getPhone());
         user.setAddress(request.getAddress());
         Set<Role> roles = new HashSet<>();
@@ -84,8 +87,8 @@ public class UserMapper {
                 user.getPhone(),
                 user.getAddress(),
                 user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
+                user.isActive(),
                 user.getCreateAt()
         );
     }
-
 }

@@ -2,11 +2,11 @@
 package product.management.electronic.controllers;
 
 import jakarta.mail.MessagingException;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import product.management.electronic.dto.AuthDto;
 import product.management.electronic.dto.ResetPasswordDto;
 import product.management.electronic.exceptions.ConflictException;
-
 
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.HttpStatus;
@@ -15,14 +15,11 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import product.management.electronic.dto.UserDto;
 import org.springframework.security.access.prepost.PreAuthorize;
-import product.management.electronic.entities.User;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.UserService;
 
 import java.util.*;
 import java.io.IOException;
-import java.util.stream.Collectors;
-
 
 @RestController
 @RequestMapping("/api/users")
