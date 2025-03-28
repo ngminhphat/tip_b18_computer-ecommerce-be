@@ -16,4 +16,6 @@ public class AuthDto {
     private String username;
     private String email;
     private LocalDateTime createdAt;
+
+
 }

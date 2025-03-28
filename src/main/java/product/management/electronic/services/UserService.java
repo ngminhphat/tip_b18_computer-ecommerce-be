@@ -1,10 +1,12 @@
 package product.management.electronic.services;
+
 import org.springframework.security.core.userdetails.UserDetails;
 import product.management.electronic.dto.AuthDto;
 import product.management.electronic.dto.RegisterDto;
 import product.management.electronic.dto.UpdateUserDto;
 import product.management.electronic.dto.UserDto;
 import product.management.electronic.entities.User;
+
 import java.util.List;
 
 public interface UserService {
@@ -22,5 +24,5 @@ public interface UserService {
 
     UserDto getUserById(String id);
 
-    UserDto updateUserById(String id, UpdateUserDto request, String currentUsername, boolean isAdmin);
+    UserDto updateUserById(String id, UpdateUserDto request);
 }

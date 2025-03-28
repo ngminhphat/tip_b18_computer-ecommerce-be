@@ -1,4 +1,5 @@
 package product.management.electronic.controllers;
+
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -12,8 +13,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.UserService;
-import java.util.*;
 
+import java.util.*;
 
 
 @RestController
@@ -29,6 +30,7 @@ public class UserController {
         List<UserDto> users = userService.getAllUsers();
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), users));
     }
+
     @Operation(summary = "Get current user")
     @PreAuthorize("isAuthenticated()")
     @GetMapping("/me")
@@ -47,18 +49,10 @@ public class UserController {
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), userDto));
     }
 
-    @Operation(summary = "Update user information by ID")
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("(#userId == @userServiceImpl.getCurrentUserId()) or hasAuthority('ROLE_ADMIN')")
     @PutMapping("/update/{userId}")
-    public ResponseEntity<ApiResponse> updateUserById(@PathVariable("userId") String userId,
-                                                      @Valid @RequestBody UpdateUserDto request) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String currentUsername = authentication.getName();
-        boolean isAdmin = authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
-
-        UserDto updatedUser = userService.updateUserById(userId, request, currentUsername, isAdmin);
+    public ResponseEntity<ApiResponse> updateUserById(@PathVariable("userId") String userId, @Valid @RequestBody UpdateUserDto request) {
+        UserDto updatedUser = userService.updateUserById(userId, request);
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), updatedUser));
     }
-
 }

@@ -2,8 +2,10 @@ package product.management.electronic.services.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import product.management.electronic.dto.AuthDto;
@@ -31,33 +33,20 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
-    @Override
     public UserDetails loadUserByUsername(String username) throws ResourceNotFoundException {
-        User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("User with username " + username + " not found"));
-
-        List<GrantedAuthority> authorities = user.getRole().stream()
-                .map(role -> new SimpleGrantedAuthority(role.getName().name()))
-                .collect(Collectors.toList());
-
-        return new org.springframework.security.core.userdetails.User(
-                user.getUsername(),
-                user.getPassword(),
-                authorities
-        );
+        User user = userRepository.findByUsername(username).orElseThrow(() -> new ResourceNotFoundException(USER_NOTFOUND));
+        List<GrantedAuthority> authorities = user.getRole().stream().map(role -> new SimpleGrantedAuthority(role.getName().name())).collect(Collectors.toList());
+        return new org.springframework.security.core.userdetails.User(user.getUsername(), user.getPassword(), authorities);
     }
 
     public UserDto findByUsername(String username) {
-        User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+        User user = userRepository.findByUsername(username).orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
         return userMapper.toLoginDto(user);
     }
 
     public User getUserByRefreshToken(String refreshToken) {
-        return userRepository.findByRefreshToken(refreshToken)
-                .orElseThrow(() -> new BadRequestException(TOKEN_INVALID));
+        return userRepository.findByRefreshToken(refreshToken).orElseThrow(() -> new BadRequestException(TOKEN_INVALID));
     }
-
 
     public void save(User user) {
         userRepository.save(user);
@@ -82,27 +71,24 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto getUserById(String id) {
-        User user = userRepository.findUserById(UUID.fromString(id))
-                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+        User user = userRepository.findUserById(UUID.fromString(id)).orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
         return userMapper.toDto(user);
     }
 
     @Override
-    public UserDto updateUserById(String id, UpdateUserDto request, String currentUsername, boolean isAdmin) {
-        User user = userRepository.findUserById(UUID.fromString(id))
-                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
-        if (!isAdmin && !user.getUsername().equals(currentUsername)) {
-            throw new ForbiddenException(ACCESS_DENIED);
-        }
+    public UserDto updateUserById(String id, UpdateUserDto request) {
+        User user = userRepository.findUserById(UUID.fromString(id)).orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
         user.setFullname(request.getFullname());
         user.setEmail(request.getEmail());
         user.setPhone(request.getPhone());
         user.setAddress(request.getAddress());
-
         userRepository.save(user);
-
         return userMapper.toDto(user);
     }
 
-
+    public String getCurrentUserId() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        User user = userRepository.findByUsername(authentication.getName()).orElseThrow(() -> new ResourceNotFoundException(USER_NOTFOUND));
+        return user.getId().toString();
+    }
 }
