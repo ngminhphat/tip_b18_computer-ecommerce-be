@@ -30,5 +30,5 @@ public interface UserService {
 
     UserDto getUserById(String id);
 
-    UserDto updateUserById(String id, UpdateUserDto request, String currentUsername, boolean isAdmin);
+   UserDto updateUserById(String id, UpdateUserDto request);
 }
