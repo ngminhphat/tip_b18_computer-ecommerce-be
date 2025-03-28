@@ -3,6 +3,7 @@ package product.management.electronic.mapper;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import product.management.electronic.dto.RegisterDto;
+import product.management.electronic.dto.UserDto;
 import product.management.electronic.entities.Role;
 import product.management.electronic.entities.User;
 import product.management.electronic.enums.RoleType;
@@ -11,6 +12,7 @@ import product.management.electronic.repository.RoleRepository;
 
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -24,6 +26,24 @@ public class UserMapper {
         this.roleRepository = roleRepository;
     }
 
+    public List<UserDto> toListDto(List<User> users) {
+        return users.stream().map(this::toDto).collect(Collectors.toList());
+    }
+
+    public UserDto toDto(User user) {
+        return new UserDto(
+                user.getId().toString(),
+                user.getUsername(),
+                user.getFullname(),
+                user.getEmail(),
+                user.getPhone(),
+                user.getAddress(),
+                user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
+                user.isActive(),
+                user.getCreateAt()
+        );
+    }
+
     public User toEntity(RegisterDto request) {
         User user = new User();
         user.setFullname(request.getFullname());
@@ -34,7 +54,6 @@ public class UserMapper {
         }
         user.setPhone(request.getPhone());
         user.setAddress(request.getAddress());
-        // Xử lý phân quyền
         Set<Role> roles = new HashSet<>();
         if (request.getRoles() == null || request.getRoles().isEmpty() || request.getRoles().contains("string")) {
             roles.add(roleRepository.findByName(RoleType.ROLE_USER)
@@ -58,4 +77,19 @@ public class UserMapper {
         user.setRole(roles);
         return user;
     }
+
+    public UserDto toLoginDto(User user) {
+        return new UserDto(
+                user.getId().toString(),
+                user.getUsername(),
+                user.getFullname(),
+                user.getEmail(),
+                user.getPhone(),
+                user.getAddress(),
+                user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
+                user.isActive(),
+                user.getCreateAt()
+        );
+    }
+
 }

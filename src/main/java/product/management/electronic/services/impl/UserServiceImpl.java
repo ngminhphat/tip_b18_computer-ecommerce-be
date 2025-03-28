@@ -4,7 +4,6 @@ import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.http.ResponseEntity;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.security.core.GrantedAuthority;
@@ -14,6 +13,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import product.management.electronic.dto.AuthDto;
 import product.management.electronic.dto.RegisterDto;
+import product.management.electronic.dto.UserDto;
 import product.management.electronic.entities.User;
 import product.management.electronic.exceptions.BadRequestException;
 import product.management.electronic.exceptions.ConflictException;
@@ -55,12 +55,10 @@ public class UserServiceImpl implements UserService {
         );
     }
 
-    public User findByUsername(String username) {
-        Optional<User> optionalUser = userRepository.findByUsername(username);
-        if (!optionalUser.isPresent()) {
-            throw new BadRequestException(VALUE_NO_EXIST);
-        }
-        return optionalUser.get();
+    public UserDto findByUsername(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+        return userMapper.toLoginDto(user);
     }
 
     public User getUserByRefreshToken(String refreshToken) {
@@ -111,7 +109,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public AuthDto changePassword(String username, String oldPassword, String newPassword) {
         if (newPassword == null) {
-            throw new BadRequestException("New password cannot be null!");
+            throw new ConflictException("New password cannot be null!");
         }
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found!"));
@@ -175,5 +173,17 @@ public class UserServiceImpl implements UserService {
                 .replace("{{USER_NAME}}",username);
         helper.setText(htmlContent, true);
         mailSender.send(message);
+    }
+
+    @Override
+    public List<UserDto> getAllUsers() {
+        return userMapper.toListDto(userRepository.findAll());
+    }
+
+    @Override
+    public UserDto getUserById(String id) {
+        User user = userRepository.findUserById(UUID.fromString(id))
+                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+        return userMapper.toDto(user);
     }
 }

@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
+import product.management.electronic.dto.UserDto;
 import product.management.electronic.entities.User;
 import product.management.electronic.exceptions.UnauthorizedException;
 import product.management.electronic.services.JwtTokenService;
@@ -40,12 +41,13 @@ public class JwtTokenServiceImpl implements JwtTokenService {
     private final UserService userService;
 
     public String createToken(String userName) {
-        User user = userService.findByUsername(userName);
+        UserDto user = userService.findByUsername(userName);
         LocalDateTime nowInVietnam = LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh")).plusHours(1);
         long epochSeconds = nowInVietnam.toEpochSecond(ZoneOffset.ofHours(7));
         JSONObject payload = new JSONObject();
         payload.put("userName", user.getUsername());
-        payload.put("role", user.getRole().iterator().next().getName().name());
+        String role = user.getRoles().isEmpty() ? "USER" : user.getRoles().iterator().next();
+        payload.put("role", role);
         payload.put("exp", epochSeconds);
         payload.put("jwtId", UUID.randomUUID().toString());
         String signature = hmacSha256(encode(JWT_HEADER.getBytes()) + "." + encode(payload.toString().getBytes()), this.secret);
@@ -81,7 +83,6 @@ public class JwtTokenServiceImpl implements JwtTokenService {
         return refreshToken(userName);
     }
 
-
     public boolean verifyExpiration(String authToken) {
         try {
             JWT jwt = JWTParser.parse(authToken);
@@ -98,6 +99,7 @@ public class JwtTokenServiceImpl implements JwtTokenService {
     public static String encode(byte[] bytes) {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
+
     public String hmacSha256(String data, String secret) {
         if (secret == null || secret.isEmpty()) {
             throw new IllegalArgumentException("Secret key cannot be null or empty");
@@ -113,14 +115,16 @@ public class JwtTokenServiceImpl implements JwtTokenService {
             throw new IllegalStateException("HMAC SHA256 algorithm error", ex);
         }
     }
+
     public String refreshToken(String userName) {
-        User user = userService.findByUsername(userName);
+        UserDto user = userService.findByUsername(userName);
         ZoneId vietnamZoneId = ZoneId.of("Asia/Ho_Chi_Minh");
         LocalDateTime nowInVietnam = LocalDateTime.now(vietnamZoneId).plusHours(24);
         long epochSeconds = nowInVietnam.toEpochSecond(ZoneOffset.ofHours(7));
         JSONObject payload = new JSONObject();
         payload.put("userName", user.getUsername());
-        payload.put("role", user.getRole().iterator().next().getName());
+        String role = user.getRoles().isEmpty() ? "USER" : user.getRoles().iterator().next();
+        payload.put("role", role);
         payload.put("exp", epochSeconds);
         if (this.secret == null || this.secret.isEmpty()) {
             throw new IllegalStateException("JWT_SECRET is not configured.");

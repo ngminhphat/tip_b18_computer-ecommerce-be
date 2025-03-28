@@ -34,8 +34,9 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
     @GetMapping("/activate")
-    public void activateAccount(@RequestParam String token) {
+    public ResponseEntity<ApiResponse> activateAccount(@RequestParam String token) {
         userService.activateAccount(token);
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), "Active Successfully"));
     }
     @Operation(summary = "Login")
     @PostMapping("/login")

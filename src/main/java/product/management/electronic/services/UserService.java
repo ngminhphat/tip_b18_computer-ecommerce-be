@@ -1,17 +1,18 @@
 package product.management.electronic.services;
 import jakarta.mail.MessagingException;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.UserDetails;
 import product.management.electronic.dto.AuthDto;
 import product.management.electronic.dto.RegisterDto;
+import product.management.electronic.dto.UserDto;
 import product.management.electronic.entities.User;
+import java.util.List;
 
 import java.io.IOException;
 
 public interface UserService {
-    UserDetails loadUserByUsername(String email);
+    UserDetails loadUserByUsername(String username);
 
-    User findByUsername(String username);
+    UserDto findByUsername(String username);
 
     User getUserByRefreshToken(String refreshToken);
 
@@ -24,4 +25,6 @@ public interface UserService {
     String generateRandomPassword();
     void sendEmailActivation(String to, String username,String token) throws MessagingException, IOException;
     void activateAccount(String token);
+    List<UserDto> getAllUsers();
+    UserDto getUserById(String id);
 }
