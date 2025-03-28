@@ -26,7 +26,6 @@ import product.management.electronic.exceptions.GlobalExceptionHandler;
 @EnableMethodSecurity
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity
 public class SecurityConfig {
 
     private final GlobalExceptionHandler globalExceptionHandler;

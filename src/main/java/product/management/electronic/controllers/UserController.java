@@ -11,12 +11,10 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import product.management.electronic.entities.User;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.UserService;
-
 import java.util.*;
-import java.util.stream.Collectors;
+
 
 
 @RestController
