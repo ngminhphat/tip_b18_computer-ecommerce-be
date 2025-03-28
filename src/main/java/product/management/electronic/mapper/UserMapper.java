@@ -10,10 +10,7 @@ import product.management.electronic.enums.RoleType;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.repository.RoleRepository;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Component
@@ -41,6 +38,17 @@ public class UserMapper {
                 user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
                 user.getCreateAt()
         );
+    }
+
+    public User toEntity(UserDto userDto) {
+        User user = new User();
+        user.setId(UUID.fromString(userDto.getId()));
+        user.setUsername(userDto.getUsername());
+        user.setFullname(userDto.getFullname());
+        user.setEmail(userDto.getEmail());
+        user.setPhone(userDto.getPhone());
+        user.setAddress(userDto.getAddress());
+        return user;
     }
 
     public User toEntity(RegisterDto request) {

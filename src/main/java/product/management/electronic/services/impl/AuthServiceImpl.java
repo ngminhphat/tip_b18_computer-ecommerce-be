@@ -56,4 +56,5 @@ public class AuthServiceImpl implements AuthService {
             userService.save(user);
         }
     }
+
 }
