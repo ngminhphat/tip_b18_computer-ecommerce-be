@@ -35,6 +35,7 @@ public class UserMapper {
                 user.getPhone(),
                 user.getAddress(),
                 user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
+                user.isActive(),
                 user.getCreateAt()
         );
     }
@@ -91,6 +92,7 @@ public class UserMapper {
                 user.getPhone(),
                 user.getAddress(),
                 user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
+                user.isActive(),
                 user.getCreateAt()
         );
     }
