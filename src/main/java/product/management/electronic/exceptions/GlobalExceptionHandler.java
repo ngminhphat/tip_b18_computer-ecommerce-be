@@ -31,13 +31,7 @@ public class GlobalExceptionHandler implements AccessDeniedHandler {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     private ResponseEntity<ErrorResponse> buildErrorResponse(Exception e, HttpStatus status, String error, WebRequest request) {
-        ErrorResponse errorResponse = new ErrorResponse(
-                LocalDateTime.now(),
-                status.value(),
-                error,
-                e.getMessage(),
-                request.getDescription(false)
-        );
+        ErrorResponse errorResponse = new ErrorResponse(LocalDateTime.now(), status.value(), error, e.getMessage(), request.getDescription(false));
         return ResponseEntity.status(status).body(errorResponse);
     }
 
@@ -72,8 +66,7 @@ public class GlobalExceptionHandler implements AccessDeniedHandler {
     }
 
     @Override
-    public void handle(HttpServletRequest request, HttpServletResponse response,
-                       AccessDeniedException accessDeniedException) throws IOException {
+    public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) throws IOException {
         response.setStatus(HttpStatus.FORBIDDEN.value());
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
