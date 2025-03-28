@@ -11,13 +11,9 @@ import java.io.IOException;
 
 public interface UserService {
     UserDetails loadUserByUsername(String username);
-
     UserDto findByUsername(String username);
-
     User getUserByRefreshToken(String refreshToken);
-
     void save(User user);
-
     AuthDto registerUser(RegisterDto request) throws MessagingException, IOException;
     AuthDto changePassword(String username, String oldPassword, String newPassword);
     void forgotPassword(String email) throws MessagingException, IOException;
