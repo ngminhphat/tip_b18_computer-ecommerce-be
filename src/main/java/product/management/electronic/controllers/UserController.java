@@ -1,16 +1,15 @@
 package product.management.electronic.controllers;
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.*;
+import product.management.electronic.dto.UpdateUserDto;
 import product.management.electronic.dto.UserDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.UserService;
 import java.util.*;
@@ -46,6 +45,20 @@ public class UserController {
     public ResponseEntity<ApiResponse> getUser(@PathVariable("userId") String userId) {
         UserDto userDto = userService.getUserById(userId);
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), userDto));
+    }
+
+    @Operation(summary = "Update user information by ID")
+    @PreAuthorize("isAuthenticated()")
+    @PutMapping("/update/{userId}")
+    public ResponseEntity<ApiResponse> updateUserById(@PathVariable("userId") String userId,
+                                                      @Valid @RequestBody UpdateUserDto request) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String currentUsername = authentication.getName();
+        boolean isAdmin = authentication.getAuthorities().stream()
+                .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
+
+        UserDto updatedUser = userService.updateUserById(userId, request, currentUsername, isAdmin);
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), updatedUser));
     }
 
 }

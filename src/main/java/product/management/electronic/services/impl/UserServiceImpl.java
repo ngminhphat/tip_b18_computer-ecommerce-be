@@ -8,10 +8,12 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import product.management.electronic.dto.AuthDto;
 import product.management.electronic.dto.RegisterDto;
+import product.management.electronic.dto.UpdateUserDto;
 import product.management.electronic.dto.UserDto;
 import product.management.electronic.entities.User;
 import product.management.electronic.exceptions.BadRequestException;
 import product.management.electronic.exceptions.ConflictException;
+import product.management.electronic.exceptions.ForbiddenException;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.UserMapper;
 import product.management.electronic.repository.UserRepository;
@@ -84,5 +86,23 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
         return userMapper.toDto(user);
     }
+
+    @Override
+    public UserDto updateUserById(String id, UpdateUserDto request, String currentUsername, boolean isAdmin) {
+        User user = userRepository.findUserById(UUID.fromString(id))
+                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+        if (!isAdmin && !user.getUsername().equals(currentUsername)) {
+            throw new ForbiddenException(ACCESS_DENIED);
+        }
+        user.setFullname(request.getFullname());
+        user.setEmail(request.getEmail());
+        user.setPhone(request.getPhone());
+        user.setAddress(request.getAddress());
+
+        userRepository.save(user);
+
+        return userMapper.toDto(user);
+    }
+
 
 }
