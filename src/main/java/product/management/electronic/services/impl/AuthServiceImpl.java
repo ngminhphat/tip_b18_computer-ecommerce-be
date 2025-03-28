@@ -8,14 +8,11 @@ import product.management.electronic.dto.AuthenticationDto;
 import product.management.electronic.dto.LoginDto;
 import product.management.electronic.entities.User;
 import product.management.electronic.exceptions.BadRequestException;
-import product.management.electronic.exceptions.ConflictException;
 import product.management.electronic.repository.UserRepository;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.AuthService;
 import product.management.electronic.services.JwtTokenService;
 import product.management.electronic.services.UserService;
-
-import java.util.Optional;
 
 import static product.management.electronic.constants.MessageConstant.RESOURCE_NOT_FOUND;
 import static product.management.electronic.constants.MessageConstant.TOKEN_INVALID;
@@ -32,10 +29,6 @@ public class AuthServiceImpl implements AuthService {
     public ApiResponse<LoginDto> login(AuthenticationDto authenticationDto) {
         User user = userRepository.findByUsername(authenticationDto.getUsername())
                 .orElseThrow(() -> new BadRequestException(RESOURCE_NOT_FOUND));
-        if(!user.isActive()){
-            throw new BadRequestException("Account not activated. Please check your email to activate!");
-        }
-
         if (!passwordEncoder.matches(authenticationDto.getPassword(), user.getPassword())) {
             throw new BadRequestException(RESOURCE_NOT_FOUND);
         }
@@ -63,4 +56,5 @@ public class AuthServiceImpl implements AuthService {
             userService.save(user);
         }
     }
+
 }
