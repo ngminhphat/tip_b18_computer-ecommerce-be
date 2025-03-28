@@ -67,9 +67,4 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body(new ApiResponse(HttpStatus.NOT_IMPLEMENTED.value(), "NOT_IMPLEMENTED", null));
         }
     }
-
-
-
-
-
 }

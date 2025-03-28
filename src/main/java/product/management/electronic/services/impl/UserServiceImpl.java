@@ -8,7 +8,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import product.management.electronic.dto.AuthDto;
 import product.management.electronic.dto.RegisterDto;
-import product.management.electronic.dto.UpdateUserDto;
 import product.management.electronic.dto.UserDto;
 import product.management.electronic.entities.User;
 import product.management.electronic.exceptions.BadRequestException;
@@ -17,8 +16,10 @@ import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.UserMapper;
 import product.management.electronic.repository.UserRepository;
 import product.management.electronic.services.UserService;
+
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import static product.management.electronic.constants.MessageConstant.*;
 
@@ -30,8 +31,18 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws ResourceNotFoundException {
-        return userRepository.findByUsername(username)
+        User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("User with username " + username + " not found"));
+
+        List<GrantedAuthority> authorities = user.getRole().stream()
+                .map(role -> new SimpleGrantedAuthority(role.getName().name()))
+                .collect(Collectors.toList());
+
+        return new org.springframework.security.core.userdetails.User(
+                user.getUsername(),
+                user.getPassword(),
+                authorities
+        );
     }
 
     public UserDto findByUsername(String username) {
@@ -73,21 +84,5 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
         return userMapper.toDto(user);
     }
-
-    @Override
-    public UserDto updateUserById(String id, UpdateUserDto request, String currentUsername,boolean isAdmin) {
-        User user = userRepository.findUserById(UUID.fromString(id))
-                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
-        if (!isAdmin && !user.getUsername().equals(currentUsername)) {
-            throw new BadRequestException("You can only update your own information");
-        }
-        user.setFullname(request.getFullname());
-        user.setEmail(request.getEmail());
-        user.setPhone(request.getPhone());
-        user.setAddress(request.getAddress());
-        userRepository.save(user);
-        return userMapper.toDto(user);
-    }
-
 
 }

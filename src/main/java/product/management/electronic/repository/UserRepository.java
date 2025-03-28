@@ -3,6 +3,7 @@ package product.management.electronic.repository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
+import product.management.electronic.dto.AuthDto;
 import product.management.electronic.entities.User;
 import java.util.Optional;
 import java.util.UUID;
@@ -18,6 +19,8 @@ public interface UserRepository extends JpaRepository<User, UUID> {
     User findUserByEmail(String email);
 
     Optional<User> findByRefreshToken(String refreshToken);
+
+    Optional<User> findByEmail(String email);
 
     @Query("SELECT us FROM User us WHERE us.id = ?1")
     Optional<User> findUserById(UUID id);
