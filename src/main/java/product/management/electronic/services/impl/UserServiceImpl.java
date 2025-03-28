@@ -90,7 +90,7 @@ public class UserServiceImpl implements UserService {
     public void activateAccount(String token) {
         Optional<User> userOptional = userRepository.findByActivationToken(token);
         if (userOptional.isEmpty()) {
-            throw new BadRequestException("Token không hợp lệ hoặc đã hết hạn!");
+            throw new BadRequestException("Token is invalid or expired!");
         }
         User user = userOptional.get();
         user.setActive(true);

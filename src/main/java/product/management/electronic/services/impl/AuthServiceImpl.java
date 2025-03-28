@@ -33,7 +33,7 @@ public class AuthServiceImpl implements AuthService {
         User user = userRepository.findByUsername(authenticationDto.getUsername())
                 .orElseThrow(() -> new BadRequestException(RESOURCE_NOT_FOUND));
         if(!user.isActive()){
-            throw new BadRequestException("Tài khoản chưa được kích hoạt. Vui lòng kiểm tra email để kích hoạt!");
+            throw new BadRequestException("Account not activated. Please check your email to activate!");
         }
 
         if (!passwordEncoder.matches(authenticationDto.getPassword(), user.getPassword())) {
