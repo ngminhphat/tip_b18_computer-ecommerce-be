@@ -7,7 +7,7 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;  
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -40,6 +40,7 @@ public class UserServiceImpl implements UserService {
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
     private final JavaMailSender mailSender;
+   
     public UserDetails loadUserByUsername(String username) throws ResourceNotFoundException {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("User with username " + username + " not found"));
@@ -66,11 +67,12 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() -> new BadRequestException(TOKEN_INVALID));
     }
 
+
     public void save(User user) {
         userRepository.save(user);
     }
 
-    public AuthDto registerUser(RegisterDto request) throws MessagingException, IOException {
+   public AuthDto registerUser(RegisterDto request) throws MessagingException, IOException {
         if (userRepository.existsByUsername(request.getUsername())) {
             throw new ConflictException("Username already registered! " + request.getUsername());
         }
@@ -109,7 +111,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public AuthDto changePassword(String username, String oldPassword, String newPassword) {
         if (newPassword == null) {
-            throw new ConflictException("New password cannot be null!");
+            throw new BadRequestException("New password cannot be null!");
         }
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found!"));
@@ -174,7 +176,7 @@ public class UserServiceImpl implements UserService {
         helper.setText(htmlContent, true);
         mailSender.send(message);
     }
-
+  
     @Override
     public List<UserDto> getAllUsers() {
         return userMapper.toListDto(userRepository.findAll());
