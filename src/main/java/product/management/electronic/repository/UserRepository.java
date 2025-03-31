@@ -27,4 +27,6 @@ public interface UserRepository extends JpaRepository<User, UUID> {
     Optional<User> findUserById(UUID id);
 
     Optional<User> findByActivationToken(String token);
+
+    boolean existsByEmailAndIdNot(String email, UUID id);
 }

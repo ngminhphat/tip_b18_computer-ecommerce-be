@@ -189,14 +189,21 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto updateUserById(String id, UpdateUserDto request) {
-        User user = userRepository.findUserById(UUID.fromString(id)).orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+        UUID userId = UUID.fromString(id);
+        User user = userRepository.findUserById(userId)
+                .orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+        if (userRepository.existsByEmailAndIdNot(request.getEmail(), userId)) {
+            throw new ConflictException("Email already registered! " + request.getEmail());
+        }
         user.setFullname(request.getFullname());
         user.setEmail(request.getEmail());
         user.setPhone(request.getPhone());
         user.setAddress(request.getAddress());
+
         userRepository.save(user);
         return userMapper.toDto(user);
     }
+
 
     public String getCurrentUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();

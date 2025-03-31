@@ -10,6 +10,5 @@ public class MessageConstant {
     public static final String ITEM_UPDATED_SUCCESS="Item updated successfully";
     public static final String FIELD_REQUIRED="Field required is not blank.";
     public static final String USER_NOTFOUND="User not found";
-    //public static final String ALREADY_USED="Refresh token was expired. Please make a new sign in request";
 }
 
