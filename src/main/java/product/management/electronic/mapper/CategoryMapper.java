@@ -1,6 +1,7 @@
 package product.management.electronic.mapper;
 
 import org.springframework.stereotype.Component;
+import product.management.electronic.dto.UpdateCategoryDto;
 import product.management.electronic.entities.Category;
 import product.management.electronic.dto.CategoryDto;
 
@@ -29,6 +30,21 @@ public class CategoryMapper {
         return categories.stream()
                 .map(this::toDto)
                 .collect(Collectors.toList());
+    }
+
+    public Category toCreateEntity(CategoryDto categoryDto) {
+        return Category.builder()
+                .name(categoryDto.getName())
+                .type(categoryDto.getType())
+                .build();
+    }
+
+    public void toUpdateEntity(UpdateCategoryDto dto, Category entity) {
+        if (dto == null || entity == null) {
+            return;
+        }
+        entity.setName(dto.getName());
+        entity.setType(dto.getType());
     }
 
 }

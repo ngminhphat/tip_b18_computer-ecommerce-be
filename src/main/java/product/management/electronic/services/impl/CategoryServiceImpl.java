@@ -7,11 +7,12 @@ import product.management.electronic.exceptions.BadRequestException;
 import product.management.electronic.mapper.CategoryMapper;
 import product.management.electronic.repository.CategoryRepository;
 import product.management.electronic.services.CategoryService;
-
+import product.management.electronic.dto.UpdateCategoryDto;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
-import static product.management.electronic.constants.MessageConstant.FIELD_INVALID;
-import static product.management.electronic.constants.MessageConstant.VALUE_NO_EXIST;
+import static product.management.electronic.constants.MessageConstant.*;
 
 @Service
 public class CategoryServiceImpl implements CategoryService {
@@ -27,6 +28,7 @@ public class CategoryServiceImpl implements CategoryService {
     public List<CategoryDto> getAllCategories() {
         return categoryMapper.toListDto(categoryRepository.findAll());
     }
+
     @Override
     public List<CategoryDto> findByType(String type) {
         if (type == null || type.trim().isEmpty() || type.matches(".*[^a-zA-Z0-9].*")) {
@@ -37,6 +39,36 @@ public class CategoryServiceImpl implements CategoryService {
             throw new BadRequestException(VALUE_NO_EXIST);
         }
         return categoryMapper.toListDto(categoryList);
+    }
+
+    @Override
+    public Category findCategoryByName(String name) {
+        return (categoryRepository.findByName(name));
+    }
+
+    @Override
+    public void addCategory(CategoryDto categoryDto) {
+        boolean existCategory = categoryRepository.findByName(categoryDto.getName()) != null;
+        if (existCategory) {
+            throw new BadRequestException(VALUE_EXISTED);
+        }
+        Category category = categoryMapper.toCreateEntity(categoryDto);
+        categoryRepository.save(category);
+    }
+
+    @Override
+    public void updateCategory(UUID id, UpdateCategoryDto updateCategoryDto) {
+        Optional<Category> optionalCategory = categoryRepository.findById(id);
+        if (optionalCategory.isEmpty()) {
+            throw new BadRequestException(FIELD_INVALID);
+        }
+        Category category = optionalCategory.get();
+        boolean existCategory = categoryRepository.findByName(updateCategoryDto.getName()) != null;
+        if (!category.getName().equals(updateCategoryDto.getName()) && existCategory) {
+            throw new BadRequestException(VALUE_EXISTED);
+        }
+        categoryMapper.toUpdateEntity(updateCategoryDto, category);
+        categoryRepository.save(category);
     }
 
 }
