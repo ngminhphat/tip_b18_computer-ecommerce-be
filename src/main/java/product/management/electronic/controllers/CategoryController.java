@@ -24,4 +24,11 @@ public class CategoryController {
         List<CategoryDto> categories = categoryService.getAllCategories();
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), categories));
     }
+
+    @Operation(summary = "Get list category by type")
+    @GetMapping("/getCategoriesByType/{type}")
+    public ResponseEntity<ApiResponse> getCategoriesByType(@PathVariable String type) {
+        List<CategoryDto> categories = categoryService.findByType(type);
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(),categories));
+    }
 }
