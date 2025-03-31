@@ -60,12 +60,6 @@ public class AuthController {
         }
     }
 
-    @GetMapping("/activate")
-    public ResponseEntity<ApiResponse> activateAccount(@RequestParam String token) {
-        userService.activateAccount(token);
-        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), "Active Successfully"));
-    }
-
     @SecurityRequirement(name = "JWT")
     @Operation(summary = "Log out")
     @PostMapping("/logout")
