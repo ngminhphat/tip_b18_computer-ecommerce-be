@@ -25,6 +25,7 @@ import product.management.electronic.exceptions.GlobalExceptionHandler;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
 
     private final GlobalExceptionHandler globalExceptionHandler;
@@ -58,6 +59,7 @@ public class SecurityConfig {
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
