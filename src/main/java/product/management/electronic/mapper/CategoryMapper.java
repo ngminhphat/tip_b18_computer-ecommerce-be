@@ -31,4 +31,11 @@ public class CategoryMapper {
                 .collect(Collectors.toList());
     }
 
+    public Category toCreateEntity(CategoryDto categoryDto) {
+        return Category.builder()
+                .name(categoryDto.getName())
+                .type(categoryDto.getType())
+                .build();
+    }
+
 }

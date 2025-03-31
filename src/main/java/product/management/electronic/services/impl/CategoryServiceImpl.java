@@ -10,8 +10,7 @@ import product.management.electronic.services.CategoryService;
 
 import java.util.List;
 
-import static product.management.electronic.constants.MessageConstant.FIELD_INVALID;
-import static product.management.electronic.constants.MessageConstant.VALUE_NO_EXIST;
+import static product.management.electronic.constants.MessageConstant.*;
 
 @Service
 public class CategoryServiceImpl implements CategoryService {
@@ -27,6 +26,7 @@ public class CategoryServiceImpl implements CategoryService {
     public List<CategoryDto> getAllCategories() {
         return categoryMapper.toListDto(categoryRepository.findAll());
     }
+
     @Override
     public List<CategoryDto> findByType(String type) {
         if (type == null || type.trim().isEmpty() || type.matches(".*[^a-zA-Z0-9].*")) {
@@ -39,4 +39,18 @@ public class CategoryServiceImpl implements CategoryService {
         return categoryMapper.toListDto(categoryList);
     }
 
+    @Override
+    public Category findCategoryByName(String name) {
+        return (categoryRepository.findByName(name));
+    }
+
+    @Override
+    public void addCategory(CategoryDto categoryDto) {
+        boolean existCategory = categoryRepository.findByName(categoryDto.getName()) != null;
+        if (existCategory) {
+            throw new BadRequestException(VALUE_EXISTED);
+        }
+        Category category = categoryMapper.toCreateEntity(categoryDto);  // Gọi từ instance
+        categoryRepository.save(category);
+    }
 }
