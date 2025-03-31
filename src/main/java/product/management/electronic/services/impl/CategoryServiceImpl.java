@@ -1,14 +1,17 @@
 package product.management.electronic.services.impl;
 
-
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import product.management.electronic.dto.CategoryDto;
+import product.management.electronic.entities.Category;
+import product.management.electronic.exceptions.BadRequestException;
 import product.management.electronic.mapper.CategoryMapper;
 import product.management.electronic.repository.CategoryRepository;
 import product.management.electronic.services.CategoryService;
 
 import java.util.List;
+
+import static product.management.electronic.constants.MessageConstant.FIELD_INVALID;
+import static product.management.electronic.constants.MessageConstant.VALUE_NO_EXIST;
 
 @Service
 public class CategoryServiceImpl implements CategoryService {
@@ -23,6 +26,17 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public List<CategoryDto> getAllCategories() {
         return categoryMapper.toListDto(categoryRepository.findAll());
+    }
+    @Override
+    public List<CategoryDto> findByType(String type) {
+        if (type == null || type.trim().isEmpty() || type.matches(".*[^a-zA-Z0-9].*")) {
+            throw new BadRequestException(FIELD_INVALID);
+        }
+        List<Category> categoryList = categoryRepository.findByType(type);
+        if (categoryList.isEmpty()) {
+            throw new BadRequestException(VALUE_NO_EXIST);
+        }
+        return categoryMapper.toListDto(categoryList);
     }
 
 }
