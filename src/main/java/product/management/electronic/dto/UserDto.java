@@ -24,4 +24,6 @@ public class UserDto {
     private Set<String> roles;
     private boolean isActive;
     private LocalDateTime createAt;
+
+
 }

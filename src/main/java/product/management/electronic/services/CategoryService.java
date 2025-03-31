@@ -1,4 +1,9 @@
 package product.management.electronic.services;
 
-public class CategoryService {
+import product.management.electronic.dto.CategoryDto;
+
+import java.util.List;
+
+public interface CategoryService {
+    List<CategoryDto> getAllCategories();
 }
