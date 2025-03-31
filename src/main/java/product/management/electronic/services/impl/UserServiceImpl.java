@@ -204,7 +204,6 @@ public class UserServiceImpl implements UserService {
         return userMapper.toDto(user);
     }
 
-
     public String getCurrentUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         User user = userRepository.findByUsername(authentication.getName()).orElseThrow(() -> new ResourceNotFoundException(USER_NOTFOUND));
