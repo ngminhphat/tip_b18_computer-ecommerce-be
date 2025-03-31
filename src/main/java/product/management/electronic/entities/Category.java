@@ -23,7 +23,7 @@ public class Category {
     @Column(nullable = false)
     private String name;
     @Column(nullable = false)
-    private String type; // gaming, office, entertainment, graphics
+    private String type;
     @OneToMany(mappedBy = "category", cascade = CascadeType.ALL)
     private List<Product> products;
 
