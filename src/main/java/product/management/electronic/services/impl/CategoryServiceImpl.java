@@ -10,7 +10,6 @@ import product.management.electronic.services.CategoryService;
 import java.util.List;
 
 @Service
-
 public class CategoryServiceImpl implements CategoryService {
     private final CategoryRepository categoryRepository;
 

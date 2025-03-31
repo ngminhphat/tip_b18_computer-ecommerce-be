@@ -1,11 +1,13 @@
 package product.management.electronic.mapper;
 
+import org.springframework.stereotype.Component;
 import product.management.electronic.entities.Category;
 import product.management.electronic.dto.CategoryDto;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Component
 public class CategoryMapper {
     public static CategoryDto toDto(Category category) {
         return CategoryDto.builder()

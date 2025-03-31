@@ -10,7 +10,6 @@ import product.management.electronic.entities.User;
 
 import java.io.IOException;
 import java.util.List;
-
 public interface UserService {
     UserDetails loadUserByUsername(String username);
 

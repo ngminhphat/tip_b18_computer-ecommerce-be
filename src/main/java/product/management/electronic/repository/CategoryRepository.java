@@ -6,6 +6,8 @@ import product.management.electronic.entities.Category;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
+
 @Repository
-public interface CategoryRepository extends JpaRepository<Category, String> {
+public interface CategoryRepository extends JpaRepository<Category, UUID> {
 }
