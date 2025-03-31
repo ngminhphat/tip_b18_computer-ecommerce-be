@@ -23,7 +23,6 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import product.management.electronic.constants.AppConstant;
 import product.management.electronic.exceptions.GlobalExceptionHandler;
 
-@EnableMethodSecurity
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {

@@ -9,7 +9,6 @@ import product.management.electronic.entities.User;
 import product.management.electronic.enums.RoleType;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.repository.RoleRepository;
-
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -36,6 +35,7 @@ public class UserMapper {
                 user.getPhone(),
                 user.getAddress(),
                 user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
+                user.isActive(),
                 user.getCreateAt()
         );
     }
@@ -92,8 +92,8 @@ public class UserMapper {
                 user.getPhone(),
                 user.getAddress(),
                 user.getRole().stream().map(role -> role.getName().name()).collect(Collectors.toSet()),
+                user.isActive(),
                 user.getCreateAt()
         );
     }
-
 }

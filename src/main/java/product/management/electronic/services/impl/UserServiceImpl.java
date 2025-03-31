@@ -52,7 +52,7 @@ public class UserServiceImpl implements UserService {
         userRepository.save(user);
     }
 
-    public AuthDto registerUser(RegisterDto request) {
+    public AuthDto registerUser(RegisterDto request) throws MessagingException, IOException {
         if (userRepository.existsByUsername(request.getUsername())) {
             throw new ConflictException("Username already registered! " + request.getUsername());
         }
@@ -60,8 +60,101 @@ public class UserServiceImpl implements UserService {
             throw new ConflictException("Email already registered! " + request.getEmail());
         }
         User user = userMapper.toEntity(request);
+        user.setActive(false);
         userRepository.save(user);
-        return new AuthDto(user.getId(), user.getUsername(), user.getEmail(), user.getCreateAt());
+        String token = UUID.randomUUID().toString();
+        saveToken(user.getEmail(), token);
+        String activationLink = "http://localhost:8080/api/v1/auth/activate?token=" + token;
+        sendEmailActivation(user.getEmail(),user.getUsername(),token);
+        return new AuthDto(user.getId(),user.getUsername(),user.getEmail(),user.getCreateAt());
+    }
+    @Override
+    public void activateAccount(String token) {
+        Optional<User> userOptional = userRepository.findByActivationToken(token);
+        if (userOptional.isEmpty()) {
+            throw new BadRequestException("Token is invalid or expired!");
+        }
+        User user = userOptional.get();
+        user.setActive(true);
+        user.setActivationToken(null);
+        userRepository.save(user);
+    }
+    public void saveToken(String email, String token) {
+        Optional<User> userOptional = userRepository.findByEmail(email);
+        if (userOptional.isPresent()) {
+            User user = userOptional.get();
+            user.setActivationToken(token);
+            userRepository.save(user);
+        }
+    }
+
+    @Override
+    public AuthDto changePassword(String username, String oldPassword, String newPassword) {
+        if (newPassword == null) {
+            throw new BadRequestException("New password cannot be null!");
+        }
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found!"));
+        if (!passwordEncoder.matches(oldPassword, user.getPassword())) {
+            throw new BadRequestException("Old password is not correct!");
+        }
+        else{
+            user.setPassword(passwordEncoder.encode(newPassword));
+            userRepository.save(user);
+        }
+        return new AuthDto(user.getId(),user.getUsername(),user.getEmail(),user.getCreateAt());
+    }
+    @Override
+    public void forgotPassword(String email) throws MessagingException, IOException {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(()-> new ResourceNotFoundException("Email not found!"));
+        String newPassword = generateRandomPassword();
+        user.setPassword(passwordEncoder.encode(newPassword));
+        userRepository.save(user);
+        sendEmailResetPassword(email,"Quên mật khẩu","Mật khẩu mới của bạn là: "+newPassword,user.getUsername());
+    }
+
+    public String generateRandomPassword() {
+        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        SecureRandom secureRandom = new SecureRandom();
+        StringBuilder stringBuilder = new StringBuilder(6);
+        for(int i = 0; i< 6; i++){
+            stringBuilder.append(chars.charAt(secureRandom.nextInt(chars.length())));
+        }
+        return stringBuilder.toString();
+    }
+
+    @Override
+    public void sendEmailActivation(String to, String username, String token) throws MessagingException, IOException {
+        MimeMessage message = mailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+
+        helper.setTo(to);
+        helper.setSubject("Kích hoạt tài khoản của bạn");
+        String activationLink = "http://localhost:8080/api/v1/auth/activate?token=" + token;
+        saveToken(to, token);
+        ClassPathResource resource = new ClassPathResource("templates/email_active.html");
+        String htmlContent = new String(Files.readAllBytes(resource.getFile().toPath()), StandardCharsets.UTF_8);
+        htmlContent = htmlContent.replace("{{USER_NAME}}", username)
+                .replace("{{ACTIVATION_LINK}}", activationLink);
+        helper.setText(htmlContent, true);
+        mailSender.send(message);
+    }
+
+    public void sendEmailResetPassword(String to, String subject, String newPassword, String username) throws MessagingException, IOException {
+        MimeMessage message = mailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+        helper.setTo(to);
+        helper.setSubject(subject);
+
+        // Đọc nội dung từ file email-template.html
+        ClassPathResource resource = new ClassPathResource("templates/email_password.html");
+        String htmlContent = new String(Files.readAllBytes(resource.getFile().toPath()), StandardCharsets.UTF_8);
+        // Thay thế placeholder {{NEW_PASSWORD}} bằng mật khẩu thực tế
+        htmlContent = htmlContent.replace("{{NEW_PASSWORD}}", newPassword)
+                .replace("{{USER_NAME}}",username);
+        helper.setText(htmlContent, true);
+        mailSender.send(message);
     }
 
     @Override
@@ -91,4 +184,6 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findByUsername(authentication.getName()).orElseThrow(() -> new ResourceNotFoundException(USER_NOTFOUND));
         return user.getId().toString();
     }
+
+}
 }
