@@ -36,27 +36,7 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new ApiResponse(HttpStatus.CREATED.value(), ITEM_CREATED_SUCCESS));
     }
-}
-
-package product.management.electronic.controllers;
-
-import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.parameters.P;
-import org.springframework.web.bind.annotation.*;
-import product.management.electronic.dto.ProductDto;
-import product.management.electronic.entities.Product;
-import product.management.electronic.services.ProductService;
-
-import java.util.List;
-
-@RestController
-@RequiredArgsConstructor
-@RequestMapping("/api/products")
-public class ProductController {
-    private final ProductService productService;
-
-    @GetMapping("/getAllProducts")
+     @GetMapping("/getAllProducts")
     public ResponseEntity<List<ProductDto>> getAllProducts(
             @RequestParam(required = false) String name,
             @RequestParam(defaultValue = "1") int page,
@@ -75,4 +55,3 @@ public class ProductController {
         }
     }
 }
-
