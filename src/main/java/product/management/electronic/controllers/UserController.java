@@ -26,19 +26,20 @@ import java.util.*;
 @RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
+
     @PostMapping("/forgotPassword")
     public ResponseEntity<ApiResponse> forgotPassword(@RequestParam String email) throws MessagingException, IOException {
         userService.forgotPassword(email);
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), "Check your email"));
     }
-    
+
     @PreAuthorize("isAuthenticated()")
     @PutMapping("/changePassword")
     public ResponseEntity<ApiResponse> changePassword(@RequestBody ResetPasswordDto request) {
         AuthDto passwordDto = userService.changePassword(request.getUsername(), request.getOldPassword(), request.getNewPassword());
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), passwordDto));
     }
-    
+
     @Operation(summary = "Get all user")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @GetMapping("/getAllUsers")

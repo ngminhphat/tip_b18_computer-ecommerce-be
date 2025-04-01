@@ -29,7 +29,7 @@ public class AuthServiceImpl implements AuthService {
     public ApiResponse<LoginDto> login(AuthenticationDto authenticationDto) {
         User user = userRepository.findByUsername(authenticationDto.getUsername())
                 .orElseThrow(() -> new BadRequestException(RESOURCE_NOT_FOUND));
-        if(!user.isActive()){
+        if (!user.isActive()) {
             throw new BadRequestException("Account not activated. Please check your email to activate!");
         }
         if (!passwordEncoder.matches(authenticationDto.getPassword(), user.getPassword())) {

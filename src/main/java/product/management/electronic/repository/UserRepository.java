@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import product.management.electronic.dto.AuthDto;
 import product.management.electronic.entities.User;
+
 import java.util.Optional;
 import java.util.UUID;
 
@@ -24,4 +25,8 @@ public interface UserRepository extends JpaRepository<User, UUID> {
     Optional<User> findByActivationToken(String token);
     @Query("SELECT us FROM User us WHERE us.id = ?1")
     Optional<User> findUserById(UUID id);
+
+    Optional<User> findByActivationToken(String token);
+
+    boolean existsByEmailAndIdNot(String email, UUID id);
 }

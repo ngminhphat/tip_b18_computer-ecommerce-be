@@ -1,0 +1,58 @@
+package product.management.electronic.controllers;
+
+import io.swagger.v3.oas.annotations.Operation;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+import product.management.electronic.dto.CategoryDto;
+import product.management.electronic.dto.UpdateCategoryDto;
+import product.management.electronic.response.ApiResponse;
+import product.management.electronic.services.CategoryService;
+import java.util.List;
+import java.util.UUID;
+
+import static product.management.electronic.constants.MessageConstant.ITEM_CREATED_SUCCESS;
+import static product.management.electronic.constants.MessageConstant.ITEM_UPDATED_SUCCESS;
+
+import static product.management.electronic.constants.MessageConstant.ITEM_CREATED_SUCCESS;
+
+
+@RestController
+@RequestMapping("/api/categories")
+@RequiredArgsConstructor
+public class CategoryController {
+
+    private final CategoryService categoryService;
+
+    @Operation(summary = "Get all category")
+    @GetMapping("/getAllCategories")
+    public ResponseEntity<ApiResponse> getAllCategories() {
+        List<CategoryDto> categories = categoryService.getAllCategories();
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), categories));
+    }
+
+    @Operation(summary = "Get list category by type")
+    @GetMapping("/getCategoriesByType/{type}")
+    public ResponseEntity<ApiResponse> getCategoriesByType(@PathVariable String type) {
+        List<CategoryDto> categories = categoryService.findByType(type);
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(),categories));
+    }
+
+    @Operation(summary = "Add new category")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PostMapping("/add")
+    public ResponseEntity<ApiResponse> addCategory(@RequestBody CategoryDto categoryDto) {
+        categoryService.addCategory(categoryDto);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new ApiResponse(HttpStatus.CREATED.value(), ITEM_CREATED_SUCCESS));
+    }
+    @Operation(summary = "Update category")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PutMapping("/update/{id}")
+    public ResponseEntity<ApiResponse> updateCategory(@PathVariable UUID id, @RequestBody UpdateCategoryDto categoryDto) {
+        categoryService.updateCategory(id, categoryDto);
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), "Category updated successfully"));
+    }
+}

@@ -33,11 +33,13 @@ public class AuthController {
         AuthDto response = userService.registerUser(signupRequest);
         return ResponseEntity.ok(response);
     }
+
     @GetMapping("/activate")
     public ResponseEntity<ApiResponse> activateAccount(@RequestParam String token) {
         userService.activateAccount(token);
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), "Active Successfully"));
     }
+
     @Operation(summary = "Login")
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<LoginDto>> login(@RequestBody AuthenticationDto authenticationDto) {
