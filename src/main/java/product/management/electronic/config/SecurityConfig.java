@@ -25,6 +25,7 @@ import product.management.electronic.exceptions.GlobalExceptionHandler;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
 
     private final GlobalExceptionHandler globalExceptionHandler;
@@ -58,6 +59,7 @@ public class SecurityConfig {
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
@@ -67,7 +69,7 @@ public class SecurityConfig {
                         .requestMatchers(AppConstant.WHITE_LIST_URL).permitAll()
                         .requestMatchers("/api/users/getAllUsers").hasAuthority("ROLE_ADMIN")
                         .requestMatchers("/api/users/get/*").hasAuthority("ROLE_ADMIN")
-                        .requestMatchers("/api/images/uploadImage").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/api/files/uploadImage").hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(exception -> exception
