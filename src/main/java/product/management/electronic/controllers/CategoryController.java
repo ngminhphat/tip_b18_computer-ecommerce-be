@@ -16,6 +16,8 @@ import java.util.UUID;
 import static product.management.electronic.constants.MessageConstant.ITEM_CREATED_SUCCESS;
 import static product.management.electronic.constants.MessageConstant.ITEM_UPDATED_SUCCESS;
 
+import static product.management.electronic.constants.MessageConstant.ITEM_CREATED_SUCCESS;
+
 
 @RestController
 @RequestMapping("/api/categories")
@@ -46,7 +48,6 @@ public class CategoryController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new ApiResponse(HttpStatus.CREATED.value(), ITEM_CREATED_SUCCESS));
     }
-
     @Operation(summary = "Update category")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PutMapping("/update/{id}")

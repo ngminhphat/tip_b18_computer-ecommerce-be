@@ -39,6 +39,7 @@ public class CategoryMapper {
                 .build();
     }
 
+
     public void toUpdateEntity(UpdateCategoryDto dto, Category entity) {
         if (dto == null || entity == null) {
             return;
@@ -46,5 +47,4 @@ public class CategoryMapper {
         entity.setName(dto.getName());
         entity.setType(dto.getType());
     }
-
 }

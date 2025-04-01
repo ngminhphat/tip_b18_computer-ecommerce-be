@@ -70,5 +70,7 @@ public class CategoryServiceImpl implements CategoryService {
         categoryMapper.toUpdateEntity(updateCategoryDto, category);
         categoryRepository.save(category);
     }
-
+        Category category = categoryMapper.toCreateEntity(categoryDto);  // Gọi từ instance
+        categoryRepository.save(category);
+    }
 }
