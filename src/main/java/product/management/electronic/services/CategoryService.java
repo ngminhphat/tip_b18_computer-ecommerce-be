@@ -18,4 +18,6 @@ public interface CategoryService {
     Category findCategoryByName(String name);
 
     void updateCategory(UUID id , UpdateCategoryDto updateCategoryDto) ;
+
+    Category getCategoryById(UUID categoryId);
 }

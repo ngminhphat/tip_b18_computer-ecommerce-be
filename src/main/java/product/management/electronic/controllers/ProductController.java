@@ -1,22 +1,42 @@
+
 package product.management.electronic.controllers;
 
-import lombok.RequiredArgsConstructor;
+import io.swagger.v3.oas.annotations.Operation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.parameters.P;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import product.management.electronic.dto.AddProductDto;
 import product.management.electronic.dto.ProductDto;
-import product.management.electronic.entities.Product;
+import product.management.electronic.mapper.ProductMapper;
+import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.ProductService;
 
-import java.util.List;
+import static product.management.electronic.constants.MessageConstant.ITEM_CREATED_SUCCESS;
+
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/api/products")
 public class ProductController {
-    private final ProductService productService;
 
-    @GetMapping("/getAllProducts")
+    private final ProductService productService;
+    private final ProductMapper productMapper;
+
+    @Autowired
+    public ProductController(ProductService productService, ProductMapper productMapper) {
+        this.productService = productService;
+        this.productMapper = productMapper;
+    }
+    @Operation(summary = "Add new product")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PostMapping("/add")
+    public ResponseEntity<ApiResponse> addProduct(@RequestBody AddProductDto addProductDto) {
+        productService.addProduct(addProductDto);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new ApiResponse(HttpStatus.CREATED.value(), ITEM_CREATED_SUCCESS));
+    }
+     @GetMapping("/getAllProducts")
     public ResponseEntity<List<ProductDto>> getAllProducts(
             @RequestParam(required = false) String name,
             @RequestParam(defaultValue = "1") int page,
