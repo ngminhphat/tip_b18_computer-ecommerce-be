@@ -19,17 +19,18 @@ public class ProductController {
     @GetMapping("/getAllProducts")
     public ResponseEntity<List<ProductDto>> getAllProducts(
             @RequestParam(required = false) String name,
-            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(defaultValue = "false") boolean sort,
             @RequestParam(defaultValue = "name") String sortBy
     ) {
+        int pageIndex = Math.max(0, page - 1);
         if(name != null) {
-            List<ProductDto> products = productService.getByName(name, page, size, sort, sortBy);
+            List<ProductDto> products = productService.getByName(name, pageIndex, size, sort, sortBy);
             return ResponseEntity.ok(products);
         }
         else{
-            List<ProductDto> products = productService.getProducts(page, size, sort, sortBy);
+            List<ProductDto> products = productService.getProducts(pageIndex, size, sort, sortBy);
             return ResponseEntity.ok(products);
         }
     }
