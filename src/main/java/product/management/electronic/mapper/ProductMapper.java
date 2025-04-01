@@ -22,5 +22,21 @@ public class ProductMapper {
         product.setCategory(category);
         return product;
     }
-
+    public List<ProductDto> toDtoList(List<Product> products) {
+        return products.stream().map(
+                product -> new ProductDto(
+                        product.getId(),
+                        product.getName(),
+                        product.getSku(),
+                        product.getDescription(),
+                        product.getBrand(),
+                        product.getPrice(),
+                        product.getQuantity(),
+                        product.getThumbnail(),
+                        product.getImages(),
+                        product.getCategory() != null ? product.getCategory().getName() : null,
+                        product.isFeatured()
+                        ))
+                .collect(Collectors.toList());
+    }
 }
