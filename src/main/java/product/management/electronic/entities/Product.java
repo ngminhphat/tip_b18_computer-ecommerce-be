@@ -6,6 +6,8 @@ import org.hibernate.annotations.JdbcTypeCode;
 
 import java.math.BigDecimal;
 import java.sql.Types;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -32,6 +34,11 @@ public class Product {
     private BigDecimal price;
     @Column(nullable = false, columnDefinition = "INTEGER DEFAULT 0")
     private int quantity;
+    private String thumbnail;
+    @ElementCollection
+    @CollectionTable(name = "product_images", joinColumns = @JoinColumn(name = "product_id"))
+    @Column(name = "image_url")
+    private List<String> images = new ArrayList<>();
     @ManyToOne
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
