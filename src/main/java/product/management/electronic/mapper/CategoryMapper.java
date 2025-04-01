@@ -39,7 +39,6 @@ public class CategoryMapper {
                 .build();
     }
 
-
     public void toUpdateEntity(UpdateCategoryDto dto, Category entity) {
         if (dto == null || entity == null) {
             return;

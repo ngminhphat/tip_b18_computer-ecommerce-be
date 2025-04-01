@@ -6,6 +6,8 @@ import org.hibernate.annotations.JdbcTypeCode;
 
 import java.math.BigDecimal;
 import java.sql.Types;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -15,7 +17,6 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Product {
-
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(unique = true, updatable = false)
@@ -32,9 +33,13 @@ public class Product {
     private BigDecimal price;
     @Column(nullable = false, columnDefinition = "INTEGER DEFAULT 0")
     private int quantity;
+    private String thumbnail;
+    @ElementCollection
+    private List<String> images = new ArrayList<>();
     @ManyToOne
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
     @Column(nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
     private boolean isFeatured;
+
 }

@@ -65,6 +65,11 @@ public class GlobalExceptionHandler implements AccessDeniedHandler {
         return buildErrorResponse(ex, HttpStatus.FORBIDDEN, "Forbidden", request);
     }
 
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<ErrorResponse> handleConflictException(ConflictException ex, WebRequest request) {
+        return buildErrorResponse(ex, HttpStatus.CONFLICT, "Conflict", request);
+    }
+    
     @Override
     public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) throws IOException {
         response.setStatus(HttpStatus.FORBIDDEN.value());

@@ -12,5 +12,6 @@ public class MessageConstant {
     public static final String USER_NOTFOUND="User not found";
     public static final String VALUE_EXISTED="Value existed";
     public static final String ITEM_CREATED_SUCCESS="Item created successfully";
+    public static final String CATEGORY_NOTFOUND="Category not found";
 }
 

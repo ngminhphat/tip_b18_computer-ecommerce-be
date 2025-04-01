@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import product.management.electronic.dto.CategoryDto;
 import product.management.electronic.entities.Category;
 import product.management.electronic.exceptions.BadRequestException;
+import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.CategoryMapper;
 import product.management.electronic.repository.CategoryRepository;
 import product.management.electronic.services.CategoryService;
@@ -70,7 +71,8 @@ public class CategoryServiceImpl implements CategoryService {
         categoryMapper.toUpdateEntity(updateCategoryDto, category);
         categoryRepository.save(category);
     }
-        Category category = categoryMapper.toCreateEntity(categoryDto);  // Gọi từ instance
-        categoryRepository.save(category);
+    public Category getCategoryById(UUID categoryId) {
+        return categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new ResourceNotFoundException(CATEGORY_NOTFOUND));
     }
 }
