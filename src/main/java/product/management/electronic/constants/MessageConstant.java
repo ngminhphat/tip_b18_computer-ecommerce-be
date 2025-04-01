@@ -9,6 +9,8 @@ public class MessageConstant {
     public static final String ACCESS_DENIED="You do not have permission to access this resource.";
     public static final String ITEM_UPDATED_SUCCESS="Item updated successfully";
     public static final String FIELD_REQUIRED="Field required is not blank.";
-    public static final String ALREADY_USED="Refresh token was expired. Please make a new sign in request";
     public static final String USER_NOTFOUND="User not found";
+    public static final String VALUE_EXISTED="Value existed";
+    public static final String ITEM_CREATED_SUCCESS="Item created successfully";
 }
+

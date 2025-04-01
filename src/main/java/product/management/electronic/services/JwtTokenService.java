@@ -1,8 +1,6 @@
 package product.management.electronic.services;
 
 import org.springframework.security.core.userdetails.UserDetails;
-
-
 public interface JwtTokenService {
     String createToken(String userName);
 

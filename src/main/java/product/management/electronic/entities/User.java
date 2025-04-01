@@ -1,4 +1,5 @@
 package product.management.electronic.entities;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -6,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import product.management.electronic.entities.Role;
 
@@ -16,6 +18,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Getter
 @Setter
@@ -50,6 +53,7 @@ public class User implements UserDetails {
     )
     private Set<Role> role;
     private LocalDateTime createAt;
+
     @PrePersist
     protected void onCreate() {
         this.createAt = LocalDateTime.now();
@@ -81,4 +85,5 @@ public class User implements UserDetails {
     public boolean isEnabled() {
         return UserDetails.super.isEnabled();
     }
+
 }
