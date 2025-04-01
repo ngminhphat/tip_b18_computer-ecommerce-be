@@ -1,9 +1,12 @@
 package product.management.electronic.services;
 
 import product.management.electronic.dto.CategoryDto;
+import product.management.electronic.dto.UpdateCategoryDto;
 import product.management.electronic.entities.Category;
 
 import java.util.List;
+import java.util.UUID;
+
 public interface CategoryService {
     List<CategoryDto> getAllCategories();
 
@@ -12,4 +15,6 @@ public interface CategoryService {
     void addCategory(CategoryDto categoryDto);
 
     Category findCategoryByName(String name);
+
+    void updateCategory(UUID id , UpdateCategoryDto updateCategoryDto) ;
 }

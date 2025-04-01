@@ -7,8 +7,10 @@ import product.management.electronic.exceptions.BadRequestException;
 import product.management.electronic.mapper.CategoryMapper;
 import product.management.electronic.repository.CategoryRepository;
 import product.management.electronic.services.CategoryService;
-
+import product.management.electronic.dto.UpdateCategoryDto;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 import static product.management.electronic.constants.MessageConstant.*;
 
@@ -50,6 +52,24 @@ public class CategoryServiceImpl implements CategoryService {
         if (existCategory) {
             throw new BadRequestException(VALUE_EXISTED);
         }
+        Category category = categoryMapper.toCreateEntity(categoryDto);
+        categoryRepository.save(category);
+    }
+
+    @Override
+    public void updateCategory(UUID id, UpdateCategoryDto updateCategoryDto) {
+        Optional<Category> optionalCategory = categoryRepository.findById(id);
+        if (optionalCategory.isEmpty()) {
+            throw new BadRequestException(FIELD_INVALID);
+        }
+        Category category = optionalCategory.get();
+        boolean existCategory = categoryRepository.findByName(updateCategoryDto.getName()) != null;
+        if (!category.getName().equals(updateCategoryDto.getName()) && existCategory) {
+            throw new BadRequestException(VALUE_EXISTED);
+        }
+        categoryMapper.toUpdateEntity(updateCategoryDto, category);
+        categoryRepository.save(category);
+    }
         Category category = categoryMapper.toCreateEntity(categoryDto);  // Gọi từ instance
         categoryRepository.save(category);
     }
