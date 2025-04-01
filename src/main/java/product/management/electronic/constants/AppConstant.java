@@ -6,7 +6,7 @@ public class AppConstant {
             "/v3/api-docs/**", "/swagger-resources", "/swagger-resources/**", "/configuration/ui",
             "/configuration/security", "/swagger-ui/**", "/webjars/**", "/swagger-ui.html", "/api/auth/**",
             "/api/test/**", "/authenticate", "/api/v1/auth/login", "/api/v1/auth/register","/api/user/forgotPassword",
-            "/api/categories/getAllCatagories","/api/categories/getCategoriesByType/**"
+            "/api/categories/getAllCategories","/api/categories/getCategoriesByType/**"
 
     };
     public static final String[] WHITE_LIST_URL_USER={

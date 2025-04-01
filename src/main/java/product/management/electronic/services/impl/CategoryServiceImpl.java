@@ -1,6 +1,7 @@
 package product.management.electronic.services.impl;
 
 import org.springframework.stereotype.Service;
+import product.management.electronic.dto.AddCategoryDto;
 import product.management.electronic.dto.CategoryDto;
 import product.management.electronic.entities.Category;
 import product.management.electronic.exceptions.BadRequestException;
@@ -47,12 +48,12 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public void addCategory(CategoryDto categoryDto) {
-        boolean existCategory = categoryRepository.findByName(categoryDto.getName()) != null;
+    public void addCategory(AddCategoryDto addCategoryDto) {
+        boolean existCategory = categoryRepository.findByName(addCategoryDto.getName()) != null;
         if (existCategory) {
             throw new BadRequestException(VALUE_EXISTED);
         }
-        Category category = categoryMapper.toCreateEntity(categoryDto);
+        Category category = categoryMapper.toCreateEntity(addCategoryDto);
         categoryRepository.save(category);
     }
 
@@ -68,9 +69,6 @@ public class CategoryServiceImpl implements CategoryService {
             throw new BadRequestException(VALUE_EXISTED);
         }
         categoryMapper.toUpdateEntity(updateCategoryDto, category);
-        categoryRepository.save(category);
-    }
-        Category category = categoryMapper.toCreateEntity(categoryDto);  // Gọi từ instance
         categoryRepository.save(category);
     }
 }
