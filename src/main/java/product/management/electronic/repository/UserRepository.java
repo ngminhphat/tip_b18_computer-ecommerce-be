@@ -22,7 +22,7 @@ public interface UserRepository extends JpaRepository<User, UUID> {
     Optional<User> findByRefreshToken(String refreshToken);
 
     Optional<User> findByEmail(String email);
-
+    Optional<User> findByActivationToken(String token);
     @Query("SELECT us FROM User us WHERE us.id = ?1")
     Optional<User> findUserById(UUID id);
 

@@ -35,7 +35,6 @@ public interface UserService {
 
     void activateAccount(String token);
 
-
     List<UserDto> getAllUsers();
 
     UserDto getUserById(String id);
