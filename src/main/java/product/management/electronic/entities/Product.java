@@ -35,6 +35,8 @@ public class Product {
     private int quantity;
     private String thumbnail;
     @ElementCollection
+    @CollectionTable(name = "product_images", joinColumns = @JoinColumn(name = "product_id"))
+    @Column(name = "image_url")
     private List<String> images = new ArrayList<>();
     @ManyToOne
     @JoinColumn(name = "category_id", nullable = false)
