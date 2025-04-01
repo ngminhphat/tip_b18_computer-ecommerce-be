@@ -73,6 +73,6 @@ public class CategoryServiceImpl implements CategoryService {
     }
     public Category getCategoryById(UUID categoryId) {
         return categoryRepository.findById(categoryId)
-                .orElseThrow(() -> new ResourceNotFoundException(CATEGORY_NOTFOUND));
+                .orElseThrow(() -> new ConflictException(CATEGORY_NOTFOUND));
     }
 }
