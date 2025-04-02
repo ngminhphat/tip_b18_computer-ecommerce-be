@@ -63,7 +63,7 @@ public class UserServiceImpl implements UserService {
         userRepository.save(user);
     }
 
-    public AuthDto registerUser(RegisterDto request) {
+    public AuthDto registerUser(RegisterDto request) throws MessagingException, IOException {
         if (userRepository.existsByUsername(request.getUsername())) {
             throw new ConflictException("Username already registered! " + request.getUsername());
         }
@@ -71,7 +71,12 @@ public class UserServiceImpl implements UserService {
             throw new ConflictException("Email already registered! " + request.getEmail());
         }
         User user = userMapper.toEntity(request);
+        user.setActive(false);
         userRepository.save(user);
+        String token = UUID.randomUUID().toString();
+        saveToken(user.getEmail(), token);
+        String activationLink = "http://localhost:8080/api/v1/auth/activate?token=" + token;
+        sendEmailActivation(user.getEmail(), user.getUsername(), token);
         return new AuthDto(user.getId(), user.getUsername(), user.getEmail(), user.getCreateAt());
     }
 

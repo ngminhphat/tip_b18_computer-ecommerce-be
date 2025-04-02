@@ -73,7 +73,7 @@ public class ProductController {
         return ResponseEntity.ok()
                 .body(new ApiResponse(HttpStatus.OK.value(), "Product updated successfully"));
     }
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+
     @GetMapping("/getById/{id}")
     public ResponseEntity<ApiResponse> getProduct(@PathVariable UUID id) {
         ProductDto productDto = productService.getById(id);
