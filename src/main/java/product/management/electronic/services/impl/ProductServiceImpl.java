@@ -22,7 +22,7 @@ import product.management.electronic.services.ProductService;
 import java.util.List;
 import java.util.UUID;
 
-import static product.management.electronic.constants.MessageConstant.ITEM_NOT_FOUND;
+import static product.management.electronic.constants.MessageConstant.*;
 
 @Service
 @RequiredArgsConstructor
@@ -64,6 +64,29 @@ public class ProductServiceImpl implements ProductService {
         List<Product> products = productRepository.findByNameContaining(name, pageable)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         return productMapper.toDtoList(products);
+    }
+
+   @Override
+    @Transactional
+    public ProductDto updateProduct(UUID productId, AddProductDto addProductDto) {
+        Product existingProduct = productRepository.findById(productId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, PRODUCT_NOT_FOUND));
+        if (!existingProduct.getSku().equals(addProductDto.getSku()) &&
+                productRepository.existsBySku(addProductDto.getSku())) {
+            throw new ConflictException(SKU_EXISTED);
+        }
+        Category category = categoryService.getCategoryById(addProductDto.getCategoryId());
+        existingProduct.setName(addProductDto.getName());
+        existingProduct.setSku(addProductDto.getSku());
+        existingProduct.setDescription(addProductDto.getDescription());
+        existingProduct.setBrand(addProductDto.getBrand());
+        existingProduct.setPrice(addProductDto.getPrice());
+        existingProduct.setQuantity(addProductDto.getQuantity());
+        existingProduct.setThumbnail(addProductDto.getThumbnail());
+        existingProduct.setImages(addProductDto.getImages());
+        existingProduct.setCategory(category);
+        existingProduct.setFeatured(addProductDto.isFeatured());
+        return productMapper.toDTO(productRepository.save(existingProduct));
     }
 
     @Override

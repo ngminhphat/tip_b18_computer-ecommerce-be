@@ -39,10 +39,6 @@ public class GlobalExceptionHandler implements AccessDeniedHandler {
     public ResponseEntity<ErrorResponse> handleRuntimeException(RuntimeException e, WebRequest request) {
         return buildErrorResponse(e, HttpStatus.NOT_IMPLEMENTED, "Not Implemented", request);
     }
-    @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleResourceNotFoundException(ResourceNotFoundException e, WebRequest request) {
-        return buildErrorResponse(e, HttpStatus.NOT_FOUND, "Not Found", request);
-    }
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<ErrorResponse> handleBadRequestException(BadRequestException e, WebRequest request) {
         return buildErrorResponse(e, HttpStatus.BAD_REQUEST, "Bad Request", request);
@@ -71,6 +67,11 @@ public class GlobalExceptionHandler implements AccessDeniedHandler {
     @ExceptionHandler(ConflictException.class)
     public ResponseEntity<ErrorResponse> handleConflictException(ConflictException ex, WebRequest request) {
         return buildErrorResponse(ex, HttpStatus.CONFLICT, "Conflict", request);
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleResourceNotFoundException(ResourceNotFoundException e, WebRequest request) {
+        return buildErrorResponse(e, HttpStatus.NOT_FOUND, "Resource Not Found", request);
     }
     
     @Override
