@@ -65,6 +65,29 @@ public class ProductServiceImpl implements ProductService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         return productMapper.toDtoList(products);
     }
+  
+   @Override
+    @Transactional
+    public ProductDto updateProduct(UUID productId, AddProductDto addProductDto) {
+        Product existingProduct = productRepository.findById(productId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, PRODUCT_NOT_FOUND));
+        if (!existingProduct.getSku().equals(addProductDto.getSku()) &&
+                productRepository.existsBySku(addProductDto.getSku())) {
+            throw new ConflictException(SKU_EXISTED);
+        }
+        Category category = categoryService.getCategoryById(addProductDto.getCategoryId());
+        existingProduct.setName(addProductDto.getName());
+        existingProduct.setSku(addProductDto.getSku());
+        existingProduct.setDescription(addProductDto.getDescription());
+        existingProduct.setBrand(addProductDto.getBrand());
+        existingProduct.setPrice(addProductDto.getPrice());
+        existingProduct.setQuantity(addProductDto.getQuantity());
+        existingProduct.setThumbnail(addProductDto.getThumbnail());
+        existingProduct.setImages(addProductDto.getImages());
+        existingProduct.setCategory(category);
+        existingProduct.setFeatured(addProductDto.isFeatured());
+        return productMapper.toDTO(productRepository.save(existingProduct));
+    }
 
     @Override
     public void deleteById(UUID id) {
