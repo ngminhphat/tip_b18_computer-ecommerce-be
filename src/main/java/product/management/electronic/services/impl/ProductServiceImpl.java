@@ -1,17 +1,28 @@
 package product.management.electronic.services.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import product.management.electronic.dto.AddProductDto;
+import org.springframework.web.server.ResponseStatusException;
 import product.management.electronic.dto.ProductDto;
 import product.management.electronic.entities.Category;
 import product.management.electronic.entities.Product;
 import product.management.electronic.exceptions.ConflictException;
+import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.ProductMapper;
 import product.management.electronic.repository.ProductRepository;
 import product.management.electronic.services.CategoryService;
 import product.management.electronic.services.ProductService;
+
+import java.util.List;
+import java.util.UUID;
+
+import static product.management.electronic.constants.MessageConstant.ITEM_NOT_FOUND;
 
 @Service
 @RequiredArgsConstructor
@@ -53,5 +64,11 @@ public class ProductServiceImpl implements ProductService {
         List<Product> products = productRepository.findByNameContaining(name, pageable)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         return productMapper.toDtoList(products);
+    }
+
+    @Override
+    public void deleteById(UUID id) {
+        Product product = productRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND+" "+id));
+        productRepository.delete(product);
     }
 }

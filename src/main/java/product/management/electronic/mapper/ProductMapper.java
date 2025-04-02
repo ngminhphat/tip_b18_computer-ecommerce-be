@@ -7,6 +7,9 @@ import product.management.electronic.dto.ProductDto;
 import product.management.electronic.entities.Category;
 import product.management.electronic.entities.Product;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Component
 public class ProductMapper {
     private final ModelMapper modelMapper = new ModelMapper();
@@ -34,7 +37,7 @@ public class ProductMapper {
                         product.getQuantity(),
                         product.getThumbnail(),
                         product.getImages(),
-                        product.getCategory() != null ? product.getCategory().getName() : null,
+                        product.getCategory().getId(),
                         product.isFeatured()
                         ))
                 .collect(Collectors.toList());
