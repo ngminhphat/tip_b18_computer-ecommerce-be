@@ -62,4 +62,10 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.OK)
                 .body(new ApiResponse(HttpStatus.OK.value(), ITEM_DELETED_SUCCESS));
     }
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @GetMapping("/getById/{id}")
+    public ResponseEntity<ApiResponse> getProduct(@PathVariable UUID id) {
+        ProductDto productDto = productService.getById(id);
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), productDto));
+    }
 }

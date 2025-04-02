@@ -71,4 +71,10 @@ public class ProductServiceImpl implements ProductService {
         Product product = productRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND+" "+id));
         productRepository.delete(product);
     }
+
+    @Override
+    public ProductDto getById(UUID uuid) {
+        Product product = productRepository.findById(uuid).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND+" "+uuid));
+        return productMapper.toDTO(product);
+    }
 }
