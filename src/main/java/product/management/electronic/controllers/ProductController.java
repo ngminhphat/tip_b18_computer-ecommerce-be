@@ -62,7 +62,7 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.OK)
                 .body(new ApiResponse(HttpStatus.OK.value(), ITEM_DELETED_SUCCESS));
     }
-  
+
     @Operation(summary = "Update existing product")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PutMapping("/{productId}")
@@ -72,5 +72,11 @@ public class ProductController {
         ProductDto updatedProduct = productService.updateProduct(productId, addProductDto);
         return ResponseEntity.ok()
                 .body(new ApiResponse(HttpStatus.OK.value(), "Product updated successfully"));
+    }
+
+    @GetMapping("/getById/{id}")
+    public ResponseEntity<ApiResponse> getProduct(@PathVariable UUID id) {
+        ProductDto productDto = productService.getById(id);
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), productDto));
     }
 }

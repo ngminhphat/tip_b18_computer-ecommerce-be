@@ -9,13 +9,10 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-import product.management.electronic.entities.Role;
 
-import java.sql.Timestamp;
 import java.sql.Types;
 import java.time.LocalDateTime;
 import java.util.Collection;
-import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -59,7 +56,7 @@ public class User implements UserDetails {
         this.createAt = LocalDateTime.now();
     }
 
-   @Override
+    @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return role.stream()
                 .map(r -> new SimpleGrantedAuthority(r.getName().name()))

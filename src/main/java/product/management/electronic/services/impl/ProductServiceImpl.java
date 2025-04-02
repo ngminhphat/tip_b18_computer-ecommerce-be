@@ -22,7 +22,7 @@ import product.management.electronic.services.ProductService;
 import java.util.List;
 import java.util.UUID;
 
-import static product.management.electronic.constants.MessageConstant.ITEM_NOT_FOUND;
+import static product.management.electronic.constants.MessageConstant.*;
 
 @Service
 @RequiredArgsConstructor
@@ -65,7 +65,7 @@ public class ProductServiceImpl implements ProductService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         return productMapper.toDtoList(products);
     }
-  
+
    @Override
     @Transactional
     public ProductDto updateProduct(UUID productId, AddProductDto addProductDto) {
@@ -93,5 +93,11 @@ public class ProductServiceImpl implements ProductService {
     public void deleteById(UUID id) {
         Product product = productRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND+" "+id));
         productRepository.delete(product);
+    }
+
+    @Override
+    public ProductDto getById(UUID uuid) {
+        Product product = productRepository.findById(uuid).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND+" "+uuid));
+        return productMapper.toDTO(product);
     }
 }
