@@ -1,5 +1,6 @@
 package product.management.electronic.services;
 
+import product.management.electronic.dto.AddCategoryDto;
 import product.management.electronic.dto.CategoryDto;
 import product.management.electronic.dto.UpdateCategoryDto;
 import product.management.electronic.entities.Category;
@@ -12,9 +13,11 @@ public interface CategoryService {
 
     List<CategoryDto> findByType (String type);
 
-    void addCategory(CategoryDto categoryDto);
+    void addCategory(AddCategoryDto addCategoryDto);
 
     Category findCategoryByName(String name);
 
     void updateCategory(UUID id , UpdateCategoryDto updateCategoryDto) ;
+
+    Category getCategoryById(UUID categoryId);
 }

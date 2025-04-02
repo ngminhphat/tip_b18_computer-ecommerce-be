@@ -1,14 +1,14 @@
 package product.management.electronic.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import product.management.electronic.entities.Category;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
 @AllArgsConstructor
 public class ProductDto {
     private UUID id;
@@ -20,6 +20,6 @@ public class ProductDto {
     private int quantity;
     private String thumbnail;
     private List<String> images;
-    private String category;
+    private UUID categoryId;
     private boolean isFeatured;
 }

@@ -1,20 +1,41 @@
 package product.management.electronic.controllers;
 
-import lombok.RequiredArgsConstructor;
+import io.swagger.v3.oas.annotations.Operation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.parameters.P;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import product.management.electronic.dto.AddProductDto;
 import product.management.electronic.dto.ProductDto;
-import product.management.electronic.entities.Product;
+import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.ProductService;
 
 import java.util.List;
+import java.util.UUID;
+
+import static product.management.electronic.constants.MessageConstant.ITEM_CREATED_SUCCESS;
+import static product.management.electronic.constants.MessageConstant.ITEM_DELETED_SUCCESS;
+
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/api/products")
 public class ProductController {
     private final ProductService productService;
+
+    @Autowired
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
+    @Operation(summary = "Add new product")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PostMapping("/add")
+    public ResponseEntity<ApiResponse> addProduct(@RequestBody AddProductDto addProductDto) {
+        productService.addProduct(addProductDto);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new ApiResponse(HttpStatus.CREATED.value(), ITEM_CREATED_SUCCESS));
+    }
 
     @GetMapping("/getAllProducts")
     public ResponseEntity<List<ProductDto>> getAllProducts(
@@ -25,13 +46,20 @@ public class ProductController {
             @RequestParam(defaultValue = "name") String sortBy
     ) {
         int pageIndex = Math.max(0, page - 1);
-        if(name != null) {
+        if (name != null) {
             List<ProductDto> products = productService.getByName(name, pageIndex, size, sort, sortBy);
             return ResponseEntity.ok(products);
-        }
-        else{
+        } else {
             List<ProductDto> products = productService.getProducts(pageIndex, size, sort, sortBy);
             return ResponseEntity.ok(products);
         }
+    }
+
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<ApiResponse> deleteProduct(@PathVariable UUID id) {
+        productService.deleteById(id);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ApiResponse(HttpStatus.OK.value(), ITEM_DELETED_SUCCESS));
     }
 }

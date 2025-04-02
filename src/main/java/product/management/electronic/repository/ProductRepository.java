@@ -12,6 +12,11 @@ import java.util.UUID;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, UUID> {
+    Optional<Product> findBySku(String sku);
+
+    boolean existsBySku(String sku);
+
     Optional<List<Product>> findByNameContaining(String name, Pageable pageable);
+
     Page<Product> findAll(Pageable pageable);
 }

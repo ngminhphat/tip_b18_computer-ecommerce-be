@@ -39,7 +39,10 @@ public class GlobalExceptionHandler implements AccessDeniedHandler {
     public ResponseEntity<ErrorResponse> handleRuntimeException(RuntimeException e, WebRequest request) {
         return buildErrorResponse(e, HttpStatus.NOT_IMPLEMENTED, "Not Implemented", request);
     }
-
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleResourceNotFoundException(ResourceNotFoundException e, WebRequest request) {
+        return buildErrorResponse(e, HttpStatus.NOT_FOUND, "Not Found", request);
+    }
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<ErrorResponse> handleBadRequestException(BadRequestException e, WebRequest request) {
         return buildErrorResponse(e, HttpStatus.BAD_REQUEST, "Bad Request", request);
@@ -65,6 +68,11 @@ public class GlobalExceptionHandler implements AccessDeniedHandler {
         return buildErrorResponse(ex, HttpStatus.FORBIDDEN, "Forbidden", request);
     }
 
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<ErrorResponse> handleConflictException(ConflictException ex, WebRequest request) {
+        return buildErrorResponse(ex, HttpStatus.CONFLICT, "Conflict", request);
+    }
+    
     @Override
     public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) throws IOException {
         response.setStatus(HttpStatus.FORBIDDEN.value());

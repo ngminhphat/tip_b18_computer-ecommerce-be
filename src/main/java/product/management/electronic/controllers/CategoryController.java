@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import product.management.electronic.dto.AddCategoryDto;
 import product.management.electronic.dto.CategoryDto;
 import product.management.electronic.dto.UpdateCategoryDto;
 import product.management.electronic.response.ApiResponse;
@@ -43,8 +44,8 @@ public class CategoryController {
     @Operation(summary = "Add new category")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PostMapping("/add")
-    public ResponseEntity<ApiResponse> addCategory(@RequestBody CategoryDto categoryDto) {
-        categoryService.addCategory(categoryDto);
+    public ResponseEntity<ApiResponse> addCategory(@RequestBody AddCategoryDto addCategoryDto) {
+        categoryService.addCategory(addCategoryDto);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new ApiResponse(HttpStatus.CREATED.value(), ITEM_CREATED_SUCCESS));
     }
