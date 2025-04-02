@@ -39,7 +39,10 @@ public class GlobalExceptionHandler implements AccessDeniedHandler {
     public ResponseEntity<ErrorResponse> handleRuntimeException(RuntimeException e, WebRequest request) {
         return buildErrorResponse(e, HttpStatus.NOT_IMPLEMENTED, "Not Implemented", request);
     }
-
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleResourceNotFoundException(ResourceNotFoundException e, WebRequest request) {
+        return buildErrorResponse(e, HttpStatus.NOT_FOUND, "Not Found", request);
+    }
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<ErrorResponse> handleBadRequestException(BadRequestException e, WebRequest request) {
         return buildErrorResponse(e, HttpStatus.BAD_REQUEST, "Bad Request", request);

@@ -15,4 +15,6 @@ public interface ProductService {
     List<ProductDto> getByName(String name, int page, int size, boolean sort, String sortBy);
 
     ProductDto updateProduct(UUID productId, AddProductDto addProductDto);
+  
+    void deleteById(UUID id);
 }

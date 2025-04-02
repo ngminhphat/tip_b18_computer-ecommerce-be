@@ -1,29 +1,28 @@
 package product.management.electronic.services.impl;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import product.management.electronic.dto.AddProductDto;
-import product.management.electronic.dto.ProductDto;
-import product.management.electronic.entities.Category;
-import product.management.electronic.entities.Product;
-import product.management.electronic.exceptions.ConflictException;
-import product.management.electronic.mapper.ProductMapper;
-import product.management.electronic.repository.ProductRepository;
-import product.management.electronic.services.CategoryService;
-import product.management.electronic.services.ProductService;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import product.management.electronic.dto.AddProductDto;
 import org.springframework.web.server.ResponseStatusException;
+import product.management.electronic.dto.ProductDto;
+import product.management.electronic.entities.Category;
+import product.management.electronic.entities.Product;
+import product.management.electronic.exceptions.ConflictException;
+import product.management.electronic.exceptions.ResourceNotFoundException;
+import product.management.electronic.mapper.ProductMapper;
+import product.management.electronic.repository.ProductRepository;
+import product.management.electronic.services.CategoryService;
+import product.management.electronic.services.ProductService;
 
 import java.util.List;
 import java.util.UUID;
 
-import static product.management.electronic.constants.MessageConstant.PRODUCT_NOT_FOUND;
-import static product.management.electronic.constants.MessageConstant.SKU_EXISTED;
+import static product.management.electronic.constants.MessageConstant.ITEM_NOT_FOUND;
 
 @Service
 @RequiredArgsConstructor
@@ -35,13 +34,12 @@ public class ProductServiceImpl implements ProductService {
     @Transactional
     public ProductDto addProduct(AddProductDto addProductDto) {
         if (productRepository.existsBySku(addProductDto.getSku())) {
-            throw new ConflictException(SKU_EXISTED);
+            throw new ConflictException("SKU already exists");
         }
         Category category = categoryService.getCategoryById(addProductDto.getCategoryId());
         Product product = productMapper.toEntity(addProductDto, category);
         return productMapper.toDTO(productRepository.save(product));
     }
-
     @Override
     public List<ProductDto> getProducts(int page, int size, boolean sort, String sortBy) {
         Pageable pageable;
@@ -63,11 +61,12 @@ public class ProductServiceImpl implements ProductService {
         } else {
             pageable = PageRequest.of(page, size);
         }
-        Page<Product> productPage = productRepository.findByNameContaining(name, pageable)
+        List<Product> products = productRepository.findByNameContaining(name, pageable)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        return productMapper.toDtoList(productPage.getContent());
+        return productMapper.toDtoList(products);
     }
-    @Override
+  
+   @Override
     @Transactional
     public ProductDto updateProduct(UUID productId, AddProductDto addProductDto) {
         Product existingProduct = productRepository.findById(productId)
@@ -88,5 +87,11 @@ public class ProductServiceImpl implements ProductService {
         existingProduct.setCategory(category);
         existingProduct.setFeatured(addProductDto.isFeatured());
         return productMapper.toDTO(productRepository.save(existingProduct));
+    }
+
+    @Override
+    public void deleteById(UUID id) {
+        Product product = productRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND+" "+id));
+        productRepository.delete(product);
     }
 }

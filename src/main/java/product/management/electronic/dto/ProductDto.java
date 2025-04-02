@@ -1,4 +1,3 @@
-
 package product.management.electronic.dto;
 
 import lombok.*;
@@ -11,7 +10,6 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class ProductDto {
     private UUID id;
     private String name;
@@ -24,5 +22,4 @@ public class ProductDto {
     private List<String> images;
     private UUID categoryId;
     private boolean isFeatured;
-
 }

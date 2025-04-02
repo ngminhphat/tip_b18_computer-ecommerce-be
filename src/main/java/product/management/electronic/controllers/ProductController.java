@@ -1,4 +1,3 @@
-
 package product.management.electronic.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -9,7 +8,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import product.management.electronic.dto.AddProductDto;
 import product.management.electronic.dto.ProductDto;
-import product.management.electronic.mapper.ProductMapper;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.ProductService;
 
@@ -17,6 +15,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static product.management.electronic.constants.MessageConstant.ITEM_CREATED_SUCCESS;
+import static product.management.electronic.constants.MessageConstant.ITEM_DELETED_SUCCESS;
 
 
 @RestController
@@ -55,6 +54,15 @@ public class ProductController {
             return ResponseEntity.ok(products);
         }
     }
+
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<ApiResponse> deleteProduct(@PathVariable UUID id) {
+        productService.deleteById(id);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ApiResponse(HttpStatus.OK.value(), ITEM_DELETED_SUCCESS));
+    }
+  
     @Operation(summary = "Update existing product")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PutMapping("/{productId}")
