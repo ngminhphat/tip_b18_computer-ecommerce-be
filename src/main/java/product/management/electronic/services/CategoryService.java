@@ -20,4 +20,6 @@ public interface CategoryService {
     void updateCategory(UUID id , UpdateCategoryDto updateCategoryDto) ;
 
     Category getCategoryById(UUID categoryId);
+
+    void deleteCategory(UUID id);
 }
