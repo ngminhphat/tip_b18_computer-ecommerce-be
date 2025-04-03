@@ -2,13 +2,14 @@ package product.management.electronic.mapper;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-import product.management.electronic.dto.RegisterDto;
-import product.management.electronic.dto.UserDto;
+import product.management.electronic.dto.Auth.RegisterDto;
+import product.management.electronic.dto.User.UserDto;
 import product.management.electronic.entities.Role;
 import product.management.electronic.entities.User;
 import product.management.electronic.enums.RoleType;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.repository.RoleRepository;
+
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -28,7 +29,7 @@ public class UserMapper {
 
     public UserDto toDto(User user) {
         return new UserDto(
-                user.getId().toString(),
+                user.getId(),
                 user.getUsername(),
                 user.getFullname(),
                 user.getEmail(),
@@ -42,7 +43,7 @@ public class UserMapper {
 
     public User toEntity(UserDto userDto) {
         User user = new User();
-        user.setId(UUID.fromString(userDto.getId()));
+        user.setId(UUID.randomUUID());
         user.setUsername(userDto.getUsername());
         user.setFullname(userDto.getFullname());
         user.setEmail(userDto.getEmail());
@@ -85,7 +86,7 @@ public class UserMapper {
 
     public UserDto toLoginDto(User user) {
         return new UserDto(
-                user.getId().toString(),
+                user.getId(),
                 user.getUsername(),
                 user.getFullname(),
                 user.getEmail(),

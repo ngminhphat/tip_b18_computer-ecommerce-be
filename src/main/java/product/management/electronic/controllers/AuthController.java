@@ -6,7 +6,7 @@ import jakarta.mail.MessagingException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import product.management.electronic.dto.*;
+import product.management.electronic.dto.Auth.*;
 import product.management.electronic.exceptions.UnauthorizedException;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.AuthService;

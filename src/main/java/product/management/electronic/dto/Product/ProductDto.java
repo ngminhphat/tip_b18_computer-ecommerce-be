@@ -1,4 +1,4 @@
-package product.management.electronic.dto;
+package product.management.electronic.dto.Product;
 
 import lombok.*;
 
@@ -10,6 +10,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class ProductDto {
     private UUID id;
     private String name;

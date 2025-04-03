@@ -1,8 +1,7 @@
 package product.management.electronic.services;
 
-import product.management.electronic.dto.AddProductDto;
-import product.management.electronic.dto.ProductDto;
-import product.management.electronic.entities.Product;
+import product.management.electronic.dto.Product.AddProductDto;
+import product.management.electronic.dto.Product.ProductDto;
 
 import java.util.List;
 import java.util.UUID;

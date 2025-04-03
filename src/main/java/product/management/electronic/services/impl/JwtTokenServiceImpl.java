@@ -2,13 +2,10 @@ package product.management.electronic.services.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.json.JSONObject;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
-import product.management.electronic.dto.UserDto;
-import product.management.electronic.entities.User;
-import product.management.electronic.exceptions.UnauthorizedException;
+import product.management.electronic.dto.User.UserDto;
 import product.management.electronic.services.JwtTokenService;
 import product.management.electronic.exceptions.BadRequestException;
 import product.management.electronic.exceptions.ForbiddenException;

@@ -2,14 +2,13 @@ package product.management.electronic.mapper;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
-import product.management.electronic.dto.AddProductDto;
-import product.management.electronic.dto.ProductDto;
+import product.management.electronic.dto.Product.AddProductDto;
+import product.management.electronic.dto.Product.ProductDto;
 import product.management.electronic.entities.Category;
 import product.management.electronic.entities.Product;
 import product.management.electronic.repository.CategoryRepository;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Component

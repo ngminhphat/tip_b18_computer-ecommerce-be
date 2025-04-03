@@ -1,4 +1,4 @@
-package product.management.electronic.dto;
+package product.management.electronic.dto.Category;
 
 import lombok.Getter;
 import lombok.Setter;

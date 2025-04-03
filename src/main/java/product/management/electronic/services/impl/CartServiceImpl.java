@@ -1,0 +1,80 @@
+package product.management.electronic.services.impl;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import product.management.electronic.dto.Cart.CartDto;
+import product.management.electronic.dto.Cart.UpdateCartDto;
+import product.management.electronic.entities.Cart;
+import product.management.electronic.entities.CartItem;
+import product.management.electronic.entities.Product;
+import product.management.electronic.exceptions.ResourceNotFoundException;
+import product.management.electronic.mapper.CartMapper;
+import product.management.electronic.repository.CartRepository;
+import product.management.electronic.repository.ProductRepository;
+import product.management.electronic.services.CartService;
+
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+import static product.management.electronic.constants.MessageConstant.CART_NOT_FOUND;
+import static product.management.electronic.constants.MessageConstant.ITEM_NOT_FOUND;
+
+@Service
+@RequiredArgsConstructor
+public class CartServiceImpl implements CartService {
+    private final CartRepository cartRepository;
+    private final ProductRepository productRepository;
+    private final CartMapper cartMapper;
+
+    @Override
+    @Transactional
+    public CartDto updateCart(UUID cartId, List<UpdateCartDto> cartItemRequests) {
+        Cart cart = cartRepository.findById(cartId)
+                .orElseThrow(() -> new ResourceNotFoundException(CART_NOT_FOUND + cartId));
+        Map<UUID, UpdateCartDto> requestsByProductId = cartItemRequests.stream()
+                .collect(Collectors.toMap(UpdateCartDto::getProductId, item -> item));
+        List<UUID> productIds = cartItemRequests.stream()
+                .map(UpdateCartDto::getProductId)
+                .collect(Collectors.toList());
+        Map<UUID, Product> productsMap = productRepository.findAllById(productIds).stream()
+                .collect(Collectors.toMap(Product::getId, product -> product));
+        Map<UUID, CartItem> existingItemsByProductId = cart.getItems().stream()
+                .collect(Collectors.toMap(item -> item.getProduct().getId(), item -> item));
+        for (UpdateCartDto request : cartItemRequests) {
+            UUID productId = request.getProductId();
+            Product product = productsMap.get(productId);
+
+            if (product == null) {
+                throw new ResourceNotFoundException(ITEM_NOT_FOUND + productId);
+            }
+            CartItem cartItem = existingItemsByProductId.get(productId);
+
+            if (cartItem != null) {
+                if (request.getQuantity() <= 0) {
+                    cart.getItems().remove(cartItem);
+                } else {
+                    cartItem.setQuantity(request.getQuantity());
+                    cartItem.setUnitPrice(product.getPrice().doubleValue());
+                    cartItem.setTotalPrice(product.getPrice().multiply(new BigDecimal(request.getQuantity())).doubleValue());
+                }
+            } else if (request.getQuantity() > 0) {
+                CartItem newItem = new CartItem();
+                newItem.setCart(cart);
+                newItem.setProduct(product);
+                newItem.setNameProduct(product.getName());
+                newItem.setThumbnail(product.getThumbnail());
+                newItem.setQuantity(request.getQuantity());
+                newItem.setUnitPrice(product.getPrice().doubleValue());
+                newItem.setTotalPrice(product.getPrice().multiply(new BigDecimal(request.getQuantity())).doubleValue());
+
+                cart.getItems().add(newItem);
+            }
+        }
+        Cart updatedCart = cartRepository.save(cart);
+        return cartMapper.toCartDTO(updatedCart);
+    }
+}

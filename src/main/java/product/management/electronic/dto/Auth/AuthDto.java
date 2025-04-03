@@ -1,19 +1,18 @@
-package product.management.electronic.dto;
+package product.management.electronic.dto.Auth;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class LoginDto {
+public class AuthDto {
     private UUID id;
     private String username;
     private String email;
-    private String accessToken;
-    private String refreshToken;
+    private LocalDateTime createdAt;
 }

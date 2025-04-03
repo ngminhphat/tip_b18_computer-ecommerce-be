@@ -2,10 +2,10 @@ package product.management.electronic.services;
 
 import jakarta.mail.MessagingException;
 import org.springframework.security.core.userdetails.UserDetails;
-import product.management.electronic.dto.AuthDto;
-import product.management.electronic.dto.RegisterDto;
-import product.management.electronic.dto.UpdateUserDto;
-import product.management.electronic.dto.UserDto;
+import product.management.electronic.dto.Auth.AuthDto;
+import product.management.electronic.dto.Auth.RegisterDto;
+import product.management.electronic.dto.User.UpdateUserDto;
+import product.management.electronic.dto.User.UserDto;
 import product.management.electronic.entities.User;
 
 import java.io.IOException;
