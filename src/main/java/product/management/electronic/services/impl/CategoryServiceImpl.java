@@ -10,6 +10,7 @@ import product.management.electronic.mapper.CategoryMapper;
 import product.management.electronic.repository.CategoryRepository;
 import product.management.electronic.services.CategoryService;
 import product.management.electronic.dto.UpdateCategoryDto;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -72,8 +73,18 @@ public class CategoryServiceImpl implements CategoryService {
         categoryMapper.toUpdateEntity(updateCategoryDto, category);
         categoryRepository.save(category);
     }
+
     public Category getCategoryById(UUID categoryId) {
         return categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResourceNotFoundException(CATEGORY_NOT_FOUND));
+    }
+
+    @Override
+    public void deleteCategory(UUID id) {
+        Optional<Category> optionalCategory = categoryRepository.findById(id);
+        if (optionalCategory.isEmpty()) {
+            throw new ResourceNotFoundException(CATEGORY_NOT_FOUND);
+        }
+        categoryRepository.delete(optionalCategory.get());
     }
 }
