@@ -1,4 +1,4 @@
-package product.management.electronic.dto;
+package product.management.electronic.dto.Auth;
 import lombok.Data;
 import product.management.electronic.entities.Role;
 import java.util.Set;

@@ -2,14 +2,17 @@ package product.management.electronic.services;
 
 import jakarta.mail.MessagingException;
 import org.springframework.security.core.userdetails.UserDetails;
-import product.management.electronic.dto.AuthDto;
-import product.management.electronic.dto.RegisterDto;
-import product.management.electronic.dto.UpdateUserDto;
-import product.management.electronic.dto.UserDto;
+import product.management.electronic.dto.Auth.AuthDto;
+
+import product.management.electronic.dto.Auth.RegisterDto;
+import product.management.electronic.dto.User.UpdateUserDto;
+import product.management.electronic.dto.User.UserDto;
 import product.management.electronic.entities.User;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.UUID;
+
 public interface UserService {
     UserDetails loadUserByUsername(String username);
 
@@ -37,7 +40,9 @@ public interface UserService {
 
     List<UserDto> getAllUsers();
 
-    UserDto getUserById(String id);
-
+    UserDto getUserById(UUID id);
+    User getUserId(UUID id);
     UserDto updateUserById(String id, UpdateUserDto request);
+
+
 }

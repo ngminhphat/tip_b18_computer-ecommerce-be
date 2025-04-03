@@ -13,10 +13,10 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import product.management.electronic.dto.AuthDto;
-import product.management.electronic.dto.RegisterDto;
-import product.management.electronic.dto.UpdateUserDto;
-import product.management.electronic.dto.UserDto;
+import product.management.electronic.dto.Auth.AuthDto;
+import product.management.electronic.dto.Auth.RegisterDto;
+import product.management.electronic.dto.User.UpdateUserDto;
+import product.management.electronic.dto.User.UserDto;
 import product.management.electronic.entities.User;
 import product.management.electronic.exceptions.BadRequestException;
 import product.management.electronic.exceptions.ConflictException;
@@ -185,9 +185,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserDto getUserById(String id) {
-        User user = userRepository.findUserById(UUID.fromString(id)).orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+    public UserDto getUserById(UUID id) {
+        User user = userRepository.findUserById(id).orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
         return userMapper.toDto(user);
+    }
+
+    @Override
+    public User getUserId(UUID id) {
+        return userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(USER_NOTFOUND));
     }
 
     @Override

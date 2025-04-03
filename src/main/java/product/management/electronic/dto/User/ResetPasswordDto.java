@@ -1,4 +1,4 @@
-package product.management.electronic.dto;
+package product.management.electronic.dto.User;
 
 import lombok.Data;
 

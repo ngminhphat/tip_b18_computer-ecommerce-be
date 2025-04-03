@@ -1,8 +1,8 @@
 package product.management.electronic.services;
 
-import product.management.electronic.dto.AddCategoryDto;
-import product.management.electronic.dto.CategoryDto;
-import product.management.electronic.dto.UpdateCategoryDto;
+import product.management.electronic.dto.Category.AddCategoryDto;
+import product.management.electronic.dto.Category.CategoryDto;
+import product.management.electronic.dto.Category.UpdateCategoryDto;
 import product.management.electronic.entities.Category;
 
 import java.util.List;

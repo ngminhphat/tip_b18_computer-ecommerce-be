@@ -1,21 +1,20 @@
-package product.management.electronic.dto;
+package product.management.electronic.dto.User;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.Set;
+import java.util.UUID;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
 public class UserDto {
-    private String id;
+    private UUID id;
     private String username;
     private String fullname;
     private String email;

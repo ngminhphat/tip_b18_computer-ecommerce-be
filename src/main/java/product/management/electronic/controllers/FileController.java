@@ -28,7 +28,7 @@ public class FileController {
             @RequestParam(value = "folder",
                     defaultValue = "default_value") String folder,
             @RequestParam(value = "fileName") String fileName) throws IOException {
-        cloudinaryService.uploadImage(file, folder,fileName);
+        cloudinaryService.uploadImage(file, folder, fileName);
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), "Image uploaded successfully"));
     }
 }

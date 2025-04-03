@@ -7,9 +7,9 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import product.management.electronic.dto.AddProductDto;
 import org.springframework.web.server.ResponseStatusException;
-import product.management.electronic.dto.ProductDto;
+import product.management.electronic.dto.Product.AddProductDto;
+import product.management.electronic.dto.Product.ProductDto;
 import product.management.electronic.entities.Category;
 import product.management.electronic.entities.Product;
 import product.management.electronic.exceptions.ConflictException;
@@ -99,5 +99,10 @@ public class ProductServiceImpl implements ProductService {
     public ProductDto getById(UUID uuid) {
         Product product = productRepository.findById(uuid).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND+" "+uuid));
         return productMapper.toDTO(product);
+    }
+
+    @Override
+    public Product getProductById(UUID id) {
+        return productRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND));
     }
 }
