@@ -9,8 +9,7 @@ import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.CategoryMapper;
 import product.management.electronic.repository.CategoryRepository;
 import product.management.electronic.services.CategoryService;
-import product.management.electronic.dto.Category.UpdateCategoryDto;
-
+import product.management.electronic.dto.Category.*;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -73,7 +72,6 @@ public class CategoryServiceImpl implements CategoryService {
         categoryMapper.toUpdateEntity(updateCategoryDto, category);
         categoryRepository.save(category);
     }
-
     public Category getCategoryById(UUID categoryId) {
         return categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResourceNotFoundException(CATEGORY_NOT_FOUND));
