@@ -9,6 +9,7 @@ import product.management.electronic.entities.Cart;
 import product.management.electronic.entities.CartItem;
 import product.management.electronic.entities.Product;
 import product.management.electronic.entities.User;
+import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.CartMapper;
 import product.management.electronic.repository.CartRepository;
 import product.management.electronic.services.CartService;
@@ -62,7 +63,7 @@ public class CartServiceImpl implements CartService {
 
     @Override
     public CartDto getCartByUserId(UUID userId) {
-        Cart cart = cartRepository.findByUsers(userService.getUserId(userId)).orElseThrow(() -> new RuntimeException("Cart not found"));
+        Cart cart = cartRepository.findByUsers(userService.getUserId(userId)).orElseThrow(() -> new ResourceNotFoundException("Cart not found"));
         return cartMapper.toCartDTO(cart);
     }
 }
