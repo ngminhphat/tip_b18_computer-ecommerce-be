@@ -185,9 +185,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserDto getUserById(String id) {
-        User user = userRepository.findUserById(UUID.fromString(id)).orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
+    public UserDto getUserById(UUID id) {
+        User user = userRepository.findUserById(id).orElseThrow(() -> new BadRequestException(VALUE_NO_EXIST));
         return userMapper.toDto(user);
+    }
+
+    @Override
+    public User getUserId(UUID id) {
+        return userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(USER_NOTFOUND));
     }
 
     @Override

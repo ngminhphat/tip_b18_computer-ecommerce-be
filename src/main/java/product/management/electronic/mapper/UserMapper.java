@@ -9,7 +9,6 @@ import product.management.electronic.entities.User;
 import product.management.electronic.enums.RoleType;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.repository.RoleRepository;
-
 import java.util.*;
 import java.util.stream.Collectors;
 

@@ -5,6 +5,7 @@ import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import java.sql.Types;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -20,9 +21,9 @@ public class Cart {
     @JdbcTypeCode(Types.VARCHAR)
     private UUID id;
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL)
-    private List<CartItem> items;
+    private List<CartItem> items = new ArrayList<>();
     @OneToOne(optional = false)
-    @JoinColumn(name = "userId")
+    @JoinColumn(name = "userId",unique = true)
     private User users;
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;

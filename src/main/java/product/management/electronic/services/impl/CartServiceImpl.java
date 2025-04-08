@@ -1,22 +1,27 @@
 package product.management.electronic.services.impl;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import product.management.electronic.dto.Cart.CartDto;
+import product.management.electronic.dto.Cart.CartItemAddDto;
 import product.management.electronic.dto.Cart.UpdateCartDto;
 import product.management.electronic.entities.Cart;
 import product.management.electronic.entities.CartItem;
 import product.management.electronic.entities.Product;
+import product.management.electronic.entities.User;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.CartMapper;
 import product.management.electronic.repository.CartRepository;
 import product.management.electronic.repository.ProductRepository;
 import product.management.electronic.services.CartService;
+import product.management.electronic.services.ProductService;
+import product.management.electronic.services.UserService;
 
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -26,12 +31,45 @@ import static product.management.electronic.constants.MessageConstant.ITEM_NOT_F
 @Service
 @RequiredArgsConstructor
 public class CartServiceImpl implements CartService {
+    private final UserService userService;
     private final CartRepository cartRepository;
-    private final ProductRepository productRepository;
+    private final ProductService productService;
     private final CartMapper cartMapper;
 
-    @Override
+
     @Transactional
+    @Override
+    public CartDto addToCart(CartItemAddDto request) {
+        User user = userService.getUserId(request.getUserId());
+        Cart cart = cartRepository.findByUsers(user).orElseGet(() -> {
+            Cart newCart = new Cart();
+            newCart.setUsers(user);
+            return cartRepository.save(newCart);
+        });
+        Optional<CartItem> existingItem = cart.getItems().stream().filter(item -> item.getProduct().getId().equals(request.getProductId())).findFirst();
+        Product product = productService.getProductById(request.getProductId());
+        if (existingItem.isPresent()) {
+            CartItem cartItem = existingItem.get();
+            cartItem.setQuantity(cartItem.getQuantity() + request.getQuantity());
+            cartItem.setTotalPrice(cartItem.getQuantity() * cartItem.getUnitPrice());
+        } else {
+            CartItem newItem = new CartItem();
+            newItem.setCart(cart);
+            newItem.setProduct(product);
+            newItem.setNameProduct(product.getName());
+            newItem.setThumbnail(product.getThumbnail());
+            newItem.setQuantity(request.getQuantity());
+            BigDecimal unitPrice = product.getPrice();
+            BigDecimal quantity = new BigDecimal(request.getQuantity());
+            BigDecimal totalPriceBigDecimal = unitPrice.multiply(quantity);
+            double totalPrice = totalPriceBigDecimal.doubleValue();
+            newItem.setUnitPrice(unitPrice.doubleValue());
+            newItem.setTotalPrice(totalPrice);
+            cart.getItems().add(newItem);
+        }
+        return cartMapper.toCartDTO(cartRepository.save(cart));
+    }
+
     public CartDto updateCart(UUID cartId, List<UpdateCartDto> cartItemRequests) {
         Cart cart = cartRepository.findById(cartId)
                 .orElseThrow(() -> new ResourceNotFoundException(CART_NOT_FOUND + cartId));
@@ -40,8 +78,7 @@ public class CartServiceImpl implements CartService {
         List<UUID> productIds = cartItemRequests.stream()
                 .map(UpdateCartDto::getProductId)
                 .collect(Collectors.toList());
-        Map<UUID, Product> productsMap = productRepository.findAllById(productIds).stream()
-                .collect(Collectors.toMap(Product::getId, product -> product));
+        Map<UUID, Product> productsMap = productService.getAll(productIds);
         Map<UUID, CartItem> existingItemsByProductId = cart.getItems().stream()
                 .collect(Collectors.toMap(item -> item.getProduct().getId(), item -> item));
         for (UpdateCartDto request : cartItemRequests) {

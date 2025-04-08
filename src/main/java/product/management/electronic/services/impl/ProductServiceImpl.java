@@ -20,7 +20,9 @@ import product.management.electronic.services.CategoryService;
 import product.management.electronic.services.ProductService;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import static product.management.electronic.constants.MessageConstant.*;
 
@@ -99,5 +101,16 @@ public class ProductServiceImpl implements ProductService {
     public ProductDto getById(UUID uuid) {
         Product product = productRepository.findById(uuid).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND+" "+uuid));
         return productMapper.toDTO(product);
+    }
+
+    @Override
+    public Product getProductById(UUID id) {
+        return productRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND));
+    }
+
+    @Override
+    public Map<UUID, Product> getAll(List<UUID> productIds) {
+        return productRepository.findAllById(productIds).stream()
+                .collect(Collectors.toMap(Product::getId, product -> product));
     }
 }

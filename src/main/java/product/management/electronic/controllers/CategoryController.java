@@ -6,15 +6,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import product.management.electronic.dto.Category.AddCategoryDto;
-import product.management.electronic.dto.Category.CategoryDto;
-import product.management.electronic.dto.Category.UpdateCategoryDto;
+import product.management.electronic.dto.Category.*;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.CategoryService;
 import java.util.List;
 import java.util.UUID;
-
-import static product.management.electronic.constants.MessageConstant.ITEM_CREATED_SUCCESS;
+import static product.management.electronic.constants.MessageConstant.*;
 
 
 @RestController
@@ -53,4 +50,13 @@ public class CategoryController {
         categoryService.updateCategory(id, categoryDto);
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), "Category updated successfully"));
     }
+
+    @Operation(summary = "Delete category by id")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @DeleteMapping("/deleteCategory/{id}")
+    public ResponseEntity<ApiResponse> deleteCategory(@PathVariable UUID id) {
+        categoryService.deleteCategory(id);
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), ITEM_DELETED_SUCCESS));
+    }
+
 }

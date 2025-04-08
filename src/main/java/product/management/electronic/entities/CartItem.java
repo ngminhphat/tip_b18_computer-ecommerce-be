@@ -1,6 +1,5 @@
 package product.management.electronic.entities;
 
-
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -27,6 +26,6 @@ public class CartItem {
     private String nameProduct;
     private String thumbnail;
     private int quantity;
-    private Double unitPrice;
-    private Double totalPrice;
+    private double unitPrice;
+    private double totalPrice;
 }
