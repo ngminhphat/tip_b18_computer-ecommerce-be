@@ -11,9 +11,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import product.management.electronic.dto.Auth.AuthDto;
-import product.management.electronic.dto.User.ResetPasswordDto;
-import product.management.electronic.dto.User.UpdateUserDto;
-import product.management.electronic.dto.User.UserDto;
+import product.management.electronic.dto.User.*;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.UserService;
 

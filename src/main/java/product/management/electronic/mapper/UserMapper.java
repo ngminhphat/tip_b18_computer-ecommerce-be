@@ -2,7 +2,6 @@ package product.management.electronic.mapper;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-
 import product.management.electronic.dto.Auth.RegisterDto;
 import product.management.electronic.dto.User.UserDto;
 import product.management.electronic.entities.Role;

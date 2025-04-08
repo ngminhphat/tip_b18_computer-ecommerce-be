@@ -1,12 +1,8 @@
 package product.management.electronic.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
-
 import java.sql.Types;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
