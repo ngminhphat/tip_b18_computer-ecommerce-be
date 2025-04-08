@@ -17,6 +17,7 @@ import product.management.electronic.services.UserService;
 
 import java.math.BigDecimal;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -59,5 +60,9 @@ public class CartServiceImpl implements CartService {
         return cartMapper.toCartDTO(cartRepository.save(cart));
     }
 
-
+    @Override
+    public CartDto getCartByUserId(UUID userId) {
+        Cart cart = cartRepository.findByUsers(userService.getUserId(userId)).orElseThrow(() -> new RuntimeException("Cart not found"));
+        return cartMapper.toCartDTO(cart);
+    }
 }

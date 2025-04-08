@@ -8,6 +8,5 @@ import java.util.UUID;
 
 public interface CartService {
     public CartDto addToCart(CartItemAddDto request);
-
-
+    public CartDto getCartByUserId(UUID userId);
 }
