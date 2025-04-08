@@ -3,7 +3,6 @@ package product.management.electronic.services;
 import jakarta.mail.MessagingException;
 import org.springframework.security.core.userdetails.UserDetails;
 import product.management.electronic.dto.Auth.AuthDto;
-
 import product.management.electronic.dto.Auth.RegisterDto;
 import product.management.electronic.dto.User.UpdateUserDto;
 import product.management.electronic.dto.User.UserDto;
@@ -43,6 +42,4 @@ public interface UserService {
     UserDto getUserById(UUID id);
     User getUserId(UUID id);
     UserDto updateUserById(String id, UpdateUserDto request);
-
-
 }

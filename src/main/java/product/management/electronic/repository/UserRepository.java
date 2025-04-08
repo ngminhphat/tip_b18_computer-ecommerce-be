@@ -11,21 +11,12 @@ import java.util.UUID;
 @Repository
 public interface UserRepository extends JpaRepository<User, UUID> {
     Optional<User> findByUsername(String username);
-
     Boolean existsByUsername(String username);
-
     Boolean existsByEmail(String email);
-
-    User findUserByEmail(String email);
-
     Optional<User> findByRefreshToken(String refreshToken);
-
     Optional<User> findByEmail(String email);
-
     Optional<User> findByActivationToken(String token);
-
     @Query("SELECT us FROM User us WHERE us.id = ?1")
     Optional<User> findUserById(UUID id);
-
     boolean existsByEmailAndIdNot(String email, UUID id);
 }

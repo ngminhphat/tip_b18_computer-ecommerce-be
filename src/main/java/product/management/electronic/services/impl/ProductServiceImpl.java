@@ -7,8 +7,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 import product.management.electronic.dto.Product.AddProductDto;
+import org.springframework.web.server.ResponseStatusException;
 import product.management.electronic.dto.Product.ProductDto;
 import product.management.electronic.entities.Category;
 import product.management.electronic.entities.Product;
@@ -20,7 +20,9 @@ import product.management.electronic.services.CategoryService;
 import product.management.electronic.services.ProductService;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import static product.management.electronic.constants.MessageConstant.*;
 
@@ -104,5 +106,11 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public Product getProductById(UUID id) {
         return productRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND));
+    }
+
+    @Override
+    public Map<UUID, Product> getAll(List<UUID> productIds) {
+        return productRepository.findAllById(productIds).stream()
+                .collect(Collectors.toMap(Product::getId, product -> product));
     }
 }

@@ -15,8 +15,9 @@ public class MessageConstant {
     public static final String ITEM_DELETED_SUCCESS="Item deleted successfully";
     public static final String ITEM_NOT_FOUND = "Item not found";
     public static final String CATEGORY_NOT_FOUND="Category not found";
-    public static final String PRODUCT_NOT_FOUND="Category not found";
+    public static final String PRODUCT_NOT_FOUND="Item not found";
     public static final String SKU_EXISTED="SKU already exists";
+    public static final String CART_NOT_FOUND="Cart not found";
 
 }
 
