@@ -43,7 +43,7 @@ public class UserMapper {
 
     public User toEntity(UserDto userDto) {
         User user = new User();
-        user.setId(UUID.randomUUID());
+        user.setId(userDto.getId());
         user.setUsername(userDto.getUsername());
         user.setFullname(userDto.getFullname());
         user.setEmail(userDto.getEmail());

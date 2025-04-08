@@ -14,7 +14,7 @@ public class CartMapper {
     public CartItemDto toCartItemDTO(CartItem item) {
         return new CartItemDto(
                 item.getId(),
-                item.getCart().getId(),  // Đây nên là ID của cart, không phải của product
+                item.getCart().getId(),
                 item.getProduct().getId(),
                 item.getNameProduct(),
                 item.getThumbnail(),
