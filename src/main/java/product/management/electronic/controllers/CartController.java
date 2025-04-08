@@ -17,7 +17,6 @@ import product.management.electronic.services.CartService;
 @RequiredArgsConstructor
 public class CartController {
     private final CartService cartService;
-    private final UserRepository userRepository;
 
     @PreAuthorize("isAuthenticated()")
     @PostMapping("/add")
