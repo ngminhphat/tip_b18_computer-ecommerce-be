@@ -1,10 +1,10 @@
 package product.management.electronic.mapper;
 
 import org.springframework.stereotype.Component;
-import product.management.electronic.dto.AddCategoryDto;
-import product.management.electronic.dto.UpdateCategoryDto;
+import product.management.electronic.dto.Category.AddCategoryDto;
+import product.management.electronic.dto.Category.UpdateCategoryDto;
 import product.management.electronic.entities.Category;
-import product.management.electronic.dto.CategoryDto;
+import product.management.electronic.dto.Category.CategoryDto;
 
 import java.util.List;
 import java.util.stream.Collectors;

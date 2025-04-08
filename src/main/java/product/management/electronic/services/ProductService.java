@@ -1,7 +1,7 @@
 package product.management.electronic.services;
 
-import product.management.electronic.dto.AddProductDto;
-import product.management.electronic.dto.ProductDto;
+import product.management.electronic.dto.Product.AddProductDto;
+import product.management.electronic.dto.Product.ProductDto;
 import product.management.electronic.entities.Product;
 
 import java.util.List;
@@ -19,4 +19,5 @@ public interface ProductService {
     void deleteById(UUID id);
 
     ProductDto getById(UUID uuid);
+    Product getProductById(UUID id);
 }

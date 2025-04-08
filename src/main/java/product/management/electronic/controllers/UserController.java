@@ -3,22 +3,23 @@ package product.management.electronic.controllers;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.mail.MessagingException;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
-import product.management.electronic.dto.AuthDto;
-import product.management.electronic.dto.ResetPasswordDto;
-import product.management.electronic.dto.UpdateUserDto;
-import product.management.electronic.dto.UserDto;
-import lombok.RequiredArgsConstructor;
-import org.springframework.security.access.prepost.PreAuthorize;
+import product.management.electronic.dto.Auth.AuthDto;
+import product.management.electronic.dto.User.ResetPasswordDto;
+import product.management.electronic.dto.User.UpdateUserDto;
+import product.management.electronic.dto.User.UserDto;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.UserService;
 
 import java.io.IOException;
-import java.util.*;
+import java.util.List;
+import java.util.UUID;
 
 
 @RestController
@@ -61,7 +62,7 @@ public class UserController {
     @Operation(summary = "Get user by id")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @GetMapping("/getById/{userId}")
-    public ResponseEntity<ApiResponse> getUser(@PathVariable("userId") String userId) {
+    public ResponseEntity<ApiResponse> getUser(@PathVariable("userId") UUID userId) {
         UserDto userDto = userService.getUserById(userId);
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), userDto));
     }

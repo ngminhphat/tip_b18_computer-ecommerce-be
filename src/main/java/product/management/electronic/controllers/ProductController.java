@@ -6,8 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import product.management.electronic.dto.AddProductDto;
-import product.management.electronic.dto.ProductDto;
+import product.management.electronic.dto.Product.AddProductDto;
+import product.management.electronic.dto.Product.ProductDto;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.ProductService;
 

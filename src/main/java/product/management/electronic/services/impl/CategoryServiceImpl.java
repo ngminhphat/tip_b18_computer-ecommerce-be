@@ -1,15 +1,15 @@
 package product.management.electronic.services.impl;
 
 import org.springframework.stereotype.Service;
-import product.management.electronic.dto.AddCategoryDto;
-import product.management.electronic.dto.CategoryDto;
+import product.management.electronic.dto.Category.AddCategoryDto;
+import product.management.electronic.dto.Category.CategoryDto;
 import product.management.electronic.entities.Category;
 import product.management.electronic.exceptions.BadRequestException;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.CategoryMapper;
 import product.management.electronic.repository.CategoryRepository;
 import product.management.electronic.services.CategoryService;
-import product.management.electronic.dto.UpdateCategoryDto;
+import product.management.electronic.dto.Category.UpdateCategoryDto;
 
 import java.util.List;
 import java.util.Optional;
