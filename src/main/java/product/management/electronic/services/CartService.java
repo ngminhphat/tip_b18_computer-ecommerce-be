@@ -11,4 +11,5 @@ import java.util.UUID;
 public interface CartService {
     CartDto updateCart(UUID cartId, List<UpdateCartDto> cartItemRequests);
     public CartDto addToCart(CartItemAddDto request);
+    public CartDto getCartByUserId(UUID userId);
 }

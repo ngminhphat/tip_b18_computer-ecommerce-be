@@ -114,4 +114,10 @@ public class CartServiceImpl implements CartService {
         Cart updatedCart = cartRepository.save(cart);
         return cartMapper.toCartDTO(updatedCart);
     }
+  
+   @Override
+    public CartDto getCartByUserId(UUID userId) {
+        Cart cart = cartRepository.findByUsers(userService.getUserId(userId)).orElseThrow(() -> new ResourceNotFoundException("Cart not found"));
+        return cartMapper.toCartDTO(cart);
+    }
 }
