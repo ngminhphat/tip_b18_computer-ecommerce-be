@@ -20,7 +20,10 @@ public class CartController {
 
     @PreAuthorize("isAuthenticated()")
     @PostMapping("/add")
-    public ResponseEntity<CartDto> addCart(@RequestBody CartItemAddDto request) {
+    public ResponseEntity<CartDto> addCart(Authentication authentication, @RequestBody CartItemAddDto request) {
+        String username = authentication.getName();
+        UserDto user = userService.findByUsername(username);
+        request.setUserId(user.getId());
         return ResponseEntity.ok(cartService.addToCart(request));
     }
 
