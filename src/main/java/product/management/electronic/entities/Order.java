@@ -26,7 +26,7 @@ public class Order {
     @JdbcTypeCode(Types.VARCHAR)
     private UUID id;
     @ManyToOne
-    @JoinColumn(name = "userId", unique = true)
+    @JoinColumn(name = "user_id")
     private User users;
     @CreationTimestamp
     @Column(updatable = false)
