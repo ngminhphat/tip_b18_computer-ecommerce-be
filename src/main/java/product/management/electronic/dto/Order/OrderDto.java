@@ -12,7 +12,7 @@ import java.util.UUID;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class OrderResponseDto {
+public class OrderDto {
     private UUID orderId;
     private String userEmail;
     private LocalDateTime createdAt;

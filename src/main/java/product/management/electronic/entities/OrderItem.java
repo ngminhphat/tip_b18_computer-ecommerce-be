@@ -31,14 +31,4 @@ public class OrderItem {
     private int quantity;
     private double unitPrice;
     private double totalPrice;
-
-    @PrePersist
-    @PreUpdate
-    public void calculateTotalPrice() {
-        this.totalPrice = this.quantity * this.unitPrice;
-    }
-
-    public void setUnitPrice(BigDecimal price) {
-        this.unitPrice = price.doubleValue();
-    }
 }

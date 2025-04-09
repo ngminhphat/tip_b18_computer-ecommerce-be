@@ -6,7 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import product.management.electronic.dto.Order.OrderResponseDto;
+import product.management.electronic.dto.Order.OrderDto;
 import product.management.electronic.dto.Order.UpdateOrderDto;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.OrderService;
@@ -28,7 +28,7 @@ public class OrderController {
     public ResponseEntity<ApiResponse> updateOrderStatus(
             @PathVariable UUID orderId,
             @RequestBody UpdateOrderDto request) {
-        OrderResponseDto updatedOrderDto = orderService.updateOrderStatus(orderId, request);
+        OrderDto updatedOrderDto = orderService.updateOrderStatus(orderId, request);
         return ResponseEntity.ok(
                 new ApiResponse(HttpStatus.OK.value(), ORDER_UPDATED_SUCCESS, updatedOrderDto)
         );

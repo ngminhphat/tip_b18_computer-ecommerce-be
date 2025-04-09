@@ -2,7 +2,7 @@ package product.management.electronic.mapper;
 
 import org.springframework.stereotype.Component;
 import product.management.electronic.dto.Order.OrderItemDto;
-import product.management.electronic.dto.Order.OrderResponseDto;
+import product.management.electronic.dto.Order.OrderDto;
 import product.management.electronic.entities.Order;
 import product.management.electronic.entities.OrderItem;
 
@@ -11,8 +11,9 @@ import java.util.stream.Collectors;
 
 @Component
 public class OrderMapper {
-    public static OrderResponseDto toDto(Order order){
-        OrderResponseDto dto = new OrderResponseDto();
+
+    public OrderDto toDto(Order order) {
+        OrderDto dto = new OrderDto();
         dto.setOrderId(order.getId());
         dto.setUserEmail(order.getUsers().getEmail());
         dto.setCreatedAt(order.getCreatedAt());
@@ -22,23 +23,29 @@ public class OrderMapper {
         dto.setNote(order.getNote());
 
         List<OrderItemDto> itemDtos = order.getOrderDetails().stream()
-                .map(OrderMapper::toItemDto)
+                .map(this::toItemDto)
                 .collect(Collectors.toList());
         dto.setItems(itemDtos);
         dto.setTotalAmount(calculateTotalAmount(itemDtos));
         return dto;
     }
-    private static OrderItemDto toItemDto(OrderItem item) {
+
+    private OrderItemDto toItemDto(OrderItem item) {
         OrderItemDto dto = new OrderItemDto();
         dto.setProductId(item.getProduct().getId());
         dto.setProductName(item.getProductName());
         dto.setThumbnail(item.getThumbnail());
         dto.setQuantity(item.getQuantity());
-        dto.setUnitPrice(item.getUnitPrice());
-        dto.setTotalPrice(item.getTotalPrice());
+
+        double unitPrice = item.getUnitPrice();
+        double totalPrice = unitPrice * item.getQuantity();
+
+        dto.setUnitPrice(unitPrice);
+        dto.setTotalPrice(totalPrice);
         return dto;
     }
-    private static double calculateTotalAmount(List<OrderItemDto> items) {
+
+    private double calculateTotalAmount(List<OrderItemDto> items) {
         return items.stream()
                 .mapToDouble(OrderItemDto::getTotalPrice)
                 .sum();
