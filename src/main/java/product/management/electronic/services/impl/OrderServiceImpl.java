@@ -3,24 +3,27 @@ package product.management.electronic.services.impl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import product.management.electronic.dto.Order.OrderCreateRequestDto;
-import product.management.electronic.dto.Order.OrderResponseDto;
-import product.management.electronic.entities.*;
+import product.management.electronic.dto.Order.OrderDto;
+import product.management.electronic.dto.Order.UpdateOrderDto;
+import product.management.electronic.entities.Cart;
+import product.management.electronic.entities.CartItem;
+import product.management.electronic.entities.Order;
+import product.management.electronic.entities.OrderItem;
 import product.management.electronic.enums.OrderStatus;
 import product.management.electronic.enums.PaymentStatus;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.OrderMapper;
-import product.management.electronic.repository.CartRepository;
 import product.management.electronic.repository.OrderRepository;
 import product.management.electronic.services.CartItemService;
 import product.management.electronic.services.CartService;
 import product.management.electronic.services.OrderService;
-import product.management.electronic.services.UserService;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 import static product.management.electronic.constants.MessageConstant.CART_NOT_FOUND;
+import static product.management.electronic.constants.MessageConstant.ORDER_NOT_FOUND;
 
 @Service
 @RequiredArgsConstructor
@@ -31,7 +34,7 @@ public class OrderServiceImpl implements OrderService {
     private final OrderMapper orderMapper;
 
     @Override
-    public OrderResponseDto createOrderFromCart(OrderCreateRequestDto dto, UUID userId) {
+    public OrderDto createOrderFromCart(OrderCreateRequestDto dto, UUID userId) {
         Cart cart = cartService.findUser(userId);
         if(cart == null) throw new ResourceNotFoundException(CART_NOT_FOUND + userId);
         List<CartItem> cartItems = cartItemService.findAllByIdIn(dto.getCartItemIds());
@@ -61,5 +64,21 @@ public class OrderServiceImpl implements OrderService {
         orderRepository.save(order);
         cartItemService.deleteAll(cartItems);
         return orderMapper.toDto(order);
+    }
+
+    @Override
+    public OrderDto updateOrderStatus(UUID orderId, UpdateOrderDto request) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new ResourceNotFoundException(ORDER_NOT_FOUND));
+        OrderStatus newOrderStatus = request.getOrderStatus();
+        PaymentStatus newPaymentStatus = request.getPaymentStatus();
+        if (newOrderStatus != null) {
+            order.setOrderStatus(newOrderStatus);
+        }
+        if (newPaymentStatus != null) {
+            order.setPaymentStatus(newPaymentStatus);
+        }
+        Order updatedOrder = orderRepository.save(order);
+        return orderMapper.toDto(updatedOrder);
     }
 }

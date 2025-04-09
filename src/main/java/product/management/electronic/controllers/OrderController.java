@@ -1,37 +1,50 @@
 package product.management.electronic.controllers;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import product.management.electronic.dto.Order.OrderCreateDto;
+import org.springframework.web.bind.annotation.*;
 import product.management.electronic.dto.Order.OrderCreateRequestDto;
-import product.management.electronic.dto.Order.OrderResponseDto;
+import product.management.electronic.dto.Order.OrderDto;
+import product.management.electronic.dto.Order.UpdateOrderDto;
 import product.management.electronic.dto.User.UserDto;
-import product.management.electronic.entities.Order;
-import product.management.electronic.entities.User;
-import product.management.electronic.mapper.OrderMapper;
+import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.OrderService;
 import product.management.electronic.services.UserService;
+
+import java.util.UUID;
+
+import static product.management.electronic.constants.MessageConstant.ORDER_UPDATED_SUCCESS;
 
 @RestController
 @RequestMapping("/api/orders")
 @RequiredArgsConstructor
 public class OrderController {
+
     private final OrderService orderService;
-    private final OrderMapper orderMapper;
     private final UserService userService;
 
     @PreAuthorize("isAuthenticated()")
     @PostMapping("/create")
-    public ResponseEntity<OrderResponseDto> createOrder(@RequestBody OrderCreateRequestDto orderCreateDto, Authentication authentication) {
+    public ResponseEntity<OrderDto> createOrder(@RequestBody OrderCreateRequestDto orderCreateDto, Authentication authentication) {
         String username = authentication.getName();
         UserDto user = userService.findByUsername(username);
-        OrderResponseDto responseDto = orderService.createOrderFromCart(orderCreateDto,user.getId());
+        OrderDto responseDto = orderService.createOrderFromCart(orderCreateDto, user.getId());
         return ResponseEntity.ok(responseDto);
+    }
+
+    @Operation(summary = "Update order status and payment status")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PutMapping("/{orderId}/status")
+    public ResponseEntity<ApiResponse> updateOrderStatus(
+            @PathVariable UUID orderId,
+            @RequestBody UpdateOrderDto request) {
+        OrderDto updatedOrderDto = orderService.updateOrderStatus(orderId, request);
+        return ResponseEntity.ok(
+                new ApiResponse(HttpStatus.OK.value(), ORDER_UPDATED_SUCCESS, updatedOrderDto)
+        );
     }
 }
