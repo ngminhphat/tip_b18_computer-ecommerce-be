@@ -13,7 +13,6 @@ import product.management.electronic.entities.User;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.CartMapper;
 import product.management.electronic.repository.CartRepository;
-import product.management.electronic.repository.ProductRepository;
 import product.management.electronic.services.CartService;
 import product.management.electronic.services.ProductService;
 import product.management.electronic.services.UserService;
@@ -25,8 +24,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-import static product.management.electronic.constants.MessageConstant.CART_NOT_FOUND;
-import static product.management.electronic.constants.MessageConstant.ITEM_NOT_FOUND;
+import static product.management.electronic.constants.MessageConstant.*;
 
 @Service
 @RequiredArgsConstructor
@@ -117,7 +115,12 @@ public class CartServiceImpl implements CartService {
   
    @Override
     public CartDto getCartByUserId(UUID userId) {
-        Cart cart = cartRepository.findByUsers(userService.getUserId(userId)).orElseThrow(() -> new ResourceNotFoundException("Cart not found"));
+       Cart cart = cartRepository.findByUsers(userService.getUserId(userId)).orElseThrow(() -> new ResourceNotFoundException(CART_NOT_FOUND));
         return cartMapper.toCartDTO(cart);
+    }
+
+    @Override
+    public Cart findUser(UUID id) {
+        return cartRepository.findByUsers(userService.getUserId(id)).orElseThrow(() -> new ResourceNotFoundException(USER_NOTFOUND));
     }
 }

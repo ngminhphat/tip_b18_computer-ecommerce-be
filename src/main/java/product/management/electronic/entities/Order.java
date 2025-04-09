@@ -26,7 +26,7 @@ public class Order {
     @JdbcTypeCode(Types.VARCHAR)
     private UUID id;
     @ManyToOne
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "userId",unique = false)
     private User users;
     @CreationTimestamp
     @Column(updatable = false)
@@ -40,4 +40,4 @@ public class Order {
     private List<OrderItem> orderDetails = new ArrayList<>();
     private String note;
     private String shippingAddress;
-}
+    }
