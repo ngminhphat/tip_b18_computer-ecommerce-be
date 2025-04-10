@@ -1,7 +1,13 @@
 package product.management.electronic.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -11,10 +17,15 @@ import product.management.electronic.dto.Order.OrderCreateRequestDto;
 import product.management.electronic.dto.Order.OrderDto;
 import product.management.electronic.dto.Order.UpdateOrderDto;
 import product.management.electronic.dto.User.UserDto;
+import product.management.electronic.enums.OrderStatus;
+import product.management.electronic.enums.PaymentStatus;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.OrderService;
 import product.management.electronic.services.UserService;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import static product.management.electronic.constants.MessageConstant.ORDER_UPDATED_SUCCESS;
@@ -45,6 +56,28 @@ public class OrderController {
         OrderDto updatedOrderDto = orderService.updateOrderStatus(orderId, request);
         return ResponseEntity.ok(
                 new ApiResponse(HttpStatus.OK.value(), ORDER_UPDATED_SUCCESS, updatedOrderDto)
+        );
+    }
+
+    @Operation(summary = "Get orders by user with optional filters and pagination")
+    @GetMapping("/user")
+    public ResponseEntity<ApiResponse> getOrdersByUser(
+            @RequestParam UUID userId,
+            @RequestParam(required = false) OrderStatus orderStatus,
+            @RequestParam(required = false) PaymentStatus paymentStatus,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "createdAt") String sortBy,
+            @RequestParam(defaultValue = "desc") String direction
+    ) {
+        Page<OrderDto> orderPage = orderService.getOrdersByUserId(userId, orderStatus, paymentStatus, page, size, sortBy, direction);
+        Map<String, Object> response = new HashMap<>();
+        response.put("content", orderPage.getContent());
+        response.put("totalItems", orderPage.getTotalElements());
+        response.put("totalPages", orderPage.getTotalPages());
+        response.put("currentPage", orderPage.getNumber());
+        return ResponseEntity.ok(
+                new ApiResponse(HttpStatus.OK.value(), "Fetched orders successfully", response)
         );
     }
 }

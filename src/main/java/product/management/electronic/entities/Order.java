@@ -27,7 +27,7 @@ public class Order {
     private UUID id;
     @ManyToOne
     @JoinColumn(name = "userId",unique = false)
-    private User users;
+    private User user;
     @CreationTimestamp
     @Column(updatable = false)
     private LocalDateTime createdAt;

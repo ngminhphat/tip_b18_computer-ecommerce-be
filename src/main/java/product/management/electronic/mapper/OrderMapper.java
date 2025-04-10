@@ -15,7 +15,7 @@ public class OrderMapper {
     public OrderDto toDto(Order order) {
         OrderDto dto = new OrderDto();
         dto.setOrderId(order.getId());
-        dto.setUserEmail(order.getUsers().getEmail());
+        dto.setUserEmail(order.getUser().getEmail());
         dto.setCreatedAt(order.getCreatedAt());
         dto.setOrderStatus(order.getOrderStatus());
         dto.setPaymentStatus(order.getPaymentStatus());
