@@ -1,9 +1,7 @@
 package product.management.electronic.services.impl;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Page;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import product.management.electronic.dto.Order.OrderCreateRequestDto;
 import product.management.electronic.dto.Order.OrderDto;
@@ -46,7 +44,7 @@ public class OrderServiceImpl implements OrderService {
             throw new ResourceNotFoundException("Cart is empty!");
         }
         Order order = new Order();
-        order.setUsers(cart.getUsers());
+        order.setUser(cart.getUsers());
         order.setShippingAddress(dto.getShippingAddress());
         order.setNote(dto.getNote());
         order.setOrderStatus(OrderStatus.PENDING);
@@ -86,18 +84,31 @@ public class OrderServiceImpl implements OrderService {
         return orderMapper.toDto(updatedOrder);
     }
     @Override
-    public Page<OrderDto> getOrdersByUser(UUID userId, OrderStatus orderStatus, PaymentStatus paymentStatus, Pageable pageable) {
-        Page<Order> ordersPage = orderRepository.findAllByUsers_Id(userId, pageable);
+    public Page<OrderDto> getOrdersByUserId(UUID userId, OrderStatus orderStatus, PaymentStatus paymentStatus, int page, int size, String sortBy, String direction) {
+        String validatedSortBy = validateSortProperty(sortBy);
+        Sort sort = direction.equalsIgnoreCase("asc") ?
+                Sort.by(validatedSortBy).ascending() :
+                Sort.by(validatedSortBy).descending();
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        Page<Order> ordersPage = orderRepository.findAllByUserIds(userId, pageable);
         if (orderStatus == null && paymentStatus == null) {
             return ordersPage.map(orderMapper::toDto);
         }
+
         List<Order> filteredOrders = ordersPage.getContent().stream()
                 .filter(order -> orderStatus == null || order.getOrderStatus() == orderStatus)
                 .filter(order -> paymentStatus == null || order.getPaymentStatus() == paymentStatus)
                 .collect(Collectors.toList());
+
         List<OrderDto> orderDtos = filteredOrders.stream()
                 .map(orderMapper::toDto)
                 .collect(Collectors.toList());
+
         return new PageImpl<>(orderDtos, pageable, orderDtos.size());
+    }
+    private String validateSortProperty(String sortBy) {
+        List<String> validProperties = List.of("createdAt", "orderStatus", "paymentStatus", "id");
+        return validProperties.contains(sortBy) ? sortBy : "createdAt";
     }
 }

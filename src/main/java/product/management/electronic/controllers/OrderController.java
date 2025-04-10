@@ -70,34 +70,14 @@ public class OrderController {
             @RequestParam(defaultValue = "createdAt") String sortBy,
             @RequestParam(defaultValue = "desc") String direction
     ) {
-        try {
-            String validatedSortBy = validateSortProperty(sortBy);
-            Sort sort = direction.equalsIgnoreCase("asc") ?
-                    Sort.by(validatedSortBy).ascending() :
-                    Sort.by(validatedSortBy).descending();
-            Pageable pageable = PageRequest.of(page, size, sort);
-            Page<OrderDto> orderPage = orderService.getOrdersByUser(userId, orderStatus, paymentStatus, pageable);
-            Map<String, Object> response = new HashMap<>();
-            response.put("content", orderPage.getContent());
-            response.put("totalItems", orderPage.getTotalElements());
-            response.put("totalPages", orderPage.getTotalPages());
-            response.put("currentPage", orderPage.getNumber());
-            return ResponseEntity.ok(
-                    new ApiResponse(HttpStatus.OK.value(), "Fetched orders successfully", response)
-            );
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(
-                    new ApiResponse(HttpStatus.BAD_REQUEST.value(), "Error: " + e.getMessage(), null)
-            );
-        }
-    }
-
-    private String validateSortProperty(String sortBy) {
-        List<String> validProperties = List.of("createdAt", "orderStatus", "paymentStatus", "id");
-
-        if (validProperties.contains(sortBy)) {
-            return sortBy;
-        }
-        return "createdAt";
+        Page<OrderDto> orderPage = orderService.getOrdersByUserId(userId, orderStatus, paymentStatus, page, size, sortBy, direction);
+        Map<String, Object> response = new HashMap<>();
+        response.put("content", orderPage.getContent());
+        response.put("totalItems", orderPage.getTotalElements());
+        response.put("totalPages", orderPage.getTotalPages());
+        response.put("currentPage", orderPage.getNumber());
+        return ResponseEntity.ok(
+                new ApiResponse(HttpStatus.OK.value(), "Fetched orders successfully", response)
+        );
     }
 }
