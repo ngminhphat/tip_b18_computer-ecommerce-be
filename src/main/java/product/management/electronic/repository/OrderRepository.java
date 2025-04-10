@@ -13,5 +13,5 @@ import java.util.UUID;
 @Repository
 public interface OrderRepository extends JpaRepository<Order, UUID> {
     @Query("SELECT o FROM orders o WHERE o.user.id = :userId")
-    Page<Order> findAllByUserIds(@Param("userId") UUID userId, Pageable pageable);
+    Page<Order> findAllByUserId(@Param("userId") UUID userId, Pageable pageable);
 }

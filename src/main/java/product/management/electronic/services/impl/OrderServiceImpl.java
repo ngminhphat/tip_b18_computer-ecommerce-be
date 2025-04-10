@@ -91,7 +91,7 @@ public class OrderServiceImpl implements OrderService {
                 Sort.by(validatedSortBy).descending();
         Pageable pageable = PageRequest.of(page, size, sort);
 
-        Page<Order> ordersPage = orderRepository.findAllByUserIds(userId, pageable);
+        Page<Order> ordersPage = orderRepository.findAllByUserId(userId, pageable);
         if (orderStatus == null && paymentStatus == null) {
             return ordersPage.map(orderMapper::toDto);
         }
