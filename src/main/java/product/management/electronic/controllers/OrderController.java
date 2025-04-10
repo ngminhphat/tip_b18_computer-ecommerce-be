@@ -56,7 +56,6 @@ public class OrderController {
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @GetMapping("/getAllOrders")
     public ResponseEntity<ApiResponse> getAllOrders(
-            @RequestParam(required = false) UUID userId,
             @RequestParam(defaultValue = "PENDING")OrderStatus orderStatus,
             @RequestParam(defaultValue = "UNPAID") PaymentStatus paymentStatus,
             @RequestParam(defaultValue = "1") int page,
@@ -65,17 +64,6 @@ public class OrderController {
             @RequestParam(defaultValue = "createAt") String sortBy
     ) {
         int pageIndex = Math.max(0, page - 1);
-        if(userId != null){
-            Page<OrderDto> orderPage = orderService.getOrdersByUserId(userId, orderStatus, paymentStatus, pageIndex, size, sortBy, "desc");
-            Map<String, Object> response = new HashMap<>();
-            response.put("content", orderPage.getContent());
-            response.put("totalItems", orderPage.getTotalElements());
-            response.put("totalPages", orderPage.getTotalPages());
-            response.put("currentPage", orderPage.getNumber());
-            return ResponseEntity.ok(
-                    new ApiResponse(HttpStatus.OK.value(), "Fetched orders successfully", response)
-            );
-        }
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), orderService.getAll(orderStatus,paymentStatus,pageIndex, size, sort, sortBy)));
     }
 
