@@ -40,4 +40,4 @@ public class Order {
     private List<OrderItem> orderDetails = new ArrayList<>();
     private String note;
     private String shippingAddress;
-    }
+}

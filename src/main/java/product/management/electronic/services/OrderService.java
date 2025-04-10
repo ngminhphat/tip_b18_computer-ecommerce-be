@@ -1,14 +1,17 @@
 package product.management.electronic.services;
 
 import product.management.electronic.dto.Order.OrderCreateRequestDto;
-import product.management.electronic.dto.Order.OrderResponseDto;
-import product.management.electronic.entities.Order;
 import product.management.electronic.dto.Order.OrderDto;
 import product.management.electronic.dto.Order.UpdateOrderDto;
+import product.management.electronic.enums.OrderStatus;
+import product.management.electronic.enums.PaymentStatus;
 
+import java.util.List;
 import java.util.UUID;
 
 public interface OrderService {
     public OrderDto createOrderFromCart(OrderCreateRequestDto dto, UUID userId);
     OrderDto updateOrderStatus(UUID orderId, UpdateOrderDto request);
+
+    List<OrderDto> getAll(OrderStatus orderStatus, PaymentStatus paymentStatus, int page, int size, boolean sort, String sortBy);
 }

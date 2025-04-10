@@ -15,4 +15,3 @@ public class OrderCreateRequestDto {
     private String shippingAddress;
     private String note;
 }
-

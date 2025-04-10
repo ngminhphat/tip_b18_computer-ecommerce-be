@@ -6,7 +6,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.JdbcTypeCode;
 
-import java.math.BigDecimal;
 import java.sql.Types;
 import java.util.UUID;
 
@@ -31,14 +30,4 @@ public class OrderItem {
     private int quantity;
     private double unitPrice;
     private double totalPrice;
-
-    @PrePersist
-    @PreUpdate
-    public void calculateTotalPrice() {
-        this.totalPrice = this.quantity * this.unitPrice;
-    }
-
-    public void setUnitPrice(BigDecimal price) {
-        this.unitPrice = price.doubleValue();
-    }
 }

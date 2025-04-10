@@ -71,6 +71,7 @@ public class CartServiceImpl implements CartService {
     public CartDto updateCart(UUID cartId, List<UpdateCartDto> cartItemRequests) {
         Cart cart = cartRepository.findById(cartId)
                 .orElseThrow(() -> new ResourceNotFoundException(CART_NOT_FOUND + cartId));
+
         Map<UUID, UpdateCartDto> requestsByProductId = cartItemRequests.stream()
                 .collect(Collectors.toMap(UpdateCartDto::getProductId, item -> item));
         List<UUID> productIds = cartItemRequests.stream()

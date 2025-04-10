@@ -11,6 +11,8 @@ import product.management.electronic.dto.Order.OrderCreateRequestDto;
 import product.management.electronic.dto.Order.OrderDto;
 import product.management.electronic.dto.Order.UpdateOrderDto;
 import product.management.electronic.dto.User.UserDto;
+import product.management.electronic.enums.OrderStatus;
+import product.management.electronic.enums.PaymentStatus;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.OrderService;
 import product.management.electronic.services.UserService;
@@ -46,5 +48,19 @@ public class OrderController {
         return ResponseEntity.ok(
                 new ApiResponse(HttpStatus.OK.value(), ORDER_UPDATED_SUCCESS, updatedOrderDto)
         );
+    }
+
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @GetMapping("/getAllOrders")
+    public ResponseEntity<ApiResponse> getAllOrders(
+            @RequestParam(defaultValue = "PENDING")OrderStatus orderStatus,
+            @RequestParam(defaultValue = "UNPAID") PaymentStatus paymentStatus,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "false") boolean sort,
+            @RequestParam(defaultValue = "createAt") String sortBy
+    ) {
+        int pageIndex = Math.max(0, page - 1);
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), orderService.getAll(orderStatus,paymentStatus,pageIndex, size, sort, sortBy)));
     }
 }

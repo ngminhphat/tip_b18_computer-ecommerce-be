@@ -1,6 +1,9 @@
 package product.management.electronic.services.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import product.management.electronic.dto.Order.OrderCreateRequestDto;
 import product.management.electronic.dto.Order.OrderDto;
@@ -55,7 +58,7 @@ public class OrderServiceImpl implements OrderService {
             orderItem.setProductName(cartItem.getProduct().getName());
             orderItem.setThumbnail(cartItem.getThumbnail());
             orderItem.setQuantity(cartItem.getQuantity());
-            orderItem.setUnitPrice(cartItem.getProduct().getPrice());
+            orderItem.setUnitPrice(cartItem.getUnitPrice());
             orderItem.setTotalPrice(cartItem.getTotalPrice());
             orderItem.setOrder(order);
             orderItems.add(orderItem);
@@ -80,5 +83,18 @@ public class OrderServiceImpl implements OrderService {
         }
         Order updatedOrder = orderRepository.save(order);
         return orderMapper.toDto(updatedOrder);
+    }
+
+    @Override
+    public List<OrderDto> getAll(OrderStatus orderStatus, PaymentStatus paymentStatus, int page, int size, boolean sort, String sortBy) {
+        Pageable pageable;
+        if (sort) {
+            Sort sorting = Sort.by(sortBy).descending();
+            pageable = PageRequest.of(page, size, sorting);
+        } else {
+            pageable = PageRequest.of(page, size);
+        }
+        List<Order> orderPage = orderRepository.findAllByOrderStatusAndPaymentStatus(orderStatus, paymentStatus, pageable);
+        return orderMapper.todtoList(orderPage);
     }
 }
