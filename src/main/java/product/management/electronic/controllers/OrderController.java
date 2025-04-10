@@ -1,13 +1,8 @@
 package product.management.electronic.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -24,7 +19,6 @@ import product.management.electronic.services.OrderService;
 import product.management.electronic.services.UserService;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -59,10 +53,24 @@ public class OrderController {
         );
     }
 
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @GetMapping("/getAllOrders")
+    public ResponseEntity<ApiResponse> getAllOrders(
+            @RequestParam(defaultValue = "PENDING")OrderStatus orderStatus,
+            @RequestParam(defaultValue = "UNPAID") PaymentStatus paymentStatus,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "false") boolean sort,
+            @RequestParam(defaultValue = "createAt") String sortBy
+    ) {
+        int pageIndex = Math.max(0, page - 1);
+        return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), orderService.getAll(orderStatus,paymentStatus,pageIndex, size, sort, sortBy)));
+    }
+
     @Operation(summary = "Get orders by user with optional filters and pagination")
     @GetMapping("/user")
     public ResponseEntity<ApiResponse> getOrdersByUser(
-            @RequestParam UUID userId,
+            Authentication authentication,
             @RequestParam(required = false) OrderStatus orderStatus,
             @RequestParam(required = false) PaymentStatus paymentStatus,
             @RequestParam(defaultValue = "0") int page,
@@ -70,6 +78,9 @@ public class OrderController {
             @RequestParam(defaultValue = "createdAt") String sortBy,
             @RequestParam(defaultValue = "desc") String direction
     ) {
+        String username = authentication.getName();
+        UserDto user = userService.findByUsername(username);
+        UUID userId = user.getId();
         Page<OrderDto> orderPage = orderService.getOrdersByUserId(userId, orderStatus, paymentStatus, page, size, sortBy, direction);
         Map<String, Object> response = new HashMap<>();
         response.put("content", orderPage.getContent());

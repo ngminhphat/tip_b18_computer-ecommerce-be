@@ -14,6 +14,8 @@ import java.util.UUID;
 public interface OrderService {
     public OrderDto createOrderFromCart(OrderCreateRequestDto dto, UUID userId);
     OrderDto updateOrderStatus(UUID orderId, UpdateOrderDto request);
+
+    List<OrderDto> getAll(OrderStatus orderStatus, PaymentStatus paymentStatus, int page, int size, boolean sort, String sortBy);
     Page<OrderDto> getOrdersByUserId(UUID userId, OrderStatus orderStatus, PaymentStatus paymentStatus, int page, int size, String sortBy, String direction);
 
 }

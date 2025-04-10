@@ -29,7 +29,9 @@ public class OrderMapper {
         dto.setTotalAmount(calculateTotalAmount(itemDtos));
         return dto;
     }
-
+    public List<OrderDto> todtoList(List<Order> orders){
+        return orders.stream().map(this::toDto).collect(Collectors.toList());
+    }
     private OrderItemDto toItemDto(OrderItem item) {
         OrderItemDto dto = new OrderItemDto();
         dto.setProductId(item.getProduct().getId());

@@ -83,6 +83,19 @@ public class OrderServiceImpl implements OrderService {
         Order updatedOrder = orderRepository.save(order);
         return orderMapper.toDto(updatedOrder);
     }
+
+    @Override
+    public List<OrderDto> getAll(OrderStatus orderStatus, PaymentStatus paymentStatus, int page, int size, boolean sort, String sortBy) {
+        Pageable pageable;
+        if (sort) {
+            Sort sorting = Sort.by(sortBy).descending();
+            pageable = PageRequest.of(page, size, sorting);
+        } else {
+            pageable = PageRequest.of(page, size);
+        }
+        List<Order> orderPage = orderRepository.findAllByOrderStatusAndPaymentStatus(orderStatus, paymentStatus, pageable);
+        return orderMapper.todtoList(orderPage);
+    }
     @Override
     public Page<OrderDto> getOrdersByUserId(UUID userId, OrderStatus orderStatus, PaymentStatus paymentStatus, int page, int size, String sortBy, String direction) {
         String validatedSortBy = validateSortProperty(sortBy);
