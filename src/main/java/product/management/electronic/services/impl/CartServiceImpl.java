@@ -46,6 +46,7 @@ public class CartServiceImpl implements CartService {
         });
         Optional<CartItem> existingItem = cart.getItems().stream().filter(item -> item.getProduct().getId().equals(request.getProductId())).findFirst();
         Product product = productService.getProductById(request.getProductId());
+
         if (existingItem.isPresent()) {
             CartItem cartItem = existingItem.get();
             cartItem.setQuantity(cartItem.getQuantity() + request.getQuantity());
