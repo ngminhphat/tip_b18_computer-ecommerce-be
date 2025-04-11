@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import product.management.electronic.dto.Order.OrderItemDto;
 import product.management.electronic.dto.Statistics.Revenue.ProductSalesDto;
+import product.management.electronic.dto.Statistics.Revenue.RevenueByDateDto;
 import product.management.electronic.entities.Order;
 import product.management.electronic.entities.OrderItem;
 import product.management.electronic.enums.OrderStatus;
@@ -14,11 +15,9 @@ import product.management.electronic.repository.StatisticsRepository;
 import product.management.electronic.services.StatisticsService;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -63,6 +62,32 @@ public class StatisticsServiceImpl implements StatisticsService {
         }
         return productSalesMap.values().stream()
                 .sorted(Comparator.comparing(ProductSalesDto::getQuantitySold).reversed())
+                .toList();
+    }
+
+    @Override
+    public List<RevenueByDateDto> getRevenueByDate(LocalDate nowDay) {
+        LocalDateTime startDate = nowDay.atStartOfDay();
+        LocalDateTime endDate = nowDay.atTime(LocalTime.MAX);
+        List<Order> orders = statisticsRepository.findByCreatedAtBetweenAndOrderStatusAndPaymentStatus(
+                startDate,
+                endDate,
+                OrderStatus.COMPLETED,
+                PaymentStatus.PAID
+        );
+        Map<LocalDate,Double> revenueMap = new TreeMap<>();
+        for(Order order: orders){
+            LocalDate orderDate = order.getCreatedAt().toLocalDate();
+            double totalAmount = order.getOrderDetails()
+                    .stream()
+                    .mapToDouble(OrderItem::getTotalPrice)
+                    .sum();
+
+            revenueMap.put(orderDate,
+                    revenueMap.getOrDefault(orderDate, 0.0) + totalAmount);
+        }
+        return revenueMap.entrySet().stream()
+                .map(entry -> statisticsMapper.toRevenueByDateDto(entry.getKey(),entry.getValue()))
                 .toList();
     }
 }

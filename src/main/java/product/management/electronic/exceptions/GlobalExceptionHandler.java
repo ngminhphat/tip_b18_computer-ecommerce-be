@@ -73,7 +73,10 @@ public class GlobalExceptionHandler implements AccessDeniedHandler {
     public ResponseEntity<ErrorResponse> handleResourceNotFoundException(ResourceNotFoundException e, WebRequest request) {
         return buildErrorResponse(e, HttpStatus.NOT_FOUND, "Resource Not Found", request);
     }
-    
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> handleMethodArgumentTypeMismatchException(MethodArgumentTypeMismatchException e, WebRequest request) {
+        return buildErrorResponse(e, HttpStatus.BAD_REQUEST, "Bad Request", request);
+    }
     @Override
     public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) throws IOException {
         response.setStatus(HttpStatus.FORBIDDEN.value());
