@@ -37,7 +37,7 @@ public class Order {
     @Column(nullable = false, columnDefinition = "VARCHAR(20) DEFAULT 'UNPAID'")
     @Enumerated(EnumType.STRING)
     private PaymentStatus paymentStatus;
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<OrderItem> orderDetails = new ArrayList<>();
     private String note;
     private String shippingAddress;
