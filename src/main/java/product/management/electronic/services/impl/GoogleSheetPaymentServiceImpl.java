@@ -28,6 +28,8 @@ public class GoogleSheetPaymentServiceImpl implements GoogleSheetPaymentService 
 
     private final OrderRepository orderRepository;
     private final OrderServiceImpl orderService;
+    @Value("${google.sheet.scope}")
+    private String googleSheetScope;
     @Value("${google.sheet.app-name}")
     private String applicationName;
     @Value("${google.sheet.spreadsheet-id}")
@@ -75,7 +77,7 @@ public class GoogleSheetPaymentServiceImpl implements GoogleSheetPaymentService 
     private List<List<Object>> readTransactions() throws IOException, GeneralSecurityException {
         try (FileInputStream serviceAccountStream = new FileInputStream("credentials.json")) {
             GoogleCredentials credentials = GoogleCredentials.fromStream(serviceAccountStream)
-                    .createScoped(List.of("https://www.googleapis.com/auth/spreadsheets.readonly"));
+                    .createScoped(List.of(googleSheetScope));
             Sheets sheetsService = new Sheets.Builder(
                     GoogleNetHttpTransport.newTrustedTransport(),
                     JSON_FACTORY,

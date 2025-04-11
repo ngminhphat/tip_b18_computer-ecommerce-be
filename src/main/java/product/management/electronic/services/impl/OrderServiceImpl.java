@@ -137,7 +137,6 @@ public class OrderServiceImpl implements OrderService {
                 })
                 .findFirst();
     }
-    @Transactional
     public  double calculateTotalAmount(Order order) {
         return order.getOrderDetails().stream()
                 .mapToDouble(OrderItem::getTotalPrice)
