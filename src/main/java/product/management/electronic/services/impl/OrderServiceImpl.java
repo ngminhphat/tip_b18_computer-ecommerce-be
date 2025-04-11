@@ -3,6 +3,7 @@ package product.management.electronic.services.impl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import product.management.electronic.dto.Order.OrderCreateRequestDto;
 import product.management.electronic.dto.Order.OrderDto;
 import product.management.electronic.dto.Order.UpdateOrderDto;
@@ -21,6 +22,7 @@ import product.management.electronic.services.OrderService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -29,6 +31,7 @@ import static product.management.electronic.constants.MessageConstant.ORDER_NOT_
 
 @Service
 @RequiredArgsConstructor
+
 public class OrderServiceImpl implements OrderService {
     private final CartItemService cartItemService;
     private final CartService cartService;
@@ -123,5 +126,21 @@ public class OrderServiceImpl implements OrderService {
     private String validateSortProperty(String sortBy) {
         List<String> validProperties = List.of("createdAt", "orderStatus", "paymentStatus", "id");
         return validProperties.contains(sortBy) ? sortBy : "createdAt";
+    }
+    public Optional<Order> findByNoteAndCalculatedTotalAndPaymentStatus(String note, double totalAmount, PaymentStatus paymentStatus) {
+        List<Order> orders = orderRepository.findByNoteAndPaymentStatus(note, paymentStatus);
+
+        return orders.stream()
+                .filter(order -> {
+                    double calculatedTotal = calculateTotalAmount(order);
+                    return Math.abs(calculatedTotal - totalAmount) < 0.001;
+                })
+                .findFirst();
+    }
+    @Transactional
+    public  double calculateTotalAmount(Order order) {
+        return order.getOrderDetails().stream()
+                .mapToDouble(OrderItem::getTotalPrice)
+                .sum();
     }
 }
