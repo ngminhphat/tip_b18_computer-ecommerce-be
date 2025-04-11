@@ -52,4 +52,14 @@ public class OrderMapper {
                 .mapToDouble(OrderItemDto::getTotalPrice)
                 .sum();
     }
+    public OrderItemDto mapToDto(OrderItem item) {
+        return new OrderItemDto(
+                item.getId(),
+                item.getProductName(),
+                item.getThumbnail(),
+                item.getQuantity(),
+                item.getUnitPrice(),
+                item.getTotalPrice()
+        );
+    }
 }

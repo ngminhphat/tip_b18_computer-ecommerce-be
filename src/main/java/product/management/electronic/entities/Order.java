@@ -31,6 +31,7 @@ public class Order {
     @CreationTimestamp
     @Column(updatable = false)
     private LocalDateTime createdAt;
+    @Column(nullable = false, columnDefinition = "VARCHAR(20) DEFAULT 'UNPAID'")
     @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus;
     @Column(nullable = false, columnDefinition = "VARCHAR(20) DEFAULT 'UNPAID'")
