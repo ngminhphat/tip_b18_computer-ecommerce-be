@@ -11,11 +11,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import product.management.electronic.dto.Statistics.Revenue.ProductSalesDto;
 import product.management.electronic.dto.Statistics.Revenue.RevenueByDateDto;
+import product.management.electronic.dto.Statistics.Summary.RevenueWeekSummaryDto;
+import product.management.electronic.enums.Period;
 import product.management.electronic.exceptions.MethodArgumentTypeMismatchException;
 import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.StatisticsService;
 
 import java.time.LocalDate;
+import java.time.temporal.IsoFields;
+import java.time.temporal.WeekFields;
 import java.util.List;
 
 @RestController
@@ -55,5 +59,29 @@ public class StatisticsController {
         catch (Exception e){
             throw new MethodArgumentTypeMismatchException(e.getMessage());
         }
+    }
+
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @GetMapping("/revenue-by-period")
+    public ResponseEntity<ApiResponse> getRevenueByPeriod(
+            @RequestParam(required = false,defaultValue = "WEEK") Period period,
+            @RequestParam(required = false) Integer value
+    ){
+        switch (period) {
+            case WEEK -> {
+                int week = (value != null) ? value : LocalDate.now().get(IsoFields.WEEK_OF_WEEK_BASED_YEAR);
+                return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), statisticsService.getRevenueByWeek(week)));
+            }
+            case MONTH -> {
+                int month = (value != null) ? value : LocalDate.now().getMonthValue();
+                return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), statisticsService.getRevenueByMonth(month)));
+            }
+            case YEAR -> {
+                int year = (value != null) ? value : LocalDate.now().getYear();
+                return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), statisticsService.getRevenueByYear(year)));
+            }
+            default -> throw new IllegalArgumentException("Invalid period");
+        }
+
     }
 }
