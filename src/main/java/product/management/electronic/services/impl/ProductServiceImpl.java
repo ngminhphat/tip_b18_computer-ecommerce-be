@@ -152,4 +152,7 @@ public class ProductServiceImpl implements ProductService {
             throw new RuntimeException("Failed to upload images: " + e.getMessage());
         }
     }
+    public void saveProduct(Product product) {
+        productRepository.save(product);
+    }
 }
