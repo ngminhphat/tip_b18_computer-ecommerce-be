@@ -7,6 +7,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 import product.management.electronic.dto.Product.AddProductDto;
 import org.springframework.web.server.ResponseStatusException;
 import product.management.electronic.dto.Product.ProductDto;
@@ -17,8 +18,11 @@ import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.ProductMapper;
 import product.management.electronic.repository.ProductRepository;
 import product.management.electronic.services.CategoryService;
+import product.management.electronic.services.Cloudinary.CloudinaryService;
 import product.management.electronic.services.ProductService;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -32,6 +36,7 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
     private final CategoryService categoryService;
     private final ProductMapper productMapper;
+    private final CloudinaryService cloudinaryService;
 
     @Transactional
     public ProductDto addProduct(AddProductDto addProductDto) {
@@ -42,6 +47,7 @@ public class ProductServiceImpl implements ProductService {
         Product product = productMapper.toEntity(addProductDto, category);
         return productMapper.toDTO(productRepository.save(product));
     }
+
     @Override
     public List<ProductDto> getProducts(int page, int size, boolean sort, String sortBy) {
         Pageable pageable;
@@ -68,7 +74,7 @@ public class ProductServiceImpl implements ProductService {
         return productMapper.toDtoList(products);
     }
 
-   @Override
+    @Override
     @Transactional
     public ProductDto updateProduct(UUID productId, AddProductDto addProductDto) {
         Product existingProduct = productRepository.findById(productId)
@@ -93,13 +99,13 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public void deleteById(UUID id) {
-        Product product = productRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND+" "+id));
+        Product product = productRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND + " " + id));
         productRepository.delete(product);
     }
 
     @Override
     public ProductDto getById(UUID uuid) {
-        Product product = productRepository.findById(uuid).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND+" "+uuid));
+        Product product = productRepository.findById(uuid).orElseThrow(() -> new ResourceNotFoundException(ITEM_NOT_FOUND + " " + uuid));
         return productMapper.toDTO(product);
     }
 
@@ -112,5 +118,38 @@ public class ProductServiceImpl implements ProductService {
     public Map<UUID, Product> getAll(List<UUID> productIds) {
         return productRepository.findAllById(productIds).stream()
                 .collect(Collectors.toMap(Product::getId, product -> product));
+    }
+
+    @Override
+    @Transactional
+    public ProductDto updateProductImages(UUID productId, MultipartFile thumbnail, List<MultipartFile> images) {
+        Product existingProduct = productRepository.findById(productId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, PRODUCT_NOT_FOUND));
+        try {
+            if (thumbnail != null && !thumbnail.isEmpty()) {
+                String uniqueFileName = productId + "_thumbnail";
+                Map<String, String> uploadResult = cloudinaryService.uploadImage(
+                        thumbnail, "products/thumbnails", uniqueFileName);
+                existingProduct.setThumbnail(uploadResult.get("url"));
+            }
+            if (images != null && !images.isEmpty()) {
+                existingProduct.setImages(new ArrayList<>());
+
+                List<String> imageUrls = new ArrayList<>();
+                for (int i = 0; i < images.size(); i++) {
+                    MultipartFile image = images.get(i);
+                    if (image != null && !image.isEmpty()) {
+                        String uniqueFileName = productId + "_image_" + i;
+                        Map<String, String> uploadResult = cloudinaryService.uploadImage(
+                                image, "products/images", uniqueFileName);
+                        imageUrls.add(uploadResult.get("url"));
+                    }
+                }
+                existingProduct.setImages(imageUrls);
+            }
+            return productMapper.toDTO(productRepository.save(existingProduct));
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to upload images: " + e.getMessage());
+        }
     }
 }

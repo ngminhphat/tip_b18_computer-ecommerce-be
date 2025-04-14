@@ -1,5 +1,6 @@
 package product.management.electronic.services;
 
+import org.springframework.web.multipart.MultipartFile;
 import product.management.electronic.dto.Product.AddProductDto;
 import product.management.electronic.dto.Product.ProductDto;
 import product.management.electronic.entities.Product;
@@ -17,4 +18,5 @@ public interface ProductService {
     ProductDto getById(UUID uuid);
     Product getProductById(UUID id);
     Map<UUID, Product> getAll(List<UUID> productIds);
+    ProductDto updateProductImages(UUID productId, MultipartFile thumbnail, List<MultipartFile> images);
 }

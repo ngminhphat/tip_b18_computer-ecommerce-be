@@ -3,9 +3,11 @@ package product.management.electronic.controllers;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import product.management.electronic.dto.Product.AddProductDto;
 import product.management.electronic.dto.Product.ProductDto;
 import product.management.electronic.response.ApiResponse;
@@ -78,5 +80,19 @@ public class ProductController {
     public ResponseEntity<ApiResponse> getProduct(@PathVariable UUID id) {
         ProductDto productDto = productService.getById(id);
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), productDto));
+    }
+
+    @Operation(summary = "Upload product images")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PutMapping(value = "/{productId}/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<ApiResponse> uploadProductImages(
+            @PathVariable UUID productId,
+            @RequestPart(value = "thumbnail", required = false) MultipartFile thumbnail,
+            @RequestPart(value = "images", required = false) List<MultipartFile> images) {
+
+        ProductDto updatedProduct = productService.updateProductImages(productId, thumbnail, images);
+
+        return ResponseEntity.ok()
+                .body(new ApiResponse(HttpStatus.OK.value(), "Product images updated successfully"));
     }
 }
