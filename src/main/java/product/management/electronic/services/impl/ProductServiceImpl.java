@@ -125,7 +125,6 @@ public class ProductServiceImpl implements ProductService {
     public ProductDto updateProductImages(UUID productId, MultipartFile thumbnail, List<MultipartFile> images) {
         Product existingProduct = productRepository.findById(productId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, PRODUCT_NOT_FOUND));
-
         try {
             if (thumbnail != null && !thumbnail.isEmpty()) {
                 String uniqueFileName = productId + "_thumbnail";
@@ -134,8 +133,9 @@ public class ProductServiceImpl implements ProductService {
                 existingProduct.setThumbnail(uploadResult.get("url"));
             }
             if (images != null && !images.isEmpty()) {
-                List<String> imageUrls = new ArrayList<>();
+                existingProduct.setImages(new ArrayList<>());
 
+                List<String> imageUrls = new ArrayList<>();
                 for (int i = 0; i < images.size(); i++) {
                     MultipartFile image = images.get(i);
                     if (image != null && !image.isEmpty()) {
@@ -145,13 +145,7 @@ public class ProductServiceImpl implements ProductService {
                         imageUrls.add(uploadResult.get("url"));
                     }
                 }
-                if (existingProduct.getImages() == null) {
-                    existingProduct.setImages(imageUrls);
-                } else {
-                    List<String> currentImages = existingProduct.getImages();
-                    currentImages.addAll(imageUrls);
-                    existingProduct.setImages(currentImages);
-                }
+                existingProduct.setImages(imageUrls);
             }
             return productMapper.toDTO(productRepository.save(existingProduct));
         } catch (IOException e) {
