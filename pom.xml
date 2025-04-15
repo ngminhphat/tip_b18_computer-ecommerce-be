@@ -91,7 +91,6 @@
 			<scope>test</scope>
 		</dependency>
 
-
 		<!-- Mail sending -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
