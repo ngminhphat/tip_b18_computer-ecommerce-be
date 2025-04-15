@@ -1,5 +1,6 @@
 package product.management.electronic.services.impl;
 
+import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
@@ -7,18 +8,17 @@ import org.springframework.transaction.annotation.Transactional;
 import product.management.electronic.dto.Order.OrderCreateRequestDto;
 import product.management.electronic.dto.Order.OrderDto;
 import product.management.electronic.dto.Order.UpdateOrderDto;
-import product.management.electronic.entities.Cart;
-import product.management.electronic.entities.CartItem;
-import product.management.electronic.entities.Order;
-import product.management.electronic.entities.OrderItem;
+import product.management.electronic.entities.*;
 import product.management.electronic.enums.OrderStatus;
 import product.management.electronic.enums.PaymentStatus;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.OrderMapper;
 import product.management.electronic.repository.OrderRepository;
+import product.management.electronic.repository.ProductRepository;
 import product.management.electronic.services.CartItemService;
 import product.management.electronic.services.CartService;
 import product.management.electronic.services.OrderService;
+import product.management.electronic.services.ProductService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +37,7 @@ public class OrderServiceImpl implements OrderService {
     private final CartService cartService;
     private final OrderRepository orderRepository;
     private final OrderMapper orderMapper;
-
+    private final EntityManager entityManager;
     @Override
     public OrderDto createOrderFromCart(OrderCreateRequestDto dto, UUID userId) {
         Cart cart = cartService.findUser(userId);
@@ -54,6 +54,7 @@ public class OrderServiceImpl implements OrderService {
         order.setPaymentStatus(PaymentStatus.UNPAID);
 
         List<OrderItem> orderItems = new ArrayList<>();
+
         for (CartItem cartItem : cartItems) {
             OrderItem orderItem = new OrderItem();
             orderItem.setProduct(cartItem.getProduct());
