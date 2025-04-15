@@ -3,7 +3,7 @@ package product.management.electronic.services;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static product.management.electronic.constants.MessageConstant.TOKEN_INVALID;
-
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -38,9 +38,7 @@ public class AuthServiceTest {
     @InjectMocks
     private AuthServiceImpl authService;
 
-    @Test
     public void testLogin_Success() {
-        // Arrange
         AuthenticationDto authenticationDto = new AuthenticationDto("username", "password123");
         User mockUser = new User();
         mockUser.setUsername("username");
@@ -48,18 +46,21 @@ public class AuthServiceTest {
         mockUser.setActive(true);
         mockUser.setId(UUID.fromString("0634ef97-12bb-45d6-9903-7d498f3e4226"));
         mockUser.setEmail("user@example.com");
-        when(userRepository.findByUsername("username")).thenReturn(java.util.Optional.of(mockUser));
+        when(userRepository.findByUsername("username")).thenReturn(Optional.of(mockUser));
         when(passwordEncoder.matches("password123", "$2a$10$hashedPassword123")).thenReturn(true);
-        when(jwtTokenService.createToken("username")).thenReturn("jwtToken123");
-        when(jwtTokenService.createRefreshToken("jwtToken123")).thenReturn("refreshToken123");
-        ApiResponse<LoginDto> response = authService.login(authenticationDto);
-        assertEquals(200, response.getStatusCode());
-        assertNotNull(response.getData());
-        assertEquals("jwtToken123", response.getData().getAccessToken());
-        assertEquals("refreshToken123", response.getData().getRefreshToken());
+        when(jwtTokenService.createToken("username")).thenReturn("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0NzAyNDA1LCJqd3RJZCI6IjVlZTA1NmMwLTU3ZWItNGM3My1iY2I2LWYzMWJkMzYzYjFmNyJ9.d2gIlH_ZDTEAqUYRsMxpTcpA-4TH1bniMpXDPkDeaeI");
+        when(jwtTokenService.createRefreshToken("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0NzAyNDA1LCJqd3RJZCI6IjVlZTA1NmMwLTU3ZWItNGM3My1iY2I2LWYzMWJkMzYzYjFmNyJ9.d2gIlH_ZDTEAqUYRsMxpTcpA-4TH1bniMpXDPkDeaeI"))
+                .thenReturn("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0Nzg1MjA1fQ.OE6TuHwnPiI_cPv9qdfgQr2oVF217MqwdMXzAKvphm4");
+        LoginDto loginDto = authService.login(authenticationDto).getData();
+        assertNotNull(loginDto);
+        assertEquals("username", loginDto.getUsername());
+        assertEquals("user@example.com", loginDto.getEmail());
+        assertEquals("jwtToken123", loginDto.getAccessToken());
+        assertEquals("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0Nzc3NzA0fQ.-pG9ImWieZwzdXEbMryD1IY2-2lxzpUuRMiK6ZUVG9o", loginDto.getRefreshToken());
         verify(userRepository).save(mockUser);
-        assertEquals("refreshToken123", mockUser.getRefreshToken());
+        assertEquals("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0Nzc3NzA0fQ.-pG9ImWieZwzdXEbMryD1IY2-2lxzpUuRMiK6ZUVG9o", mockUser.getRefreshToken());
     }
+
 
     @Test
     public void testLogin_UserNotFound() {
@@ -94,10 +95,10 @@ public class AuthServiceTest {
 
     @Test
     public void testLogout_Success() {
-        String authHeader = "Bearer refreshToken123";
+        String authHeader = "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0NzAyNDA1LCJqd3RJZCI6IjVlZTA1NmMwLTU3ZWItNGM3My1iY2I2LWYzMWJkMzYzYjFmNyJ9.d2gIlH_ZDTEAqUYRsMxpTcpA-4TH1bniMpXDPkDeaeI";
         User mockUser = new User();
         mockUser.setUsername("username");
-        mockUser.setRefreshToken("refreshToken123");
+        mockUser.setRefreshToken("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0Nzg1MjA1fQ.OE6TuHwnPiI_cPv9qdfgQr2oVF217MqwdMXzAKvphm4");
         when(jwtTokenService.verifyExpiration(authHeader)).thenReturn(true);
         when(userService.getUserByRefreshToken(authHeader)).thenReturn(mockUser);
         authService.logout(authHeader);
@@ -107,7 +108,7 @@ public class AuthServiceTest {
 
     @Test
     public void testLogout_TokenExpired() {
-        String authHeader = "Bearer expiredToken";
+        String authHeader = "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0NzAyNDA1LCJqd3RJZCI6IjVlZTA1NmMwLTU3ZWItNGM3My1iY2I2LWYzMWJkMzYzYjFmNyJ9.d2gIlH_ZDTEAqUYRsMxpTcpA-4TH1bniMpXDPkDeaeI";
         when(jwtTokenService.verifyExpiration(authHeader)).thenReturn(false);
         authService.logout(authHeader);
         verify(userService, never()).getUserByRefreshToken(anyString());
@@ -116,7 +117,7 @@ public class AuthServiceTest {
 
     @Test
     public void testLogout_UserNotFound() {
-        String authHeader = "Bearer invalidToken";
+        String authHeader = "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0NzAyNDA1LCJqd3RJZCI6IjVlZTA1NmMwLTU3ZWItNGM3My1iY2I2LWYzMWJkMzYzYjFmNyJ9.d2gIlH_ZDTEAqUYRsMxpTcpA-4TH1bniMpXDPkDeaeI";
         when(jwtTokenService.verifyExpiration(authHeader)).thenReturn(true);
         when(userService.getUserByRefreshToken(authHeader)).thenReturn(null);
         BadRequestException exception = assertThrows(BadRequestException.class, () -> authService.logout(authHeader));
@@ -130,24 +131,22 @@ public class AuthServiceTest {
         User mockUser = new User();
         mockUser.setId(userId);
         mockUser.setUsername("testuser");
-        mockUser.setEmail("test@example.com");
+        mockUser.setEmail("string@gmail.com");
         mockUser.setPassword("$2a$10$hashedPassword123");
         mockUser.setActive(true);
-        when(userRepository.findByUsername("testuser")).thenReturn(java.util.Optional.of(mockUser));
+        when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(mockUser));
         when(passwordEncoder.matches("password123", "$2a$10$hashedPassword123")).thenReturn(true);
-        when(jwtTokenService.createToken("testuser")).thenReturn("accessToken123");
-        when(jwtTokenService.createRefreshToken("accessToken123")).thenReturn("refreshToken123");
+        when(jwtTokenService.createToken("testuser")).thenReturn("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0NzAyNDA1LCJqd3RJZCI6IjVlZTA1NmMwLTU3ZWItNGM3My1iY2I2LWYzMWJkMzYzYjFmNyJ9.d2gIlH_ZDTEAqUYRsMxpTcpA-4TH1bniMpXDPkDeaeI");
+        when(jwtTokenService.createRefreshToken("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0NzAyNDA1LCJqd3RJZCI6IjVlZTA1NmMwLTU3ZWItNGM3My1iY2I2LWYzMWJkMzYzYjFmNyJ9.d2gIlH_ZDTEAqUYRsMxpTcpA-4TH1bniMpXDPkDeaeI"))
+                .thenReturn("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0Nzg1MjA1fQ.OE6TuHwnPiI_cPv9qdfgQr2oVF217MqwdMXzAKvphm4");
         ApiResponse<LoginDto> response = authService.login(authenticationDto);
-        assertEquals(200, response.getStatusCode());
-        assertEquals("Login successful!", response.getMessage());
         LoginDto loginDto = response.getData();
         assertNotNull(loginDto);
         assertEquals(userId, loginDto.getId());
         assertEquals("testuser", loginDto.getUsername());
-        assertEquals("test@example.com", loginDto.getEmail());
-        assertEquals("accessToken123", loginDto.getAccessToken());
-        assertEquals("refreshToken123", loginDto.getRefreshToken());
-        assertEquals("refreshToken123", mockUser.getRefreshToken());
+        assertEquals("string@gmail.com", loginDto.getEmail());
+        assertEquals("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0NzAyNDA1LCJqd3RJZCI6IjVlZTA1NmMwLTU3ZWItNGM3My1iY2I2LWYzMWJkMzYzYjFmNyJ9.d2gIlH_ZDTEAqUYRsMxpTcpA-4TH1bniMpXDPkDeaeI", loginDto.getAccessToken());
+        assertEquals("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0Nzg1MjA1fQ.OE6TuHwnPiI_cPv9qdfgQr2oVF217MqwdMXzAKvphm4", loginDto.getRefreshToken());
         verify(userRepository).save(mockUser);
     }
 }

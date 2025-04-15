@@ -18,12 +18,9 @@ import product.management.electronic.response.ApiResponse;
 import product.management.electronic.services.AuthService;
 import product.management.electronic.services.JwtTokenService;
 import product.management.electronic.services.UserService;
-
 import java.io.IOException;
 import java.util.UUID;
-
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -53,31 +50,38 @@ public class AuthControllerTest {
     }
 
     @Test
-    public void testLogin_Success() throws Exception {
+    void testLogin_Success() throws Exception {
         AuthenticationDto request = new AuthenticationDto("username", "password123");
-        LoginDto loginDto = new LoginDto(UUID.randomUUID(), "username", "user@example.com", "jwtToken123", "refreshToken123");
-        ApiResponse<LoginDto> apiResponse = new ApiResponse<>(200, "Success", loginDto);
+        LoginDto loginDto = new LoginDto(
+                UUID.fromString("123e4567-e89b-12d3-a456-556642440000"),
+                "username",
+                "user@example.com",
+                "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0NzAyNDA1LCJqd3RJZCI6IjVlZTA1NmMwLTU3ZWItNGM3My1iY2I2LWYzMWJkMzYzYjFmNyJ9.d2gIlH_ZDTEAqUYRsMxpTcpA-4TH1bniMpXDPkDeaeI",
+                "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0Nzg1MjA1fQ.OE6TuHwnPiI_cPv9qdfgQr2oVF217MqwdMXzAKvphm4"
+        );
+        ApiResponse<LoginDto> response = new ApiResponse<>(200, "Success", loginDto);
 
-        when(authService.login(request)).thenReturn(apiResponse);
+        when(authService.login(any(AuthenticationDto.class))).thenReturn(response);
 
         mockMvc.perform(post("/api/v1/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.accessToken").value("jwtToken123"))
-                .andExpect(jsonPath("$.data.refreshToken").value("refreshToken123"));
+                .andExpect(jsonPath("$.data.accessToken").value("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0NzAyNDA1LCJqd3RJZCI6IjVlZTA1NmMwLTU3ZWItNGM3My1iY2I2LWYzMWJkMzYzYjFmNyJ9.d2gIlH_ZDTEAqUYRsMxpTcpA-4TH1bniMpXDPkDeaeI"))
+                .andExpect(jsonPath("$.data.refreshToken").value("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUk9MRV9BRE1JTiIsInVzZXJOYW1lIjoic3RyaW5nIiwiZXhwIjoxNzQ0Nzg1MjA1fQ.OE6TuHwnPiI_cPv9qdfgQr2oVF217MqwdMXzAKvphm4"));
     }
+
 
     @Test
     public void testRegisterUser_Success() throws Exception, MessagingException, IOException {
         RegisterDto registerDto = new RegisterDto();
         registerDto.setUsername("newuser");
-        registerDto.setEmail("newuser@example.com");
+        registerDto.setEmail("string@gmail.com");
         registerDto.setPassword("Password123");
 
         AuthDto authDto = new AuthDto();
         authDto.setUsername("newuser");
-        authDto.setEmail("newuser@example.com");
+        authDto.setEmail("string@gmail.com");
 
         when(userService.registerUser(any(RegisterDto.class))).thenReturn(authDto);
 
@@ -86,7 +90,7 @@ public class AuthControllerTest {
                         .content(objectMapper.writeValueAsString(registerDto)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.username").value("newuser"))
-                .andExpect(jsonPath("$.email").value("newuser@example.com"));
+                .andExpect(jsonPath("$.email").value("string@gmail.com"));
 
         verify(userService, times(1)).registerUser(any(RegisterDto.class));
     }
