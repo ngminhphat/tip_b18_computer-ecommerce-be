@@ -130,4 +130,23 @@ public class CategoryControllerTest {
         verify(categoryService, times(1)).findByType(type);
     }
 
+    @Test
+    void testDeleteCategory_Success() throws Exception {
+        doNothing().when(categoryService).deleteCategory(CATEGORY_ID_DELETE);
+        mockMvc.perform(delete("/api/categories/deleteCategory/{id}", CATEGORY_ID_DELETE))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.statusCode").value(HttpStatus.OK.value()));
+        verify(categoryService, times(1)).deleteCategory(CATEGORY_ID_DELETE);
+    }
+
+    @Test
+    void testDeleteCategory_NotFound() throws Exception {
+        doThrow(new ResourceNotFoundException("Category not found with id: " + CATEGORY_ID_DELETE))
+                .when(categoryService).deleteCategory(CATEGORY_ID_DELETE);
+        mockMvc.perform(delete("/api/categories/deleteCategory/{id}", CATEGORY_ID_DELETE))
+                .andExpect(status().isNotFound())
+                .andExpect(result -> assertInstanceOf(ResourceNotFoundException.class,
+                        result.getResolvedException()));
+        verify(categoryService, times(1)).deleteCategory(CATEGORY_ID_DELETE);
+    }
 }
