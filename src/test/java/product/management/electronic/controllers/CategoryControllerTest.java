@@ -96,4 +96,38 @@ public class CategoryControllerTest {
         verify(categoryService, times(1)).addCategory(any(AddCategoryDto.class));
     }
 
+    @Test
+    void testGetCategoriesByType_Success() throws Exception {
+        String type = "Product";
+        CategoryDto category1 = new CategoryDto();
+        category1.setId(CATEGORY_ID_1);
+        category1.setName("Electronics");
+        category1.setType(type);
+        CategoryDto category2 = new CategoryDto();
+        category2.setId(CATEGORY_ID_2);
+        category2.setName("Clothing");
+        category2.setType(type);
+        List<CategoryDto> categories = Arrays.asList(category1, category2);
+        when(categoryService.findByType(type)).thenReturn(categories);
+        mockMvc.perform(get("/api/categories/getCategoriesByType/{type}", type))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.statusCode").value(HttpStatus.OK.value()))
+                .andExpect(jsonPath("$.data[0].name").value("Electronics"))
+                .andExpect(jsonPath("$.data[1].name").value("Clothing"));
+        verify(categoryService, times(1)).findByType(type);
+    }
+
+    @Test
+    void testGetCategoriesByType_EmptyList() throws Exception {
+        String type = "NonExistingType";
+        List<CategoryDto> emptyCategories = new ArrayList<>();
+        when(categoryService.findByType(type)).thenReturn(emptyCategories);
+        mockMvc.perform(get("/api/categories/getCategoriesByType/{type}", type))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.statusCode").value(HttpStatus.OK.value()))
+                .andExpect(jsonPath("$.data").isArray())
+                .andExpect(jsonPath("$.data").isEmpty());
+        verify(categoryService, times(1)).findByType(type);
+    }
+
 }
