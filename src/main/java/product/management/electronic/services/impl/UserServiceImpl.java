@@ -75,7 +75,6 @@ public class UserServiceImpl implements UserService {
         userRepository.save(user);
         String token = UUID.randomUUID().toString();
         saveToken(user.getEmail(), token);
-        String activationLink = "http://localhost:8080/api/v1/auth/activate?token=" + token;
         sendEmailActivation(user.getEmail(), user.getUsername(), token);
         return new AuthDto(user.getId(), user.getUsername(), user.getEmail(), user.getCreateAt());
     }
