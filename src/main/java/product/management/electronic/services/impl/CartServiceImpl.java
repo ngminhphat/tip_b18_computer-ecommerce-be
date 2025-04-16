@@ -34,7 +34,6 @@ public class CartServiceImpl implements CartService {
     private final ProductService productService;
     private final CartMapper cartMapper;
 
-
     @Transactional
     @Override
     public CartDto addToCart(CartItemAddDto request) {
@@ -46,6 +45,9 @@ public class CartServiceImpl implements CartService {
         });
         Optional<CartItem> existingItem = cart.getItems().stream().filter(item -> item.getProduct().getId().equals(request.getProductId())).findFirst();
         Product product = productService.getProductById(request.getProductId());
+        if (product.getQuantity() < request.getQuantity()) {
+            throw new ResourceNotFoundException(PRODUCT_NOT_ENOUGH);
+        }
 
         if (existingItem.isPresent()) {
             CartItem cartItem = existingItem.get();

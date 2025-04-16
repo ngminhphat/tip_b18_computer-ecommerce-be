@@ -20,5 +20,6 @@ public class MessageConstant {
     public static final String CART_NOT_FOUND="Cart not found";
     public static final String ORDER_UPDATED_SUCCESS="Update order successful";
     public static final String ORDER_NOT_FOUND="Order not found";
+    public static final String PRODUCT_NOT_ENOUGH="Product not enough";
 }
 

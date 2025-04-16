@@ -1,6 +1,5 @@
 package product.management.electronic.services.impl;
 
-import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
@@ -14,7 +13,6 @@ import product.management.electronic.enums.PaymentStatus;
 import product.management.electronic.exceptions.ResourceNotFoundException;
 import product.management.electronic.mapper.OrderMapper;
 import product.management.electronic.repository.OrderRepository;
-import product.management.electronic.repository.ProductRepository;
 import product.management.electronic.services.CartItemService;
 import product.management.electronic.services.CartService;
 import product.management.electronic.services.OrderService;
@@ -26,8 +24,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-import static product.management.electronic.constants.MessageConstant.CART_NOT_FOUND;
-import static product.management.electronic.constants.MessageConstant.ORDER_NOT_FOUND;
+import static product.management.electronic.constants.MessageConstant.*;
 
 @Service
 @RequiredArgsConstructor
@@ -37,11 +34,12 @@ public class OrderServiceImpl implements OrderService {
     private final CartService cartService;
     private final OrderRepository orderRepository;
     private final OrderMapper orderMapper;
-    private final EntityManager entityManager;
+    private final ProductService productService;
+
     @Override
     public OrderDto createOrderFromCart(OrderCreateRequestDto dto, UUID userId) {
         Cart cart = cartService.findUser(userId);
-        if(cart == null) throw new ResourceNotFoundException(CART_NOT_FOUND + userId);
+        if (cart == null) throw new ResourceNotFoundException(CART_NOT_FOUND + userId);
         List<CartItem> cartItems = cartItemService.findAllByIdIn(dto.getCartItemIds());
         if (cartItems.isEmpty()) {
             throw new ResourceNotFoundException("Cart is empty!");
@@ -54,8 +52,10 @@ public class OrderServiceImpl implements OrderService {
         order.setPaymentStatus(PaymentStatus.UNPAID);
 
         List<OrderItem> orderItems = new ArrayList<>();
-
         for (CartItem cartItem : cartItems) {
+            if (cartItem.getProduct().getQuantity() < cartItem.getQuantity()) {
+                throw new ResourceNotFoundException(PRODUCT_NOT_ENOUGH + cartItem.getProduct().getName());
+            }
             OrderItem orderItem = new OrderItem();
             orderItem.setProduct(cartItem.getProduct());
             orderItem.setProductName(cartItem.getProduct().getName());
@@ -65,6 +65,9 @@ public class OrderServiceImpl implements OrderService {
             orderItem.setTotalPrice(cartItem.getTotalPrice());
             orderItem.setOrder(order);
             orderItems.add(orderItem);
+            Product product = cartItem.getProduct();
+            product.setQuantity(product.getQuantity() - cartItem.getQuantity());
+            productService.saveProduct(product);
         }
         order.setOrderDetails(orderItems);
         orderRepository.save(order);
@@ -100,6 +103,7 @@ public class OrderServiceImpl implements OrderService {
         List<Order> orderPage = orderRepository.findAllByOrderStatusAndPaymentStatus(orderStatus, paymentStatus, pageable);
         return orderMapper.todtoList(orderPage);
     }
+
     @Override
     public Page<OrderDto> getOrdersByUserId(UUID userId, OrderStatus orderStatus, PaymentStatus paymentStatus, int page, int size, String sortBy, String direction) {
         String validatedSortBy = validateSortProperty(sortBy);
@@ -124,10 +128,12 @@ public class OrderServiceImpl implements OrderService {
 
         return new PageImpl<>(orderDtos, pageable, orderDtos.size());
     }
+
     private String validateSortProperty(String sortBy) {
         List<String> validProperties = List.of("createdAt", "orderStatus", "paymentStatus", "id");
         return validProperties.contains(sortBy) ? sortBy : "createdAt";
     }
+
     public Optional<Order> findByNoteAndCalculatedTotalAndPaymentStatus(String note, double totalAmount, PaymentStatus paymentStatus) {
         List<Order> orders = orderRepository.findByNoteAndPaymentStatus(note, paymentStatus);
 
@@ -138,7 +144,8 @@ public class OrderServiceImpl implements OrderService {
                 })
                 .findFirst();
     }
-    public  double calculateTotalAmount(Order order) {
+
+    public double calculateTotalAmount(Order order) {
         return order.getOrderDetails().stream()
                 .mapToDouble(OrderItem::getTotalPrice)
                 .sum();

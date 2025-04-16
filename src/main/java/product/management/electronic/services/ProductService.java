@@ -19,4 +19,5 @@ public interface ProductService {
     Product getProductById(UUID id);
     Map<UUID, Product> getAll(List<UUID> productIds);
     ProductDto updateProductImages(UUID productId, MultipartFile thumbnail, List<MultipartFile> images);
+    void saveProduct(Product product);
 }
