@@ -49,6 +49,11 @@ public class GlobalExceptionHandler implements AccessDeniedHandler {
         return buildErrorResponse(e, HttpStatus.NOT_FOUND, "Not Found", request);
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> handleIllegalArgumentException(IllegalArgumentException e, WebRequest request) {
+        return buildErrorResponse(e, HttpStatus.BAD_REQUEST, "Bad Request", request);
+    }
+
     @ExceptionHandler(ForbiddenException.class)
     public ResponseEntity<ErrorResponse> handleForbiddenException(ForbiddenException e, WebRequest request) {
         return buildErrorResponse(e, HttpStatus.FORBIDDEN, "Forbidden", request);

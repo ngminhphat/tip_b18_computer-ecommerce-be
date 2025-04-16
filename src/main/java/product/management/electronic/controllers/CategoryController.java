@@ -1,6 +1,7 @@
 package product.management.electronic.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -46,7 +47,7 @@ public class CategoryController {
     @Operation(summary = "Update category")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PutMapping("/update/{id}")
-    public ResponseEntity<ApiResponse> updateCategory(@PathVariable UUID id, @RequestBody UpdateCategoryDto categoryDto) {
+    public ResponseEntity<ApiResponse> updateCategory(@PathVariable UUID id,  @Valid @RequestBody UpdateCategoryDto categoryDto) {
         categoryService.updateCategory(id, categoryDto);
         return ResponseEntity.ok(new ApiResponse(HttpStatus.OK.value(), "Category updated successfully"));
     }
