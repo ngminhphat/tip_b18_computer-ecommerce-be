@@ -122,7 +122,7 @@ public class UserControllerTest {
                 resetPasswordDto.getOldPassword(),
                 resetPasswordDto.getNewPassword());
     }
-
+    //Get all user
     @Test
     public void testGetAllUsers_Success() {
         List<UserDto> mockUsers = List.of(
@@ -139,7 +139,7 @@ public class UserControllerTest {
 
         verify(userService).getAllUsers();
     }
-
+    // Get user By Id
     @Test
     public void testGetUserById_Success() {
         UUID userId = UUID.randomUUID();
@@ -170,7 +170,7 @@ public class UserControllerTest {
         assertEquals(USER_NOTFOUND + userId, exception.getMessage());
         verify(userService).getUserById(userId);
     }
-
+    //Update user
     @Test
     public void testUpdateUserById_Success() {
         String userId = UUID.randomUUID().toString();
